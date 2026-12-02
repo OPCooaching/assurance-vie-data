@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T09:36:51+00:00",
-  "price_as_of_date": "2026-12-01",
+  "generated_at": "2026-12-02T16:27:32+00:00",
+  "price_as_of_date": "2026-12-02",
   "summary": {
     "title": "Indicateurs et stratégies possibles",
     "message": "Cette page ne classe aucun support et ne recommande aucun achat. Elle répond à trois questions : quelles données existent, quelles stratégies elles rendent possibles, et quelles données manquent.",
@@ -64,7 +64,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière publication : 2026-11-20 · weekly.",
+          "availability_label": "Dernière publication : 2026-11-27 · weekly.",
           "is_new_data": true,
           "external_id": "NFCI"
         },
@@ -104,7 +104,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière publication : 2026-11-27 · daily.",
+          "availability_label": "Dernière publication : 2026-12-01 · daily.",
           "is_new_data": true,
           "external_id": "VIXCLS"
         },
@@ -124,7 +124,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière publication : 2026-11-30 · daily.",
+          "availability_label": "Dernière publication : 2026-12-02 · daily.",
           "is_new_data": true,
           "external_id": "ECBDFR"
         }
@@ -216,8 +216,8 @@
       "frequency": "weekly",
       "source": "Chicago Fed, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/NFCI",
-      "last_observation_date": "2026-11-20",
-      "value": -0.444,
+      "last_observation_date": "2026-11-27",
+      "value": -0.407,
       "kind": "raw_external"
     },
     {
@@ -260,8 +260,8 @@
       "frequency": "daily",
       "source": "Cboe, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
-      "last_observation_date": "2026-11-27",
-      "value": 23.81,
+      "last_observation_date": "2026-12-01",
+      "value": 19.26,
       "kind": "raw_external"
     },
     {
@@ -282,7 +282,7 @@
       "frequency": "daily",
       "source": "Banque centrale européenne, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
-      "last_observation_date": "2026-11-30",
+      "last_observation_date": "2026-12-02",
       "value": 2.5,
       "kind": "raw_external"
     }
