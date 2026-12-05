@@ -75,3 +75,113 @@
 
 /* Clear review state, shared by the public pages. */
 .review-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0;padding:18px 22px;border:1px solid var(--line);border-left:5px solid #f6bd60;border-radius:14px;background:linear-gradient(120deg,rgba(246,189,96,.13),rgba(10,29,38,.55))}.review-banner h2{margin:0;font-size:23px}.review-banner p{margin:5px 0 0;color:#d7e5e9;line-height:1.45}.review-banner .eyebrow{margin:0;color:#f6cf87;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.review-banner.is-completed{border-left-color:#35c78a;background:linear-gradient(120deg,rgba(53,199,138,.13),rgba(10,29,38,.55))}.review-banner.is-failed{border-left-color:#e05263;background:linear-gradient(120deg,rgba(224,82,99,.14),rgba(10,29,38,.55))}.review-changes{margin:8px 0 0;padding-left:20px}.review-changes li{margin:5px 0}@media(max-width:700px){.review-banner{display:block}.review-banner h2{font-size:20px}}
+
+.portfolio-card h2 {
+  margin-bottom: .35rem;
+}
+
+.portfolio-chart-period {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.portfolio-chart-period:empty,
+.portfolio-chart-status:empty {
+  display: none;
+}
+
+.portfolio-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+  margin-block: 0 1rem;
+}
+
+.portfolio-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 36px;
+  max-width: 100%;
+  padding: .2rem .4rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .97rem;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.portfolio-legend button[aria-pressed="false"] {
+  opacity: .58;
+}
+
+.portfolio-legend button:hover,
+.portfolio-legend button:focus-visible {
+  background: rgba(235, 246, 255, .09);
+}
+
+.portfolio-legend-line {
+  flex: none;
+  width: 1.65rem;
+  height: var(--curve-width);
+  border-radius: 2px;
+  background: var(--curve-color);
+}
+
+.portfolio-plot {
+  position: relative;
+  height: clamp(310px, 42vw, 460px);
+  width: 100%;
+  min-width: 0;
+}
+
+.portfolio-plot canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.portfolio-chart-status {
+  margin: 1rem 0 0;
+  line-height: 1.55;
+}
+
+.portfolio-positions {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font: inherit;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+
+.portfolio-positions summary {
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.portfolio-positions table {
+  width: 100%;
+}
+
+.portfolio-positions th,
+.portfolio-positions td {
+  padding: .6rem .5rem;
+  font-family: inherit;
+  font-size: .96rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.portfolio-positions th:last-child,
+.portfolio-positions td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+

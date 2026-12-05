@@ -42,4 +42,63 @@ async function check(page, entry, required, charts = true) {
   await check("academic.html", 'initDashboard("data/academic.json")', ["#metrics-body"], false);
   await check("screener.html", 'loadJSON("data/indicators.json").then(data=>{renderGroups(data.groups);renderExternal(data.external_observations);})',
     ["#indicator-groups","#external-observations"]);
+  await Promise.all([
+    verifyPortfolioChart('index.html', 'overview', 4),
+    verifyPortfolioChart('academic.html', 'academic', 5),
+    verifyPortfolioChart('chatgpt.html', 'chatgpt', 6),
+    verifyPortfolioChart('claude.html', 'claude', 9)
+  ]);
+  console.log('PASS portfolio charts and legend toggles');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+async function verifyPortfolioChart(page, scope, size) {
+  const section = element();
+  const legend = element();
+  const canvas = element();
+  canvas.id = 'portfolio-comparison';
+  section.dataset = {portfolioChart: scope};
+  section.querySelector = selector => ({
+    canvas, '.portfolio-legend': legend, '.portfolio-chart-period': element(),
+    '.portfolio-chart-status': element(), '.portfolio-plot': element()
+  })[selector] || null;
+
+  function element() {
+    return {
+      children: [], attributes: {}, style: {setProperty() {}},
+      append(...children) {this.children.push(...children);},
+      setAttribute(name, value) {this.attributes[name] = value;},
+      addEventListener(name, callback) {this[name] = callback;}
+    };
+  }
+
+  let rendered;
+  const context = vm.createContext({
+    console,
+    document: {querySelector: () => section, createElement: element},
+    fetch: async () => ({ok:true, json:async () => JSON.parse(fs.readFileSync('docs/data/bernard-real.json','utf8'))}),
+    Chart: class {
+      constructor(_, configuration) {this.data = configuration.data; rendered = this;}
+      isDatasetVisible(position) {return this.data.datasets[position].hidden !== true;}
+      setDatasetVisibility(position, visible) {this.data.datasets[position].hidden = !visible;}
+      update() {}
+    }
+  });
+  const html = fs.readFileSync('docs/' + page, 'utf8');
+  assert.equal((html.match(/data-portfolio-chart=/g) || []).length, 1, page);
+  vm.runInContext(fs.readFileSync('docs/assets/bernard-real.js', 'utf8'), context);
+  await new Promise(resolve => setImmediate(resolve));
+  const datasets = rendered.data.datasets;
+  assert.equal(datasets.length, size, page);
+  assert.equal(datasets[0].label, 'Bernard réel');
+  assert.equal(datasets[0].borderColor, '#fff');
+  assert.equal(datasets[0].borderWidth, 4);
+  assert(datasets.every(curve => curve.label !== 'Bernard origine'));
+  if (scope === 'chatgpt' || scope === 'claude') {
+    assert(datasets.slice(1).every(curve => curve.label.toLowerCase().startsWith(scope + ' ')));
+  }
+  assert(legend.children.every(button => button.attributes['aria-pressed'] === 'true'));
+  legend.children[1].click();
+  assert.equal(legend.children[1].attributes['aria-pressed'], 'false');
+  assert(!rendered.isDatasetVisible(1));
+  assert(rendered.isDatasetVisible(0));
+}

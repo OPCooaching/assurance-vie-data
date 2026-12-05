@@ -62,7 +62,9 @@ initDashboard = async function(path) {
     '<p>Les frais propres au contrat et les délais réels d’exécution ne sont pas connus avec précision. Les résultats sont des simulations. Les premiers points ChatGPT proviennent en partie de décisions reconstituées ; les données macro historiques peuvent avoir été révisées. La volatilité sur 20 séances reste vide tant que 20 rendements ne sont pas disponibles.</p>'+
     '<p>Les revues académiques contrôlent les règles ; leurs courbes sont calculées à partir de ces règles. Les proportions cibles archivées et les poids valorisés peuvent donc différer.</p>'+
     '<p><a href="audit-calculs.html">Corrections, limites et contrôles détaillés</a></p>';
-  document.querySelector("main").prepend(note);
+  const chart = document.querySelector("[data-portfolio-chart]");
+  if (chart) chart.after(note);
+  else document.querySelector("main").prepend(note);
   const status=document.querySelector("#status");
   if(status && data.freshness) {
     const rows=Object.values(data.freshness.holdings).flat();
@@ -96,7 +98,7 @@ initOverview = async function(paths) {
       "Moyenne à composition constante sur la fenêtre commune ; ce n’est pas un portefeuille investi.";
   }
   const series=groups.map(g=>g.summary);
-  renderChart(dates,series,null); renderSummary(series,null,dates); renderTable(series,null,dates); renderGroups(groups);
+  renderSummary(series,null,dates); renderTable(series,null,dates); renderGroups(groups);
   document.querySelector("#status").textContent="Comparaison sur la même période : "+
     formatDate(dates[0])+" au "+formatDate(dates.at(-1))+". Toutes les séries sont ramenées à 100 au début de cette fenêtre.";
   const review=await loadReviewStatus(); renderReviewBanner(review);

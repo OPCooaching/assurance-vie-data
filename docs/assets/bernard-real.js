@@ -1,89 +1,162 @@
-// Independent chart: the observed portfolio never replaces the origin witness.
-(async function () {
-  const host = document.querySelector('main');
-  if (!host) return;
-  const response = await fetch('data/bernard-real.json', {cache: 'no-store'});
-  if (!response.ok) throw new Error('Suivi réel indisponible');
-  const data = await response.json();
-  const snapshot = data.latest_snapshot;
-  const segment = data.segments.at(-1);
-  const last = segment.valuations.at(-1);
-  const section = document.createElement('section');
-  section.className = 'card';
-  section.id = 'bernard-real';
-  const esc = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const date = d => String(d).split('-').reverse().join('/');
-  section.innerHTML = '<h2>Portefeuille réel de Bernard</h2>' +
-    '<p>Relevé du <strong>' + date(snapshot.as_of_date) + '</strong>. ' +
-    'Les nouvelles positions servent au suivi à partir de ce relevé. Le portefeuille d’origine et les décisions théoriques restent conservés.</p>' +
-    '<p>' + (last.status === 'observed' ? 'Dernier point observé' : 'Dernière valeur estimée') + ' au ' + date(last.date) + ' : <strong>' + 'indice ' + Number(last.index).toFixed(2) + '</strong>.</p>' +
-    '<p class="muted">Comparaison en base 100 au ' + date(snapshot.as_of_date) + '. Après le relevé, la courbe du portefeuille réel est une estimation sur les positions connues. Les retraits effectivement réalisés et les prochains relevés permettront de la rapprocher du contrat.</p>' +
-    '<p class="muted chart-comparison-help" hidden>Coche une courbe pour l’afficher. Les deux premières sont déjà sélectionnées.</p>' +
-    '<div class="chart-legend chart-comparison-options" aria-label="Courbes à afficher"></div>' +
-    '<div style="height:340px" class="chart-comparison-plot"><canvas aria-label="Suivi du portefeuille réel depuis le dernier relevé" role="img"></canvas></div>' +
-    '<details><summary>Positions du dernier relevé et limites</summary><div class="table-wrap"><table><thead><tr><th>Support</th><th>Poids</th></tr></thead><tbody>' +
-    snapshot.holdings.map(h => '<tr><td>' + esc(h.support_name) + '</td><td>' + Number(h.weight_pct).toFixed(2) + ' %</td></tr>').join('') +
-    '</tbody></table></div><p>Netissima est conservé à sa valeur constatée jusqu’aux intérêts confirmés. Les prix de référence du relevé sont arrondis. Les frais et retraits futurs ne sont pas anticipés. Les courbes théoriques sont recalées sur leur dernier point publié avant le relevé. Les données manquantes restent signalées.</p></details>';
-  const banner = document.querySelector('#review-banner');
-  if (banner) banner.after(section); else host.prepend(section);
-  if (last.pending_supports.length) {
-    const warning = document.createElement('p');
-    warning.className = 'muted';
-    warning.textContent = 'Valorisation provisoire : ' + last.pending_supports.length + ' support(s) utilisent un cours antérieur.';
-    section.append(warning);
-  }
-  const canvas = section.querySelector('canvas');
-  if (typeof Chart !== 'function') {
-    section.querySelector('.chart-comparison-plot')?.setAttribute('hidden', '');
-    return;
-  }
-  const palette = ['#99abb8', '#ffd166', '#a78bfa', '#38bdf8', '#e05263'];
-  const chart = new Chart(canvas, {
-    type: 'line',
-    data: {
-      labels: segment.dates,
-      datasets: segment.series.map((series, index) => ({
-        label: series.label,
-        data: series.values,
-        borderColor: index === 0 ? '#35c78a' : palette[index % palette.length],
-        borderWidth: index === 0 ? 4 : 2,
-        pointRadius: segment.dates.length < 10 ? 3 : 0,
-        spanGaps: false,
-        hidden: index > 1
-      }))
+(function () {
+  const section = document.querySelector('[data-portfolio-chart]');
+  const scope = section?.dataset?.portfolioChart;
+  if (!scope) return;
+
+  const families = {
+    academic: {
+      label: 'Académiques',
+      matches: name => ['60/40 mondial adapté', 'Harry Browne adapté',
+        'Faber Trend 10 mois', 'Momentum académique 12 mois'].includes(name),
+      color: '#58c9f3'
     },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {mode: 'index', intersect: false},
-      plugins: {legend: {display: false}},
-      scales: {
-        x: {ticks: {color: '#99abb8'}},
-        y: {ticks: {color: '#99abb8'}, title: {
-          display: true, text: 'Base 100 au dernier relevé', color: '#99abb8'
-        }}
-      }
+    chatgpt: {label: 'ChatGPT', matches: name => name.startsWith('ChatGPT '), color: '#f6c563'},
+    claude: {label: 'Claude', matches: name => name.startsWith('Claude '), color: '#baa2fb'}
+  };
+  const palette = ['#58c9f3', '#f6c563', '#baa2fb', '#5ddaab', '#fa859b', '#e9a978', '#a8d975', '#81a8ff'];
+  const index = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 2});
+  const shortDate = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const fullDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'long', timeZone: 'UTC'});
+  const date = value => new Date(value + 'T12:00:00Z');
+  const labelOrder = (a, b) => a.label.localeCompare(b.label, 'fr');
+  const byFamily = (series, family) => series.filter(curve => family.matches(curve.label));
+
+  function comparisons(segment) {
+    const real = segment.series.find(curve => curve.label.startsWith('Bernard réel'));
+    if (!real) throw new Error('Courbe du portefeuille réel indisponible');
+    const reference = {...real, label: 'Bernard réel', color: '#fff', reference: true};
+    if (scope !== 'overview') {
+      const curves = byFamily(segment.series, families[scope]);
+      if (scope !== 'academic') curves.sort(labelOrder);
+      return [reference, ...curves.map((curve, position) => ({...curve, color: palette[position]}))];
     }
-  });
-  const options = section.querySelector('.chart-comparison-options');
-  const help = section.querySelector('.chart-comparison-help');
-  if (!options || !help) return;
-  help.hidden = false;
-  chart.data.datasets.forEach((dataset, index) => {
-    const label = document.createElement('label');
-    const toggle = document.createElement('input');
-    toggle.type = 'checkbox';
-    toggle.checked = !dataset.hidden;
-    toggle.addEventListener('change', () => {
-      chart.setDatasetVisibility(index, toggle.checked);
-      chart.update();
+    const averages = Object.values(families).flatMap(family => {
+      const members = byFamily(segment.series, family);
+      if (!members.length) return [];
+      const values = segment.dates.map((_, day) => {
+        const points = members.map(curve => curve.values[day]);
+        return points.every(Number.isFinite) ? points.reduce((a, b) => a + b, 0) / points.length : null;
+      });
+      return [{label: family.label + ' · moyenne', color: family.color, values}];
     });
-    label.append(toggle, ' ' + dataset.label);
-    options.append(label);
-  });
-})().catch(error => {
-  console.error('Bernard réel:', error);
-  const p = document.createElement('p');
-  p.textContent = 'Le suivi du portefeuille réel n’a pas pu être chargé.';
-  document.querySelector('main')?.prepend(p);
-});
+    return [reference, ...averages];
+  }
+
+  function draw(segment) {
+    const canvas = section.querySelector('canvas');
+    const legend = section.querySelector('.portfolio-legend');
+    if (typeof Chart !== 'function') {
+      section.querySelector('.portfolio-plot').hidden = true;
+      legend.textContent = 'Graphique temporairement indisponible.';
+      return;
+    }
+    const font = {family: '"Avenir Next", Avenir, "Trebuchet MS", sans-serif', size: 14};
+    const chart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: segment.dates,
+        datasets: comparisons(segment).map(curve => ({
+          label: curve.label,
+          data: curve.values,
+          borderColor: curve.color,
+          backgroundColor: curve.color,
+          borderWidth: curve.reference ? 4 : 2,
+          order: curve.reference ? 0 : 1,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          spanGaps: false
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: {mode: 'index', intersect: false},
+        layout: {padding: {top: 8, right: 12, bottom: 4}},
+        plugins: {
+          legend: {display: false},
+          tooltip: {
+            titleFont: font, bodyFont: font, bodySpacing: 6, padding: 12,
+            callbacks: {
+              title: entries => fullDate.format(date(entries[0].label)),
+              label: item => item.dataset.label + '  ' + index.format(item.parsed.y)
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: {display: false},
+            ticks: {
+              color: '#d2dee6', font, padding: 10, autoSkip: true, maxTicksLimit: 6,
+              minRotation: 0, maxRotation: 0,
+              callback: (_, position) => shortDate.format(date(segment.dates[position]))
+            }
+          },
+          y: {
+            grid: {color: 'rgba(175, 205, 218, .14)'},
+            ticks: {font, padding: 8, color: '#d2dee6', maxTicksLimit: 7},
+            title: {display: true, text: 'Indice', color: '#d2dee6', font}
+          }
+        }
+      }
+    });
+    chart.data.datasets.forEach((curve, position) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute('aria-controls', canvas.id);
+      const line = document.createElement('span');
+      line.className = 'portfolio-legend-line';
+      line.style.setProperty('--curve-color', curve.borderColor);
+      line.style.setProperty('--curve-width', curve.borderWidth + 'px');
+      line.setAttribute('aria-hidden', 'true');
+      button.append(line, curve.label);
+      button.addEventListener('click', () => {
+        const visible = !chart.isDatasetVisible(position);
+        chart.setDatasetVisibility(position, visible);
+        button.setAttribute('aria-pressed', String(visible));
+        chart.update();
+      });
+      legend.append(button);
+    });
+  }
+
+  function writeSnapshot(data, last) {
+    const status = section.querySelector('.portfolio-chart-status');
+    if (last.pending_supports?.length) {
+      const count = last.pending_supports.length;
+      status.textContent = count === 1
+        ? 'Valorisation provisoire de Bernard réel. Un support est valorisé à son dernier cours disponible.'
+        : 'Valorisation provisoire de Bernard réel. ' + count + ' supports sont valorisés à leur dernier cours disponible.';
+    }
+    const details = section.querySelector('.portfolio-positions');
+    if (!details) return;
+    const rows = details.querySelector('tbody');
+    data.latest_snapshot.holdings.forEach(holding => {
+      const row = rows.insertRow();
+      row.insertCell().textContent = holding.support_name;
+      row.insertCell().textContent = index.format(holding.weight_pct) + ' %';
+    });
+    details.hidden = false;
+  }
+
+  fetch('data/bernard-real.json', {cache: 'no-store'})
+    .then(response => {
+      if (!response.ok) throw new Error('Suivi réel indisponible');
+      return response.json();
+    })
+    .then(data => {
+      const segment = data.segments.at(-1);
+      const last = segment.valuations.at(-1);
+      const range = section.querySelector('.portfolio-chart-period');
+      range.textContent = 'Base 100 au relevé du ' + fullDate.format(date(segment.as_of_date))
+        + '. Dernier point le ' + fullDate.format(date(last.date)) + '.';
+      writeSnapshot(data, last);
+      draw(segment);
+    })
+    .catch(error => {
+      console.error('Comparatif du portefeuille', error);
+      section.querySelector('.portfolio-plot').hidden = true;
+      section.querySelector('.portfolio-chart-period').textContent = 'Graphique temporairement indisponible.';
+    });
+})();
