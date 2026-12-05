@@ -2,67 +2,68 @@
   "status": "research_backtest",
   "as_of": "2026-09-30",
   "universe_rule": "all supports with valid EUR-normalised daily prices and >=260 observations; no ETF-only filter",
-  "eligible_assets": 333,
+  "eligible_assets": 336,
   "eligible_by_category": {
-    "Opcvm/FI": 156,
+    "Opcvm/FI": 149,
     "Actions": 98,
-    "ETF": 79
+    "ETF": 82,
+    "FCPR": 1
   },
   "strategies": [
     {
       "strategy_id": "momentum_12m_top5_full_universe",
       "metrics": {
-        "start": "2022-10-03",
-        "end": "2026-10-02",
-        "final_value": 310.1504,
-        "annualized_return": 0.321158,
-        "annualized_volatility": 0.276012,
-        "max_drawdown": -0.230566,
-        "positive_12m_windows_pct": 92.31,
-        "decisions": 49,
-        "cumulative_turnover": 16.9
+        "start": "2023-01-02",
+        "end": "2026-12-04",
+        "final_value": 222.3297,
+        "annualized_return": 0.220603,
+        "annualized_volatility": 0.296931,
+        "max_drawdown": -0.327186,
+        "positive_12m_windows_pct": 96.25,
+        "decisions": 48,
+        "cumulative_turnover": 17.1
       }
     },
     {
       "strategy_id": "momentum_multi_top5_full_universe",
       "metrics": {
-        "start": "2022-10-03",
-        "end": "2026-10-02",
-        "final_value": 205.8963,
-        "annualized_return": 0.194683,
-        "annualized_volatility": 0.281709,
-        "max_drawdown": -0.271415,
-        "positive_12m_windows_pct": 73.39,
-        "decisions": 49,
+        "start": "2023-01-02",
+        "end": "2026-12-04",
+        "final_value": 166.9347,
+        "annualized_return": 0.130423,
+        "annualized_volatility": 0.28892,
+        "max_drawdown": -0.335178,
+        "positive_12m_windows_pct": 80.98,
+        "decisions": 48,
         "cumulative_turnover": 20.7
       }
     },
     {
       "strategy_id": "momentum_multi_invvol_top8_full_universe",
       "metrics": {
-        "start": "2022-10-03",
-        "end": "2026-10-02",
-        "final_value": 154.5478,
-        "annualized_return": 0.112991,
-        "annualized_volatility": 0.224622,
-        "max_drawdown": -0.277566,
-        "positive_12m_windows_pct": 78.44,
-        "decisions": 49,
-        "cumulative_turnover": 22.8709
+        "start": "2023-01-02",
+        "end": "2026-12-04",
+        "final_value": 127.8392,
+        "annualized_return": 0.059275,
+        "annualized_volatility": 0.228334,
+        "max_drawdown": -0.340229,
+        "positive_12m_windows_pct": 82.92,
+        "decisions": 48,
+        "cumulative_turnover": 23.1913
       }
     },
     {
       "strategy_id": "momentum_multi_corr_diversified_full_universe",
       "metrics": {
-        "start": "2022-10-03",
-        "end": "2026-10-02",
-        "final_value": 201.4423,
-        "annualized_return": 0.189319,
-        "annualized_volatility": 0.259329,
-        "max_drawdown": -0.305258,
-        "positive_12m_windows_pct": 74.78,
-        "decisions": 49,
-        "cumulative_turnover": 21.0
+        "start": "2023-01-02",
+        "end": "2026-12-04",
+        "final_value": 159.1574,
+        "annualized_return": 0.11797,
+        "annualized_volatility": 0.265715,
+        "max_drawdown": -0.370623,
+        "positive_12m_windows_pct": 82.41,
+        "decisions": 48,
+        "cumulative_turnover": 20.8333
       }
     }
   ],
@@ -75,146 +76,146 @@
         "weight_pct": 20.0
       },
       {
-        "asset_id": "IE000I8KRLL9",
-        "name": "ISHARES MSCI GLOBAL SEMICONDUCTORS UCITS ETF",
-        "category": "ETF",
-        "weight_pct": 20.0
-      },
-      {
-        "asset_id": "FI0009000681",
-        "name": "NOKIA OYJ",
-        "category": "Actions",
-        "weight_pct": 20.0
-      },
-      {
         "asset_id": "NL0000226223",
         "name": "STMICROELECTRONICS N.V.",
         "category": "Actions",
         "weight_pct": 20.0
       },
       {
-        "asset_id": "NL0010273215",
-        "name": "ASML HOLDING N.V.",
+        "asset_id": "IT0003132476",
+        "name": "ENI S.P.A.",
+        "category": "Actions",
+        "weight_pct": 20.0
+      },
+      {
+        "asset_id": "FR0014000MR3",
+        "name": "EUROFINS SCIENTIFIC SE",
+        "category": "Actions",
+        "weight_pct": 20.0
+      },
+      {
+        "asset_id": "DE0005810055",
+        "name": "DEUTSCHE BÖRSE AG",
         "category": "Actions",
         "weight_pct": 20.0
       }
     ],
     "momentum_multi_top5_full_universe": [
       {
-        "asset_id": "FR0013227113",
-        "name": "SOITEC",
+        "asset_id": "FR0014000MR3",
+        "name": "EUROFINS SCIENTIFIC SE",
         "category": "Actions",
         "weight_pct": 20.0
       },
       {
-        "asset_id": "IE000I8KRLL9",
-        "name": "ISHARES MSCI GLOBAL SEMICONDUCTORS UCITS ETF",
-        "category": "ETF",
-        "weight_pct": 20.0
-      },
-      {
-        "asset_id": "NL0010273215",
-        "name": "ASML HOLDING N.V.",
+        "asset_id": "DE000BAY0017",
+        "name": "BAYER AG",
         "category": "Actions",
         "weight_pct": 20.0
       },
       {
-        "asset_id": "FR0010908533",
-        "name": "EDENRED SE",
+        "asset_id": "DE0005810055",
+        "name": "DEUTSCHE BÖRSE AG",
         "category": "Actions",
         "weight_pct": 20.0
       },
       {
-        "asset_id": "NL0000226223",
-        "name": "STMICROELECTRONICS N.V.",
+        "asset_id": "DE0006048432",
+        "name": "HENKEL AG & CO",
+        "category": "Actions",
+        "weight_pct": 20.0
+      },
+      {
+        "asset_id": "NL0006294274",
+        "name": "EURONEXT N.V.",
         "category": "Actions",
         "weight_pct": 20.0
       }
     ],
     "momentum_multi_invvol_top8_full_universe": [
       {
-        "asset_id": "NL0011821202",
-        "name": "ING GROEP N.V.",
+        "asset_id": "DE0006048432",
+        "name": "HENKEL AG & CO",
         "category": "Actions",
-        "weight_pct": 20.917644
+        "weight_pct": 15.119565
       },
       {
-        "asset_id": "ES0113211835",
-        "name": "BANCO BILBAO VIZCAYA ARGENTARIA, S.A.",
+        "asset_id": "DE0005810055",
+        "name": "DEUTSCHE BÖRSE AG",
         "category": "Actions",
-        "weight_pct": 19.345013
+        "weight_pct": 14.962314
       },
       {
-        "asset_id": "FR0010908533",
-        "name": "EDENRED SE",
+        "asset_id": "FR0014000MR3",
+        "name": "EUROFINS SCIENTIFIC SE",
         "category": "Actions",
-        "weight_pct": 14.560194
+        "weight_pct": 13.446367
       },
       {
-        "asset_id": "LU1598757687",
-        "name": "ARCELORMITTAL",
+        "asset_id": "NL0006294274",
+        "name": "EURONEXT N.V.",
         "category": "Actions",
-        "weight_pct": 14.495877
+        "weight_pct": 13.440946
       },
       {
-        "asset_id": "NL0010273215",
-        "name": "ASML HOLDING N.V.",
+        "asset_id": "FR0000121220",
+        "name": "SODEXO",
         "category": "Actions",
-        "weight_pct": 10.306553
+        "weight_pct": 12.905569
       },
       {
-        "asset_id": "IE000I8KRLL9",
-        "name": "ISHARES MSCI GLOBAL SEMICONDUCTORS UCITS ETF",
-        "category": "ETF",
-        "weight_pct": 9.102923
+        "asset_id": "IT0003132476",
+        "name": "ENI S.P.A.",
+        "category": "Actions",
+        "weight_pct": 12.29192
       },
       {
-        "asset_id": "NL0000226223",
-        "name": "STMICROELECTRONICS N.V.",
+        "asset_id": "FR0000120578",
+        "name": "SANOFI",
         "category": "Actions",
-        "weight_pct": 7.041799
+        "weight_pct": 9.203531
       },
       {
-        "asset_id": "FR0013227113",
-        "name": "SOITEC",
+        "asset_id": "DE000BAY0017",
+        "name": "BAYER AG",
         "category": "Actions",
-        "weight_pct": 4.229997
+        "weight_pct": 8.629788
       }
     ],
     "momentum_multi_corr_diversified_full_universe": [
       {
-        "asset_id": "FR0013227113",
-        "name": "SOITEC",
+        "asset_id": "FR0014000MR3",
+        "name": "EUROFINS SCIENTIFIC SE",
         "category": "Actions",
         "weight_pct": 16.666667
       },
       {
-        "asset_id": "IE000I8KRLL9",
-        "name": "ISHARES MSCI GLOBAL SEMICONDUCTORS UCITS ETF",
-        "category": "ETF",
-        "weight_pct": 16.666667
-      },
-      {
-        "asset_id": "FR0010908533",
-        "name": "EDENRED SE",
+        "asset_id": "DE000BAY0017",
+        "name": "BAYER AG",
         "category": "Actions",
         "weight_pct": 16.666667
       },
       {
-        "asset_id": "NL0000226223",
-        "name": "STMICROELECTRONICS N.V.",
+        "asset_id": "DE0005810055",
+        "name": "DEUTSCHE BÖRSE AG",
         "category": "Actions",
         "weight_pct": 16.666667
       },
       {
-        "asset_id": "LU1598757687",
-        "name": "ARCELORMITTAL",
+        "asset_id": "DE0006048432",
+        "name": "HENKEL AG & CO",
         "category": "Actions",
         "weight_pct": 16.666667
       },
       {
-        "asset_id": "NL0011821202",
-        "name": "ING GROEP N.V.",
+        "asset_id": "NL0006294274",
+        "name": "EURONEXT N.V.",
+        "category": "Actions",
+        "weight_pct": 16.666667
+      },
+      {
+        "asset_id": "FR0000121220",
+        "name": "SODEXO",
         "category": "Actions",
         "weight_pct": 16.666667
       }
