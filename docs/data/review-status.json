@@ -1,10 +1,10 @@
 {
-  "review_date": "2026-11-28",
-  "status": "failed",
-  "data_as_of_date": "2026-11-27",
-  "last_consolidated_date": "2026-11-25",
-  "updated_at": "2026-11-28T14:08:00Z",
-  "message": "La collecte des données a réussi, mais la revue des portefeuilles et la vérification des pages ne sont pas terminées. Aucune nouvelle décision hebdomadaire n’a été publiée.",
+  "review_date": "2026-12-05",
+  "status": "in_progress",
+  "data_as_of_date": "2026-12-03",
+  "last_consolidated_date": "2026-12-01",
+  "updated_at": "2026-12-05T14:03:00Z",
+  "message": "La revue hebdomadaire est en cours ; les données et leur actualité sont en cours de vérification.",
   "data_update_status": "failed",
   "data_update_failed_at": "2026-12-05T02:41:58.658253+00:00",
   "data_update_completed_at": "2026-11-06T11:40:37Z"
