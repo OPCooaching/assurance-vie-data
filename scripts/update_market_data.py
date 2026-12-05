@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +14,8 @@ OUT = Path("data/prices/daily.csv")
 BATCH = 40
 BOOTSTRAP_PERIOD = "5y"
 UPDATE_PERIOD = "7d"
+PRICE_STALE_DAYS = 10
+HISTORY_REVISION_RTOL = 0.00002
 FX_LOOKBACK_DAYS = 7
 # Covers a weekend plus a market holiday, without carrying FX through an outage.
 MAX_FX_AGE_DAYS = 4
@@ -106,6 +108,10 @@ def download_batch(symbols, period):
     )
 
 
+def utc_market_day():
+    return datetime.now(timezone.utc).date().isoformat()
+
+
 def extract(data, symbol):
     if data.empty:
         return pd.DataFrame()
@@ -127,7 +133,7 @@ def extract(data, symbol):
         "close_native": pd.to_numeric(adjusted, errors="coerce"),
         "volume": pd.to_numeric(x.get("Volume"), errors="coerce"),
     })
-    return out.dropna(subset=["close_native"])
+    return out.loc[out["date"] < utc_market_day()].dropna(subset=["close_raw", "close_native"])
 
 
 def needs_bootstrap(existing: pd.DataFrame, row: dict[str, str]) -> bool:
@@ -336,10 +342,49 @@ def fetch_rows(rows, period):
     return normalise_to_eur(parts, period)
 
 
+def requires_history_replacement(previous, latest):
+    """An overlap changed basis, or cannot establish continuity."""
+    overlap = previous.merge(latest, on="date", suffixes=("_old", "_new"))
+    if overlap.empty:
+        return True
+    for field in ("symbol", "quote_currency"):
+        if not overlap[f"{field}_old"].eq(overlap[f"{field}_new"]).all():
+            return True
+    for field in ("close_raw", "close_native"):
+        sample = overlap if field == "close_raw" else overlap.loc[
+            overlap["quality_status_old"].eq("standard") & overlap["quality_status_new"].eq("standard")
+        ]
+        if not np.isclose(sample[f"{field}_old"], sample[f"{field}_new"],
+                          rtol=HISTORY_REVISION_RTOL, atol=0).all():
+            return True
+    return False
+
+
+def merge_price_history(existing, updates, replacements):
+    """Replace histories as units. A revised series must never be patched into old prices."""
+    old_by_id = {aid: group for aid, group in existing.groupby("asset_id")} if not existing.empty else {}
+    ids = {part["asset_id"].iloc[0] for part in replacements}
+    for part in replacements:
+        aid = part["asset_id"].iloc[0]
+        if aid not in old_by_id:
+            continue
+        old = old_by_id[aid]
+        cutoff = pd.Timestamp(part["date"].max()) - pd.DateOffset(years=5) + pd.Timedelta(days=7)
+        required_start = max(cutoff, pd.Timestamp(old["date"].min()) + pd.Timedelta(days=7))
+        if (part["date"].max() < old["date"].max()
+                or pd.Timestamp(part["date"].min()) > required_start):
+            raise RuntimeError(f"Incomplete replacement history for {aid}; the refresh was stopped.")
+    kept = existing.loc[~existing["asset_id"].isin(ids)] if not existing.empty else existing
+    parts = [part for part in [kept, *updates, *replacements] if not part.empty]
+    if not parts or not (updates or replacements):
+        raise SystemExit("No closed market data downloaded.")
+    combined = pd.concat(parts, ignore_index=True)
+    return combined[PRICE_COLUMNS].drop_duplicates(["date", "asset_id"], keep="last")
+
+
 def main():
     map_rows = load_map()
     refresh_quote_metadata(map_rows)
-    save_map(map_rows)
     rows = resolved_rows(map_rows)
     unresolved_currency = [
         row for row in map_rows
@@ -352,29 +397,28 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
 
     existing = pd.read_csv(OUT) if OUT.exists() else pd.DataFrame()
-
-    bootstrap_rows = [r for r in rows if needs_bootstrap(existing, r)]
-    update_rows = [r for r in rows if r not in bootstrap_rows]
-
-    new_parts = []
-    if bootstrap_rows:
-        print(f"Bootstrapping {len(bootstrap_rows)} asset(s) with {BOOTSTRAP_PERIOD} history.")
-        new_parts.extend(fetch_rows(bootstrap_rows, BOOTSTRAP_PERIOD))
-    if update_rows:
-        print(f"Updating {len(update_rows)} asset(s) with {UPDATE_PERIOD}.")
-        new_parts.extend(fetch_rows(update_rows, UPDATE_PERIOD))
-
-    if not new_parts:
-        raise SystemExit("No market data downloaded.")
-
-    new = pd.concat(new_parts, ignore_index=True)[PRICE_COLUMNS]
-
-    # A migration re-downloads every resolved asset.  Do not retain a legacy
-    # native-currency row if a normalised replacement was not obtained.
-    bootstrap_ids = {row["asset_id"] for row in bootstrap_rows}
-    kept = existing.loc[~existing["asset_id"].isin(bootstrap_ids)].copy() if not existing.empty else existing
-    all_data = pd.concat([kept, new], ignore_index=True) if not kept.empty else new
-    all_data = all_data.drop_duplicates(["date", "asset_id"], keep="last")
+    if not existing.empty:
+        existing = existing.loc[existing["date"] < utc_market_day()]
+    old_by_id = {aid: group for aid, group in existing.groupby("asset_id")} if not existing.empty else {}
+    bootstrap = [row for row in rows if needs_bootstrap(existing, row)]
+    bootstrap_ids = {row["asset_id"] for row in bootstrap}
+    incremental_rows = [row for row in rows if row["asset_id"] not in bootstrap_ids]
+    print(f"Updating {len(incremental_rows)} asset(s) with {UPDATE_PERIOD}.")
+    increment = fetch_rows(incremental_rows, UPDATE_PERIOD)
+    revised = {
+        part["asset_id"].iloc[0] for part in increment
+        if requires_history_replacement(old_by_id[part["asset_id"].iloc[0]], part)
+    }
+    if revised:
+        print("Redownloading revised histories: " + ", ".join(sorted(revised)))
+    replace = bootstrap + [row for row in incremental_rows if row["asset_id"] in revised]
+    print(f"Downloading full histories for {len(replace)} asset(s).")
+    replacements = fetch_rows(replace, BOOTSTRAP_PERIOD)
+    missing = revised - {part["asset_id"].iloc[0] for part in replacements}
+    if missing:
+        raise RuntimeError("Could not reconcile revised histories: " + ", ".join(sorted(missing)))
+    updates = [part for part in increment if part["asset_id"].iloc[0] not in revised]
+    all_data = merge_price_history(existing, updates, replacements)
     all_data, neutralised = neutralise_merged_eur_ticks(all_data)
     all_data = all_data.sort_values(["date", "asset_id"])
     all_data.to_csv(OUT, index=False)

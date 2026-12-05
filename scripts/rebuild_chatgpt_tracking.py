@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
-from portfolio_accounting import simulate
+from portfolio_accounting import next_business_day, simulate
 
 START = pd.Timestamp("2026-09-09")
 PRICES = Path("data/prices/daily.csv")
@@ -50,8 +50,7 @@ def weekly_decisions(strategy_id: str):
         if row.get("decided_at_utc") and effective:
             # A decision received on Monday cannot execute at Monday's NAV
             # under the stated next-business-day contract convention.
-            decided = pd.Timestamp(row["decided_at_utc"]).tz_convert("Europe/Paris")
-            earliest = (decided.normalize().tz_localize(None) + pd.offsets.BDay(1)).date()
+            earliest = next_business_day(row["decided_at_utc"]).date()
             effective = max(effective, str(earliest))
         records.append(
             {

@@ -15,7 +15,7 @@
   <section class="card"><h2>Comment les stratégies les utilisent aujourd’hui</h2><div id="strategy-paths" class="path-grid"></div></section>
   <section class="card"><h2>Ce qui ne peut pas encore être utilisé proprement</h2><div id="unavailable" class="unavailable-list"></div></section>
 </main>
-<script src="assets/dashboard.js?v=20261205"></script>
+<script src="assets/dashboard.js?v=20261205-audit"></script>
 <script>
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateFR=value=>{const [y,m,d]=String(value||"").slice(0,10).split("-");return y&&m&&d?d+"/"+m+"/"+y:"—"};
@@ -47,7 +47,7 @@ function renderUnavailable(rows){
 loadReviewStatus().then(renderReviewBanner);
 fetch("data/indicators.json").then(r=>{if(!r.ok)throw new Error("Données indisponibles");return r.json()}).then(data=>{
   const summary=data.summary||{};
-  document.querySelector("#indicator-status").textContent="Prix disponibles jusqu’au "+dateFR(data.price_as_of_date)+" · Données générées le "+dateFR(data.generated_at)+". Chaque série externe garde sa propre date de publication.";
+  document.querySelector("#indicator-status").textContent="Prix disponibles jusqu’au "+dateFR(data.price_as_of_date)+" · Données générées le "+dateFR(data.generated_at)+". Chaque série externe garde sa propre date de publication."+(Number.isInteger(summary.stale_market_supports)?" "+summary.stale_market_supports+" supports ont un cours ancien et "+summary.missing_market_supports+" n’ont pas de série de marché.":"");
   renderCounts(summary);renderGroups(data.groups);renderExternal(data.external_observations);renderPaths(data.strategy_paths);renderUnavailable(data.unavailable);
 }).catch(()=>{document.querySelector("#indicator-status").textContent="Les données des indicateurs ne sont pas disponibles pour le moment."});
 </script></body></html>

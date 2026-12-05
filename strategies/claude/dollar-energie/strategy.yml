@@ -1,7 +1,7 @@
 id: claude-dollar-energie
 label: "Claude H — Dollar et énergie"
 status: proposed
-active_version: v0.2
+active_version: v0.3
 decision_frequency: weekly
 execution_model: next_available_valuation
 history_mode: append_only
@@ -82,6 +82,24 @@ parameters:
     review_day: friday
     applies_on: next_available_valuation
     changed_on: 2026-10-04
+
+  v0.3:
+    note: >
+      Mise en conformité du calcul avec la règle écrite, sans changement de
+      seuil, de fenêtre ni de composition. Jusqu'au 05/12/2026, l'état des deux
+      axes n'était gardé qu'en mémoire et disparaissait entre deux passages :
+      chaque décision repartait donc sans état précédent, et le signe de la
+      variation suffisait à faire basculer un axe. Le seuil de deux pour cent
+      sur le dollar et de dix pour cent sur le brent n'a jamais été appliqué.
+      Le 04/12/2026, l'axe énergie est ainsi passé de cher à bas sur une
+      variation du brent de -7,39 %, inférieure au seuil. Cette décision reste
+      dans l'historique. À partir de la v0.3, l'état est repris de la dernière
+      décision enregistrée, qui porte désormais le nom du régime, et un axe ne
+      bascule qu'au-delà de son seuil. Le régime en vigueur au départ de la
+      v0.3 est celui de la décision du 04/12/2026.
+    review_day: friday
+    applies_on: next_available_valuation
+    changed_on: 2026-12-05
 
 regle_detaillee:
   selection: >

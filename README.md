@@ -19,9 +19,7 @@ data/                   cours, indicateurs, benchmarks et résultats calculés
 strategies/
   academic/             stratégies externes de référence
   chatgpt/
-    impulsion/
-    adaptative/
-    rotation-diversifiee/
+    strategies.json    descriptions des cinq stratégies actives
   claude/               stratégies Claude
 history/
   chatgpt/              historique append-only ChatGPT
@@ -37,7 +35,7 @@ Toutes les stratégies utilisent exactement les mêmes données de marché et le
 Les familles suivies sont :
 - **Bernard origine** : portefeuille initial figé ;
 - **Académiques** : 60/40, Harry Browne adapté, Faber Trend et momentum académique adapté ;
-- **ChatGPT** : Impulsion, Adaptative, Rotation diversifiée ;
+- **ChatGPT** : momentum mensuel, exposition pilotée par le risque, régime macro-financier, sélection et protection, analyse hebdomadaire ;
 - **Claude** : espace séparé dans le même dépôt.
 
 ## Historique
@@ -49,7 +47,8 @@ Les décisions passées ne sont jamais réécrites. Une modification de logique 
 - `docs/index.html` : synthèse générale ;
 - `docs/academic.html` : stratégies académiques ;
 - `docs/chatgpt.html` : stratégies ChatGPT ;
-- `docs/claude.html` : stratégies Claude.\n- `docs/screener.html` : observatoire commun des données et de leur disponibilité.
+- `docs/claude.html` : stratégies Claude.
+- `docs/screener.html` : observatoire commun des données et de leur disponibilité.
 
 ## Mise à jour automatique
 

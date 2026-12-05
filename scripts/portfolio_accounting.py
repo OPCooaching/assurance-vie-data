@@ -4,6 +4,11 @@ import math
 import pandas as pd
 
 
+def next_business_day(decided):
+    local = pd.Timestamp(decided).tz_convert("Europe/Paris").normalize().tz_localize(None)
+    return local + pd.offsets.BDay(1)
+
+
 def normalise(target):
     weights = {a: float(w) for a, w in target.items() if float(w) != 0}
     if not weights or any(not math.isfinite(w) or w < 0 for w in weights.values()):

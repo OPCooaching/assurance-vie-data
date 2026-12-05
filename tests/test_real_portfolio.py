@@ -28,6 +28,14 @@ class RealPortfolioTests(unittest.TestCase):
         rows = project(self.snapshot,self.prices)
         self.assertEqual(rows[1]['pending_supports'],[{'asset_id':'b','price_date':'2026-11-19'}])
 
+    def test_rebased_provider_anchor_uses_same_price_basis_after_split(self):
+        snapshot = {'as_of_date': '2026-11-21', 'total_eur': 200., 'holdings': [
+            {'asset_id':'a', 'value_eur':200., 'reference_price':100., 'price_date':'2026-11-20'}]}
+        prices = pd.DataFrame([
+            {'asset_id':'a', 'date':'2026-11-20', 'close_eur':5.},
+            {'asset_id':'a', 'date':'2026-11-23', 'close_eur':5.5}])
+        self.assertEqual([row['value_eur'] for row in project(snapshot, prices)], [200., 220.])
+
     def test_bad_total_rejected(self):
         self.snapshot['total_eur']=999.
         with self.assertRaises(ValueError): project(self.snapshot,self.prices)

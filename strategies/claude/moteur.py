@@ -12,7 +12,8 @@ Garanties tenues ici, et vérifiées avant toute écriture :
   - le trou de suivi du 18 au 30 septembre 2026 reste un trou ;
   - une stratégie nouvelle démarre à 100 le jour de son premier calcul, et
     laisse vides les dates antérieures à son existence ;
-  - une décision prise lors d'une revue s'applique à la valorisation suivante.
+  - les décisions réellement prises s’appliquent après la clôture du premier
+    jour ouvré admissible, à l’aide du moteur comptable commun.
 
 Sorties :
   data/claude/performance.csv        une colonne par stratégie, base 100
@@ -23,6 +24,7 @@ Sorties :
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +32,13 @@ import pandas as pd
 import yaml
 
 RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / "scripts"))
+from portfolio_accounting import next_business_day, simulate
+
+# Point publié de reprise de la comptabilité en quantités.
+ANCRE_COMPTABLE = pd.Timestamp("2026-12-04")
+SEUIL_COURS_ANCIEN = 10
+
 UNIVERS = RACINE / "config" / "universe.csv"
 SYMBOLES = RACINE / "config" / "symbol_map.csv"
 PRIX = RACINE / "data" / "prices" / "daily.csv"
@@ -38,8 +47,6 @@ CONTEXTE = RACINE / "data" / "context" / "daily.csv"
 ESPACE = RACINE / "strategies" / "claude"
 SORTIE = RACINE / "data" / "claude" / "performance.csv"
 ALLOCATIONS = RACINE / "data" / "claude" / "latest_allocations.csv"
-ETAT = RACINE / "data" / "claude" / "tracking_state.json"
-VALORISATION = RACINE / "data" / "benchmarks" / "bernard_valuation_status.json"
 DECISIONS = RACINE / "history" / "claude" / "decisions"
 
 PART_MARCHE = 0.50
@@ -286,7 +293,29 @@ def claude_dollar_energie(table, date, univers, contexte):
         return {MONETAIRE: PART_MARCHE}
 
     composition = REGIMES[f'{_axes["dollar"]}_{_axes["energie"]}']["composition"]
-    return completer({a: w / 100 for a, w in composition.items() if a in table.columns})
+    cotes = passe(table, date).iloc[-1]
+    return completer({a: w / 100 for a, w in composition.items()
+                      if a in table.columns and pd.notna(cotes[a])})
+
+
+def regime_de(cible: dict):
+    """Régime auquel correspond une allocation enregistrée, s'il y en a un."""
+    hors = {FONDS_EURO, MONETAIRE}
+    tenue = {a: round(float(w), 2) for a, w in (cible or {}).items() if a not in hors and float(w) > 0}
+    for nom, regime in REGIMES.items():
+        if {a: round(float(w), 2) for a, w in regime["composition"].items()} == tenue:
+            return nom
+    return None
+
+
+def restaurer_axes() -> None:
+    """Reprend les axes de la dernière décision, y compris si une poche est au monétaire."""
+    decision = derniere_decision("claude_dollar_energie")
+    nom = decision.get("regime") or regime_de(decision.get("target_allocation_percent"))
+    _axes.update(dollar=None, energie=None)
+    if nom in REGIMES:
+        dollar, energie = nom.split("_energie_")
+        _axes.update(dollar=dollar, energie=f"energie_{energie}")
 
 
 # --------------------------------------------------------------------------
@@ -402,90 +431,99 @@ def mouvements(avant: dict, apres: dict, noms: dict) -> tuple[dict, str]:
     return detail, " ".join(phrases)
 
 
-def decisions_enregistrees(identifiant: str) -> dict:
-    """Allocations réellement décidées, par date de valorisation de la décision.
+def date_execution(decision):
+    """Conserve les conventions anciennes en amont du point de reprise."""
+    date = pd.Timestamp(decision["effective_valuation_date"])
+    decided = decision.get("decided_at_utc")
+    if decided and (decision.get("signal_valuation_date") or date >= ANCRE_COMPTABLE):
+        date = max(date, next_business_day(decided))
+    return date
 
-    Le fonds en euros n'est pas repris : son rendement quotidien est nul et
-    il est rajouté comme solde dans les sorties.
-    """
-    if not DECISIONS.exists():
-        return {}
-    retenues = {}
+
+def decisions_enregistrees(identifiant: str, calendrier) -> list:
+    """Ramène la date d’effet à une clôture disponible et conserve les poids archivés."""
+    evenements = []
     for fichier in sorted(DECISIONS.glob(f"*--{identifiant.replace('_', '-')}.json")):
-        try:
-            decision = json.loads(fichier.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        jour = decision.get("effective_valuation_date")
-        cible = decision.get("target_allocation_percent")
-        if not jour or not isinstance(cible, dict):
-            continue
-        retenues[pd.Timestamp(jour)] = {
-            a: float(w) / 100 for a, w in cible.items() if a != FONDS_EURO and float(w) > 0
-        }
-    return retenues
+        decision = json.loads(fichier.read_text(encoding="utf-8"))
+        jour = date_execution(decision)
+        index = calendrier.searchsorted(jour)
+        if index < len(calendrier):
+            evenements.append({"date": calendrier[index], "weights": {
+                actif: float(poids) / 100 for actif, poids in decision["target_allocation_percent"].items()
+            }})
+    return evenements
 
 
-def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=None):
-    """Valeur départ au premier jour, puis rendement de l'allocation en vigueur.
-
-    L'allocation en vigueur est la dernière décision réellement enregistrée,
-    appliquée à partir de la valorisation qui suit sa date. Une semaine sans
-    décision enregistrée retombe sur la règle, évaluée le vendredi. Avant toute
-    décision, la règle est évaluée au premier jour du calcul.
-
-    Le calcul ne dépend donc que des dates : refait depuis n'importe quel jour
-    déjà publié, il prolonge la même courbe, sans recompter un gain.
-    """
-    decisions = decisions or {}
-    semaines_decidees = {d.isocalendar()[:2] for d in decisions}
-    valeur = float(valeur_depart)
-    poids, veille = None, None
-    points = []
-    for rang, date in enumerate(dates):
-        prix = table.loc[date]
-        if rang == 0:
-            anterieures = [d for d in decisions if d <= date]
-            poids = (dict(decisions[max(anterieures)]) if anterieures
-                     else signal(table, date, univers, contexte))
-            points.append((date, valeur))
-            veille = prix
-            continue
-        if poids:
-            rendement = sum(
-                float(w) * (float(prix[a]) / float(veille[a]) - 1)
-                for a, w in poids.items()
-                if a in prix and pd.notna(prix[a]) and pd.notna(veille[a]) and veille[a] > 0
-            )
-            valeur *= 1 + rendement
-        # La revue a lieu sur la dernière valorisation de la semaine, le
-        # vendredi : la décision est prise sur cette clôture et s'applique à
-        # la valorisation suivante, donc au lundi. C'est la convention du
-        # protocole commun du 23 septembre 2026. Une décision enregistrée un
-        # autre jour, faute de cours du vendredi, s'applique de la même façon
-        # à la valorisation suivante.
-        if date in decisions:
-            poids = dict(decisions[date])
-        elif date.weekday() == 4 and date.isocalendar()[:2] not in semaines_decidees:
-            poids = signal(table, date, univers, contexte)
-        points.append((date, valeur))
-        veille = prix
-    return pd.Series(dict(points)), dict(poids or {})
+def courbe(table, dates, depart, evenements):
+    """Valorise les quantités détenues et exécute uniquement les décisions archivées."""
+    if not evenements:
+        raise ValueError("Aucune allocation enregistrée pour reprendre le suivi.")
+    ancre = pd.Timestamp(dates[0])
+    precedent = [e for e in evenements if e["date"] <= ancre]
+    if not precedent:
+        raise ValueError(f"Aucune allocation en vigueur au point de reprise {ancre.date()}.")
+    evenements = [precedent[-1], *(e for e in evenements if e["date"] > ancre)]
+    premier = evenements[0]["date"]
+    calendrier = table.loc[premier:dates[-1]].index.union(dates).sort_values()
+    prix = table.assign(**{FONDS_EURO: 1.0})
+    serie, poids = simulate(prix, calendrier, evenements)
+    if pd.isna(serie.loc[ancre]):
+        raise ValueError(f"Aucune allocation en vigueur au point de reprise {ancre.date()}.")
+    return serie.loc[dates] * (float(depart) / serie.loc[ancre]), poids
 
 
-def jour_de_revue(date_valorisation) -> bool:
+def jour_de_revue(date_valorisation, maintenant=None) -> bool:
     """La semaine est-elle close, de sorte que la décision puisse être prise ?
 
-    La revue porte sur la dernière valorisation de la semaine. Le cas normal est
-    le vendredi. Si le vendredi est férié ou si la collecte de vendredi soir a
-    échoué, la revue du samedi rattrape sur la dernière clôture disponible,
-    même vieille d'un ou deux jours : passé le vendredi, aucune cotation
-    nouvelle n'arrivera pour cette semaine.
+    La décision se prend sur la clôture du vendredi, une fois ce jour terminé.
+    Elle n'est jamais prise le jour même de la valorisation : un passage lancé
+    en séance lirait un cours partiel et le prendrait pour une clôture.
+
+    Si la clôture du vendredi manque encore, le passage de la nuit de vendredi
+    à samedi attend : jusqu'au 28/11/2026 il décidait sur le jeudi, alors que
+    le vendredi arrivait quelques heures plus tard. À partir du samedi midi
+    UTC, la revue rattrape sur la dernière clôture disponible, vendredi férié
+    ou collecte en échec, et le dit dans les avertissements de la décision.
     """
-    return date_valorisation.weekday() == 4 or datetime.now(timezone.utc).weekday() >= 5
+    maintenant = maintenant or datetime.now(timezone.utc)
+    jour = pd.Timestamp(date_valorisation).date()
+    if jour >= maintenant.date() or (maintenant.date() - jour).days > 6:
+        return False
+    if pd.Timestamp(date_valorisation).weekday() == 4:
+        return True
+    return maintenant.weekday() == 6 or (maintenant.weekday() == 5 and maintenant.hour >= 12)
 
 
-def inscrire_decisions(decisions, date_valorisation) -> int:
+def controle_qualite(poids, date_valorisation, lignes, contexte, suspects, identifiant):
+    """Ce que valent les données lues par la décision, dit dans la décision."""
+    alertes = []
+    jour = pd.Timestamp(date_valorisation)
+    if jour.weekday() != 4:
+        alertes.append(f"Décision prise sur la clôture du {jour.date().isoformat()}, "
+                       "faute de clôture du vendredi disponible.")
+    derniers = lignes[lignes["date"] <= jour].groupby("asset_id")["date"].max()
+    en_retard = {a: derniers[a].date().isoformat() for a in poids
+                 if a in derniers.index and derniers[a] < jour}
+    if en_retard:
+        alertes.append("Cours antérieur à la date de décision pour : "
+                       + ", ".join(f"{a} ({d})" for a, d in sorted(en_retard.items())) + ".")
+    if suspects:
+        alertes.append("Supports écartés pour cours ancien : "
+                       + ", ".join(suspects) + ".")
+    qualite = {"date_des_cours": jour.date().isoformat(),
+               "cours_en_retard": en_retard, "supports_ecartes": list(suspects)}
+    if identifiant == "claude_dollar_energie":
+        ages = {}
+        for colonne in ("broad_us_dollar", "brent_europe_usd"):
+            _valeur, publiee = derniere_valeur_publiee(contexte, colonne, jour, 10**6)
+            ages[colonne] = publiee.date().isoformat() if publiee is not None else None
+            if publiee is None or (jour - publiee).days > 10:
+                alertes.append(f"Série {colonne} périmée : l'axe correspondant garde son état.")
+        qualite["contexte_publie_le"] = ages
+    return qualite, alertes
+
+
+def inscrire_decisions(decisions, date_valorisation, lignes=None, contexte=None, suspects=()) -> int:
     """Une décision par stratégie et par semaine, jamais réécrite.
 
     L'absence d'écriture est normale : hors jour de revue, ou si la semaine de
@@ -494,20 +532,22 @@ def inscrire_decisions(decisions, date_valorisation) -> int:
     if not jour_de_revue(date_valorisation):
         return 0
     semaine = date_valorisation.isocalendar()
-    deja = list(DECISIONS.glob("*--claude-*.json")) if DECISIONS.exists() else []
-    semaines_connues = {
-        pd.Timestamp(f.name[:10]).isocalendar()[:2] for f in deja if f.name[:4].isdigit()
-    }
-    if (semaine.year, semaine.week) in semaines_connues:
-        return 0
-
     DECISIONS.mkdir(parents=True, exist_ok=True)
+    moment = datetime.now(timezone.utc)
+    maintenant = moment.isoformat(timespec="seconds")
     jour = date_valorisation.date().isoformat()
-    maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    jour_revue = pd.Timestamp(moment).tz_convert("Europe/Paris").date().isoformat()
+    effet = next_business_day(maintenant).date().isoformat()
     noms = noms_lisibles()
     inscrites = 0
     for identifiant, _date, poids, _liquide in decisions:
-        chemin = DECISIONS / f"{jour}--{identifiant.replace('_', '-')}.json"
+        def semaine_signal(archive):
+            return pd.Timestamp(archive.get("signal_valuation_date") or archive["effective_valuation_date"]).isocalendar()[:2]
+        existantes = (json.loads(f.read_text(encoding="utf-8"))
+                      for f in DECISIONS.glob(f"*--{identifiant.replace('_', '-')}.json"))
+        if any(semaine_signal(archive) == semaine[:2] for archive in existantes):
+            continue
+        chemin = DECISIONS / f"{jour_revue}--{identifiant.replace('_', '-')}.json"
         if chemin.exists():
             continue
         cible = {a: round(100 * w, 2) for a, w in sorted(poids.items())}
@@ -515,13 +555,18 @@ def inscrire_decisions(decisions, date_valorisation) -> int:
         precedente = derniere_decision(identifiant)
         detail, recit = mouvements(
             precedente.get("target_allocation_percent", {}), cible, noms)
+        qualite, alertes = ({}, []) if lignes is None else controle_qualite(
+            poids, date_valorisation, lignes, contexte, suspects, identifiant)
+        regime = f"{_axes['dollar']}_{_axes['energie']}" if identifiant == "claude_dollar_energie" else None
+        regime = regime if regime in REGIMES else None
         chemin.write_text(json.dumps({
             "schema_version": "1.0",
             "record_kind": "weekly_strategy_decision",
             "status": "decided_on_published_prices",
-            "decision_id": f"{jour}--{identifiant}",
+            "decision_id": f"{jour_revue}--{identifiant}",
             "decided_at_utc": maintenant,
-            "effective_valuation_date": jour,
+            "signal_valuation_date": jour,
+            "effective_valuation_date": effet,
             "author": "claude",
             "strategy_id": identifiant,
             "strategy_version": VERSIONS[identifiant],
@@ -529,124 +574,55 @@ def inscrire_decisions(decisions, date_valorisation) -> int:
             "rationale": recit,
             "target_allocation_percent": cible,
             "mouvements": detail,
-            "warnings": [],
+            **({"regime": regime} if regime else {}),
+            "data_quality": qualite,
+            "warnings": alertes,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         inscrites += 1
     return inscrites
 
 
 def main() -> int:
-    obligatoires = (UNIVERS, SYMBOLES, PRIX, REFERENCE, SORTIE)
-    manquants = [str(p) for p in obligatoires if not p.exists()]
-    if manquants:
-        print("Moteur Claude ignoré, fichiers absents : " + ", ".join(manquants))
-        return 0
-
     table, lignes = charger_prix()
     contexte = charger_contexte()
     univers = univers_euro(lignes, table)
-    dates = [d for d in pd.to_datetime(pd.read_csv(REFERENCE)["date"]) if d in table.index]
-    if not dates:
-        print("Moteur Claude ignoré : aucune date de valorisation commune.")
-        return 0
+    dates = pd.DatetimeIndex(pd.read_csv(REFERENCE, parse_dates=["date"])["date"])
+    dates = dates.intersection(table.index).sort_values()
+    if ANCRE_COMPTABLE not in dates:
+        raise ValueError("Point de reprise du 4 décembre absent des valorisations.")
 
-    publie = pd.read_csv(SORTIE, parse_dates=["date"]).sort_values("date")
-    dernier_publie = pd.Timestamp(publie["date"].max())
-    etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {}
-    reprise = pd.Timestamp(etat["resume_date"]) if etat.get("resume_date") else None
+    jour = dates[-1]
+    revue = jour_de_revue(jour)
+    if revue:
+        restaurer_axes()
+        derniers = lignes[lignes["date"] <= jour].groupby("asset_id")["date"].max()
+        suspects = sorted(derniers[(jour - derniers).dt.days > SEUIL_COURS_ANCIEN].index)
+        donnees = table.copy()
+        donnees[suspects] = float("nan")
+        decisions = [
+            (identifiant, jour, signal(donnees, jour, [a for a in univers if a not in suspects], contexte), None)
+            for identifiant, signal in STRATEGIES.items()
+        ]
+        inscrire_decisions(decisions, jour, lignes, contexte, suspects)
 
-    # Une date reste provisoire tant qu'un support n'a pas publié son cours
-    # officiel : sa valeur est alors calculée avec le dernier cours connu, puis
-    # corrigée dès la publication. Le recalcul repart donc de la dernière date
-    # réellement consolidée, et les lignes postérieures sont réécrites. Les
-    # lignes antérieures, elles, sont définitives et jamais retouchées.
-    socle = dernier_publie
-    if VALORISATION.exists():
-        statut = json.loads(VALORISATION.read_text(encoding="utf-8"))
-        consolide = statut.get("latest_consolidated_date")
-        if consolide:
-            anterieures = publie.loc[publie["date"] <= pd.Timestamp(consolide), "date"]
-            if not anterieures.empty:
-                socle = pd.Timestamp(anterieures.max())
-
-    # Le calcul repart de la dernière valeur définitive, jamais d'une date plus
-    # ancienne : repartir de la reprise du 30/09 avec la valeur de la veille
-    # recomptait chaque jour tout le gain accumulé depuis cette date.
-    debut = max(reprise, socle) if reprise is not None else socle
-    a_calculer = [d for d in dates if d >= debut]
-    # Le samedi, aucune valorisation nouvelle n'apparaît : il n'y a rien à
-    # ajouter aux courbes, mais la décision de la semaine reste à prendre sur
-    # la dernière clôture disponible. Le calcul des courbes est donc séparé de
-    # l'inscription de la décision.
-    nouvelles_valorisations = len(a_calculer) >= 2
-
-    # Chaque colonne reprend à sa dernière valeur publiée ; une colonne nouvelle
-    # part de 100 à sa première date de calcul, et reste vide avant.
-    courbes, allocations, decisions = {}, [], []
-    for identifiant, signal in STRATEGIES.items() if nouvelles_valorisations else ():
-        if identifiant in publie.columns:
-            connues = publie[["date", identifiant]].dropna()
-            connues = connues[connues["date"] <= socle]
-            depart = float(connues[identifiant].iloc[-1]) if not connues.empty else 100.0
-        else:
-            depart = 100.0
-        serie, derniere = courbe(table, a_calculer, signal, univers, contexte, depart,
-                                 decisions_enregistrees(identifiant))
+    publie = pd.read_csv(SORTIE, parse_dates=["date"]).set_index("date").sort_index()
+    nouvel_intervalle = dates[dates >= ANCRE_COMPTABLE]
+    courbes, allocations = {}, []
+    for identifiant in STRATEGIES:
+        evenements = decisions_enregistrees(identifiant, dates)
+        serie, poids = courbe(table, nouvel_intervalle, publie.at[ANCRE_COMPTABLE, identifiant], evenements)
         courbes[identifiant] = serie
-        liquide = 1.0 - sum(derniere.values())
-        for actif, poids in sorted(derniere.items()):
-            allocations.append({"strategy_id": identifiant, "asset_id": actif,
-                                "weight_pct": round(100 * poids, 6)})
-        allocations.append({"strategy_id": identifiant, "asset_id": FONDS_EURO,
-                            "weight_pct": round(100 * liquide, 6)})
-        decisions.append((identifiant, a_calculer[-1], derniere, liquide))
+        allocations.extend({"strategy_id": identifiant, "asset_id": actif, "weight_pct": round(100 * poids_actif, 6)}
+                           for actif, poids_actif in poids.items())
 
-    if not nouvelles_valorisations:
-        # Les règles sont des fonctions de la date : la même clôture donne la
-        # même allocation, avec ou sans passage par les courbes.
-        for identifiant, signal in STRATEGIES.items():
-            poids = signal(table, dates[-1], univers, contexte)
-            decisions.append((identifiant, dates[-1], poids, 1.0 - sum(poids.values())))
-        nouvelles_lignes = pd.DataFrame()
-        inscrites = inscrire_decisions(decisions, dates[-1])
-        print(f"Moteur Claude : {len(STRATEGIES)} stratégies, aucune date nouvelle, "
-              f"{inscrites} décision(s) inscrite(s).")
-        return 0
-
-    nouveau = pd.DataFrame(courbes)
-    nouveau.index.name = "date"
-    nouvelles_lignes = nouveau.loc[nouveau.index > socle]
-    # Une stratégie publiée pour la première fois naît à la dernière date déjà
-    # valorisée : sa base 100 est posée ce jour-là, et rien avant.
-    naissances = {c: nouveau[c] for c in nouveau.columns if c not in publie.columns}
-
-    # Contrôle avant écriture : aucune valeur déjà publiée ne doit changer.
-    complet = publie.set_index("date")
-    for colonne in nouvelles_lignes.columns:
-        if colonne not in complet.columns:
-            complet[colonne] = pd.NA
-    complet = complet.loc[complet.index <= socle]
-    complet = pd.concat([complet, nouvelles_lignes.reindex(columns=complet.columns)])
-    for colonne, serie in naissances.items():
-        for date, valeur in serie.items():
-            if date in complet.index:
-                complet.loc[date, colonne] = valeur
-    verification = complet.loc[complet.index <= socle]
-    origine = publie.set_index("date")
-    origine = origine.loc[origine.index <= socle]
-    for colonne in origine.columns:
-        avant = origine[colonne].dropna()
-        apres = verification[colonne].reindex(avant.index)
-        if not avant.round(10).equals(apres.round(10)):
-            raise RuntimeError(f"Valeur publiée modifiée sur {colonne} : écriture refusée.")
-
-    complet.sort_index().to_csv(SORTIE, date_format="%Y-%m-%d")
+    suite = pd.DataFrame(courbes).loc[lambda data: data.index > ANCRE_COMPTABLE]
+    resultat = publie.loc[:ANCRE_COMPTABLE]
+    if not suite.empty:
+        resultat = pd.concat([resultat, suite])
+    resultat.index.name = "date"
+    resultat.to_csv(SORTIE, date_format="%Y-%m-%d")
     pd.DataFrame(allocations).to_csv(ALLOCATIONS, index=False)
-
-    inscrites = inscrire_decisions(decisions, a_calculer[-1])
-
-    print(f"Moteur Claude : {len(STRATEGIES)} stratégies, "
-          f"{len(nouvelles_lignes)} date(s) ajoutée(s), {inscrites} décision(s) inscrite(s).")
+    print(f"Claude : {len(suite)} clôture(s) recalculée(s) depuis le point de reprise.")
     return 0
 
 

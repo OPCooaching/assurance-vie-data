@@ -8,6 +8,8 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from portfolio_accounting import next_business_day
+
 BASELINE = Path("data/benchmarks/bernard_origin.csv")
 VALUATION_STATUS = Path("data/benchmarks/bernard_valuation_status.json")
 ACADEMIC = Path("data/academic/performance.csv")
@@ -200,15 +202,17 @@ def load_decision_history(name: str, names: dict[str, str]):
         date = record.get("effective_valuation_date") or record.get("decided_at_utc")
         warnings = list(record.get("warnings", []))
         decided = record.get("decided_at_utc")
-        if name == "chatgpt" and decided and date:
-            earliest = (pd.Timestamp(decided).tz_convert("Europe/Paris").normalize().tz_localize(None) + pd.offsets.BDay(1)).date()
-            if str(earliest) > date:
-                warnings.append("Revue reçue tardivement : exécution simulée reportée au prochain jour ouvré.")
-                date = str(earliest)
+        claude_recent = name == "claude" and date and date >= "2026-12-04"
+        if decided and date and (name == "chatgpt" or claude_recent):
+            earliest = next_business_day(decided).date().isoformat()
+            if earliest > date:
+                warnings.append("La date d’effet affichée correspond à la première clôture ouvrée après la décision.")
+                date = earliest
         raw.append({
             "decision_id": record.get("decision_id"),
             "date": date,
             "decided_at": decided,
+            "signal_date": record.get("signal_valuation_date") or (record.get("effective_valuation_date") if claude_recent else None),
             "strategy_id": record["strategy_id"],
             "strategy_version": record.get("strategy_version"),
             "decision_type": record["decision_type"],
@@ -224,7 +228,7 @@ def load_decision_history(name: str, names: dict[str, str]):
         if previous is None:
             previous = _previous_backtest_allocation(name, strategy_id, str(item.get("date") or ""))
         visible.append({
-            **{key: item[key] for key in ("decision_id", "date", "decided_at", "strategy_id", "strategy_version", "decision_type", "rationale", "warnings")},
+            **{key: item[key] for key in ("decision_id", "date", "decided_at", "signal_date", "strategy_id", "strategy_version", "decision_type", "rationale", "warnings")},
             "target_allocation_percent": {
                 names.get(str(asset_id), str(asset_id)): weight
                 for asset_id, weight in allocation.items()

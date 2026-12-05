@@ -82,6 +82,8 @@ def explain_row(row: pd.Series) -> tuple[str, str]:
             "devise à vérifier",
             "La devise de cotation n’est pas validée ; le screener exclut ce support.",
         )
+    if row.get("price_freshness") == "stale":
+        return ("cours ancien", f"Dernier cours le {row['date']} ({int(row['price_age_days'])} jours).")
     if pd.isna(observations) or observations < MIN_OBSERVATIONS:
         return (
             "historique insuffisant",
@@ -115,7 +117,12 @@ def main():
     ).merge(indicators, on="asset_id", how="left", suffixes=("", "_indicator")).merge(
         volume, on="asset_id", how="left"
     )
-    df["volume_available"] = df["volume_available"].fillna(False).astype(bool)
+    freshness_path = Path("data/quality/price_freshness.json")
+    if freshness_path.exists():
+        freshness = json.loads(freshness_path.read_text(encoding="utf-8"))["supports"]
+        df = df.merge(pd.DataFrame(freshness)[["asset_id", "status", "age_days"]].rename(
+            columns={"status": "price_freshness", "age_days": "price_age_days"}), on="asset_id", how="left")
+    df["volume_available"] = df["volume_available"].eq(True)
 
     states = df.apply(explain_row, axis=1)
     df["screening_status"] = [state[0] for state in states]
@@ -171,6 +178,8 @@ def main():
             "history_status": row.get("history_status") or None,
             "status": row["screening_status"],
             "note": row["screening_note"],
+            "last_price_date": row.get("date") if pd.notna(row.get("date")) else None,
+            "price_age_days": clean_number(row.get("price_age_days")),
             "observations": int(row["observations"]) if pd.notna(row.get("observations")) else 0,
             "volume_available": bool(row["volume_available"]),
             "volume_ratio_20d": clean_number(row.get("volume_ratio_20d")),

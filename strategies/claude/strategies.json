@@ -153,7 +153,7 @@
     "claude-dollar-energie": {
       "label": "Claude H — Dollar et énergie",
       "status": "live_paper_tracking",
-      "version": "v0.2",
+      "version": "v0.3",
       "resume": "Cette règle choisit les zones géographiques et les secteurs selon deux prix extérieurs aux supports détenus : la force du dollar et le prix du pétrole. Elle ne regarde pas la performance passée des supports pour les sélectionner.",
       "objectif": "Le dollar et l'énergie sont deux prix qui redistribuent la rentabilité entre zones et entre secteurs, indépendamment de la tendance des marchés. Un dollar qui se renforce durcit les conditions de financement des économies endettées en dollars, pèse sur les marchés émergents et sur les matières premières, et avantage les exportateurs de la zone euro dont les ventes sont libellées en dollars. Un dollar qui faiblit produit l'inverse. Un pétrole qui s'envole transfère du revenu des pays importateurs vers les producteurs, comprime les marges des secteurs consommateurs d'énergie et soutient les ressources de base. Un pétrole qui s'effondre produit l'inverse. Ces deux prix bougent souvent avant que les effets apparaissent dans les résultats des entreprises, et donc avant que les tendances boursières ne les reflètent. La règle les traite comme deux axes et retient quatre régimes.",
       "regle": "Chaque lundi, la variation sur soixante séances du dollar pondéré par le commerce et celle du brent déterminent un régime parmi quatre. Chaque régime a une composition fixée d'avance, choisie pour la logique économique du régime et non pour sa performance passée.",

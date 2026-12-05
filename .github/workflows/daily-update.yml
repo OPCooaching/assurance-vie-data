@@ -6,8 +6,8 @@ on:
     paths:
       - "data/refresh-request.txt"
   schedule:
-    # Collecte et calculs des jours ouvrés, après la clôture européenne.
-    - cron: "45 20 * * 1-5"
+    # Cours datés du jour précédent, après la fermeture des marchés couverts.
+    - cron: "15 2 * * 2-6"
     # Revue hebdomadaire Claude : samedi 12 h UTC, soit 14 h à Paris en heure
     # d'été et 13 h en heure d'hiver. Les marchés sont fermés, aucune date de
     # valorisation nouvelle n'apparaît : ce passage sert à décider, sur la
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -41,7 +42,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate portfolio accounting
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s strategies/claude/tests -v
 
       - name: Build universe
         run: python scripts/build_universe.py
@@ -51,7 +54,7 @@ jobs:
 
       - name: Resolve missing market symbols
         env:
-          RESOLVE_LIMIT: "500"
+          RESOLVE_LIMIT: "30"
         run: python scripts/resolve_symbols.py
 
       - name: Update prices
@@ -59,21 +62,6 @@ jobs:
 
       - name: Validate normalised market data
         run: python scripts/validate_market_data.py
-
-      # The observed account valuation requires validated prices, not macro
-      # indicators. Publish it independently before a macro freshness failure
-      # can stop theoretical strategy calculations. No quality gate is bypassed.
-      - name: Publish observed real portfolio from validated prices
-        run: |
-          python scripts/compute_real_portfolio.py
-          python scripts/validate_public_data.py
-          git config user.name "assurance-vie-data-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/benchmarks/bernard_real.csv docs/data/bernard-real.json
-          if ! git diff --cached --quiet; then
-            git commit -m "data: update observed real portfolio from validated prices"
-            git push
-          fi
 
       - name: Update existing external context data
         run: python scripts/update_context_data.py
@@ -118,7 +106,9 @@ jobs:
         run: python scripts/record_pipeline_success.py
 
       - name: Final privacy check
-        run: python scripts/validate_public_data.py
+        run: |
+          python scripts/validate_public_data.py
+          node tests/check_dashboard.cjs
 
       - name: Commit generated data
         run: |

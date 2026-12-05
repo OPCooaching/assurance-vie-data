@@ -333,4 +333,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Moteur historique désactivé. Utiliser strategies/claude/moteur.py.")

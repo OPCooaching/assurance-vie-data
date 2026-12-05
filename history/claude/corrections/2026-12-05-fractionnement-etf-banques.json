@@ -1,0 +1,959 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "declared_correction",
+  "date": "2026-12-05",
+  "author": "claude",
+  "demande_par": "Olivier (demande d'assainissement de la base du 05/12/2026)",
+  "fichier": "data/claude/performance.csv",
+  "periode": "2026-10-27 → 2026-12-04",
+  "cause": "Le 27/10/2026, les parts de l'ETF Amundi Euro Stoxx Banks (LU1829219390) ont été fractionnées, une part ancienne devenant quatre-vingts parts nouvelles. La collecte quotidienne ajoutait les cours nouveaux à la suite de l'historique ancien sans le réajuster : le fichier commun des prix affichait donc une chute de 98,7 % en une séance, qui n'a jamais eu lieu. Claude G détenait 10 % de ce support ce jour-là et a enregistré une perte fictive d'environ neuf points. L'historique des prix a été retéléchargé en entier le 05/12/2026 et ne contient plus ce saut. La même mécanique retirait aussi aux supports distribuants le montant de leurs dividendes, et la conversion en euros a été resserrée le même jour : d'où les écarts plus petits sur les autres courbes.",
+  "correction": "Les huit courbes ont été recalculées une seule fois à partir de leur valeur du 26/10/2026, restée inchangée, avec les prix corrigés et les décisions réellement enregistrées, selon la même convention d'application qu'à l'origine. Aucune valeur antérieure au 27/10/2026 et aucune décision n'ont été modifiées.",
+  "limite": "Les décisions du 29/10 au 26/11/2026 ont été prises en lisant la série fausse : l'ETF banques y paraissait effondré et a été écarté par les filtres de tendance, de momentum et d'ampleur. Ces décisions restent telles quelles dans l'historique. Les courbes corrigées mesurent donc ce qu'ont rapporté des décisions prises sur une donnée en partie fausse.",
+  "prevention": "Le moteur tient désormais pour indisponible tout cours de fonds ou d'ETF qui saute de plus de 30 % en une séance : le saut n'est pas compté comme un rendement et le support est caché aux règles tant que la rupture est dans leur fenêtre de lecture. La cause première se trouve dans le script commun de collecte, hors de l'espace Claude.",
+  "valeurs": {
+    "claude_socle_satellites": {
+      "2026-10-27": {
+        "publie_avant": 98.63655,
+        "corrige": 98.63655
+      },
+      "2026-10-28": {
+        "publie_avant": 98.917238,
+        "corrige": 98.917238
+      },
+      "2026-10-29": {
+        "publie_avant": 98.706293,
+        "corrige": 98.706293
+      },
+      "2026-10-30": {
+        "publie_avant": 97.745213,
+        "corrige": 97.745213
+      },
+      "2026-11-02": {
+        "publie_avant": 98.01375,
+        "corrige": 98.01375
+      },
+      "2026-11-03": {
+        "publie_avant": 97.613395,
+        "corrige": 97.613395
+      },
+      "2026-11-04": {
+        "publie_avant": 97.794925,
+        "corrige": 97.794925
+      },
+      "2026-11-05": {
+        "publie_avant": 96.289631,
+        "corrige": 96.289631
+      },
+      "2026-11-06": {
+        "publie_avant": 96.219507,
+        "corrige": 96.219507
+      },
+      "2026-11-09": {
+        "publie_avant": 96.247427,
+        "corrige": 96.247427
+      },
+      "2026-11-10": {
+        "publie_avant": 96.291428,
+        "corrige": 96.291428
+      },
+      "2026-11-11": {
+        "publie_avant": 96.366738,
+        "corrige": 96.366738
+      },
+      "2026-11-12": {
+        "publie_avant": 96.480144,
+        "corrige": 96.480144
+      },
+      "2026-11-13": {
+        "publie_avant": 96.501409,
+        "corrige": 96.501409
+      },
+      "2026-11-16": {
+        "publie_avant": 96.533004,
+        "corrige": 96.533004
+      },
+      "2026-11-17": {
+        "publie_avant": 96.400782,
+        "corrige": 96.400782
+      },
+      "2026-11-18": {
+        "publie_avant": 96.361814,
+        "corrige": 96.361814
+      },
+      "2026-11-19": {
+        "publie_avant": 96.293011,
+        "corrige": 96.293011
+      },
+      "2026-11-20": {
+        "publie_avant": 96.27,
+        "corrige": 96.27
+      },
+      "2026-11-23": {
+        "publie_avant": 96.360572,
+        "corrige": 96.360572
+      },
+      "2026-11-24": {
+        "publie_avant": 96.36997,
+        "corrige": 96.36997
+      },
+      "2026-11-25": {
+        "publie_avant": 96.362303,
+        "corrige": 96.362303
+      },
+      "2026-11-26": {
+        "publie_avant": 96.473309,
+        "corrige": 96.473309
+      },
+      "2026-11-27": {
+        "publie_avant": 96.518105,
+        "corrige": 96.518105
+      },
+      "2026-11-30": {
+        "publie_avant": 96.518105,
+        "corrige": 96.531495
+      },
+      "2026-12-01": {
+        "publie_avant": 96.528128,
+        "corrige": 96.54152
+      },
+      "2026-12-02": {
+        "publie_avant": 96.620004,
+        "corrige": 96.633409
+      },
+      "2026-12-03": {
+        "publie_avant": 96.633923,
+        "corrige": 96.64733
+      },
+      "2026-12-04": {
+        "publie_avant": 96.703479,
+        "corrige": 96.716895
+      }
+    },
+    "claude_risque_cible": {
+      "2026-10-27": {
+        "publie_avant": 98.361253,
+        "corrige": 98.361253
+      },
+      "2026-10-28": {
+        "publie_avant": 98.696967,
+        "corrige": 98.696967
+      },
+      "2026-10-29": {
+        "publie_avant": 98.444502,
+        "corrige": 98.444502
+      },
+      "2026-10-30": {
+        "publie_avant": 97.29471,
+        "corrige": 97.29471
+      },
+      "2026-11-02": {
+        "publie_avant": 97.615362,
+        "corrige": 97.615362
+      },
+      "2026-11-03": {
+        "publie_avant": 97.137035,
+        "corrige": 97.137035
+      },
+      "2026-11-04": {
+        "publie_avant": 97.353913,
+        "corrige": 97.353913
+      },
+      "2026-11-05": {
+        "publie_avant": 95.556333,
+        "corrige": 95.556333
+      },
+      "2026-11-06": {
+        "publie_avant": 95.472709,
+        "corrige": 95.472709
+      },
+      "2026-11-09": {
+        "publie_avant": 95.505953,
+        "corrige": 95.505953
+      },
+      "2026-11-10": {
+        "publie_avant": 95.558347,
+        "corrige": 95.558347
+      },
+      "2026-11-11": {
+        "publie_avant": 95.648032,
+        "corrige": 95.648032
+      },
+      "2026-11-12": {
+        "publie_avant": 95.783104,
+        "corrige": 95.783104
+      },
+      "2026-11-13": {
+        "publie_avant": 95.808438,
+        "corrige": 95.808438
+      },
+      "2026-11-16": {
+        "publie_avant": 95.84608,
+        "corrige": 95.84608
+      },
+      "2026-11-17": {
+        "publie_avant": 95.688542,
+        "corrige": 95.688542
+      },
+      "2026-11-18": {
+        "publie_avant": 95.642126,
+        "corrige": 95.642126
+      },
+      "2026-11-19": {
+        "publie_avant": 95.560179,
+        "corrige": 95.560179
+      },
+      "2026-11-20": {
+        "publie_avant": 95.532776,
+        "corrige": 95.532776
+      },
+      "2026-11-23": {
+        "publie_avant": 95.64063,
+        "corrige": 95.64063
+      },
+      "2026-11-24": {
+        "publie_avant": 95.651823,
+        "corrige": 95.651823
+      },
+      "2026-11-25": {
+        "publie_avant": 95.642691,
+        "corrige": 95.642691
+      },
+      "2026-11-26": {
+        "publie_avant": 95.774904,
+        "corrige": 95.774904
+      },
+      "2026-11-27": {
+        "publie_avant": 95.82827,
+        "corrige": 95.82827
+      },
+      "2026-11-30": {
+        "publie_avant": 95.82827,
+        "corrige": 95.844224
+      },
+      "2026-12-01": {
+        "publie_avant": 95.840211,
+        "corrige": 95.856167
+      },
+      "2026-12-02": {
+        "publie_avant": 95.949678,
+        "corrige": 95.965652
+      },
+      "2026-12-03": {
+        "publie_avant": 95.966265,
+        "corrige": 95.982241
+      },
+      "2026-12-04": {
+        "publie_avant": 96.049154,
+        "corrige": 96.065145
+      }
+    },
+    "claude_double_filtre": {
+      "2026-10-27": {
+        "publie_avant": 98.862262,
+        "corrige": 98.862262
+      },
+      "2026-10-28": {
+        "publie_avant": 98.868171,
+        "corrige": 98.868171
+      },
+      "2026-10-29": {
+        "publie_avant": 98.868827,
+        "corrige": 98.868827
+      },
+      "2026-10-30": {
+        "publie_avant": 98.879327,
+        "corrige": 98.879327
+      },
+      "2026-11-02": {
+        "publie_avant": 98.876048,
+        "corrige": 98.876048
+      },
+      "2026-11-03": {
+        "publie_avant": 98.880314,
+        "corrige": 98.880314
+      },
+      "2026-11-04": {
+        "publie_avant": 98.887203,
+        "corrige": 98.887203
+      },
+      "2026-11-05": {
+        "publie_avant": 98.890157,
+        "corrige": 98.890157
+      },
+      "2026-11-06": {
+        "publie_avant": 98.886547,
+        "corrige": 98.886547
+      },
+      "2026-11-09": {
+        "publie_avant": 98.895404,
+        "corrige": 98.895404
+      },
+      "2026-11-10": {
+        "publie_avant": 98.900655,
+        "corrige": 98.900655
+      },
+      "2026-11-11": {
+        "publie_avant": 98.901311,
+        "corrige": 98.901311
+      },
+      "2026-11-12": {
+        "publie_avant": 98.91345,
+        "corrige": 98.91345
+      },
+      "2026-11-13": {
+        "publie_avant": 98.919025,
+        "corrige": 98.919025
+      },
+      "2026-11-16": {
+        "publie_avant": 98.920992,
+        "corrige": 98.920992
+      },
+      "2026-11-17": {
+        "publie_avant": 98.922959,
+        "corrige": 98.922959
+      },
+      "2026-11-18": {
+        "publie_avant": 98.925586,
+        "corrige": 98.925586
+      },
+      "2026-11-19": {
+        "publie_avant": 98.939359,
+        "corrige": 98.939359
+      },
+      "2026-11-20": {
+        "publie_avant": 98.937723,
+        "corrige": 98.937723
+      },
+      "2026-11-23": {
+        "publie_avant": 98.945589,
+        "corrige": 98.945589
+      },
+      "2026-11-24": {
+        "publie_avant": 98.94723,
+        "corrige": 98.94723
+      },
+      "2026-11-25": {
+        "publie_avant": 98.948871,
+        "corrige": 98.948871
+      },
+      "2026-11-26": {
+        "publie_avant": 98.96297,
+        "corrige": 98.96297
+      },
+      "2026-11-27": {
+        "publie_avant": 98.971165,
+        "corrige": 98.971165
+      },
+      "2026-11-30": {
+        "publie_avant": 98.971165,
+        "corrige": 98.970184
+      },
+      "2026-12-01": {
+        "publie_avant": 98.968213,
+        "corrige": 98.967233
+      },
+      "2026-12-02": {
+        "publie_avant": 98.977062,
+        "corrige": 98.976082
+      },
+      "2026-12-03": {
+        "publie_avant": 98.984605,
+        "corrige": 98.983625
+      },
+      "2026-12-04": {
+        "publie_avant": 98.992798,
+        "corrige": 98.991817
+      }
+    },
+    "claude_momentum_multi": {
+      "2026-10-27": {
+        "publie_avant": 94.335706,
+        "corrige": 94.335705
+      },
+      "2026-10-28": {
+        "publie_avant": 94.400165,
+        "corrige": 94.400164
+      },
+      "2026-10-29": {
+        "publie_avant": 94.113454,
+        "corrige": 94.113453
+      },
+      "2026-10-30": {
+        "publie_avant": 92.653946,
+        "corrige": 92.653946
+      },
+      "2026-11-02": {
+        "publie_avant": 92.84479,
+        "corrige": 92.84479
+      },
+      "2026-11-03": {
+        "publie_avant": 92.053534,
+        "corrige": 92.053534
+      },
+      "2026-11-04": {
+        "publie_avant": 92.21423,
+        "corrige": 92.214229
+      },
+      "2026-11-05": {
+        "publie_avant": 90.496717,
+        "corrige": 90.496716
+      },
+      "2026-11-06": {
+        "publie_avant": 90.563093,
+        "corrige": 90.563092
+      },
+      "2026-11-09": {
+        "publie_avant": 91.337173,
+        "corrige": 91.337173
+      },
+      "2026-11-10": {
+        "publie_avant": 91.386541,
+        "corrige": 91.439783
+      },
+      "2026-11-11": {
+        "publie_avant": 92.052919,
+        "corrige": 92.106549
+      },
+      "2026-11-12": {
+        "publie_avant": 92.333363,
+        "corrige": 92.387156
+      },
+      "2026-11-13": {
+        "publie_avant": 92.077473,
+        "corrige": 92.153585
+      },
+      "2026-11-16": {
+        "publie_avant": 91.779061,
+        "corrige": 91.854928
+      },
+      "2026-11-17": {
+        "publie_avant": 90.993882,
+        "corrige": 91.069099
+      },
+      "2026-11-18": {
+        "publie_avant": 90.776529,
+        "corrige": 90.851566
+      },
+      "2026-11-19": {
+        "publie_avant": 90.366233,
+        "corrige": 90.440931
+      },
+      "2026-11-20": {
+        "publie_avant": 89.118765,
+        "corrige": 88.790558
+      },
+      "2026-11-23": {
+        "publie_avant": 90.792083,
+        "corrige": 90.457713
+      },
+      "2026-11-24": {
+        "publie_avant": 89.939781,
+        "corrige": 89.608551
+      },
+      "2026-11-25": {
+        "publie_avant": 89.11486,
+        "corrige": 88.786667
+      },
+      "2026-11-26": {
+        "publie_avant": 90.101099,
+        "corrige": 89.769275
+      },
+      "2026-11-27": {
+        "publie_avant": 90.523767,
+        "corrige": 90.404891
+      },
+      "2026-11-30": {
+        "publie_avant": 90.523767,
+        "corrige": 90.871162
+      },
+      "2026-12-01": {
+        "publie_avant": 91.076231,
+        "corrige": 91.570802
+      },
+      "2026-12-02": {
+        "publie_avant": 91.158893,
+        "corrige": 91.782298
+      },
+      "2026-12-03": {
+        "publie_avant": 91.327673,
+        "corrige": 91.928519
+      },
+      "2026-12-04": {
+        "publie_avant": 90.986055,
+        "corrige": 91.584653
+      }
+    },
+    "claude_momentum_prudent": {
+      "2026-10-27": {
+        "publie_avant": 94.722304,
+        "corrige": 94.722303
+      },
+      "2026-10-28": {
+        "publie_avant": 94.733881,
+        "corrige": 94.73388
+      },
+      "2026-10-29": {
+        "publie_avant": 94.636574,
+        "corrige": 94.636573
+      },
+      "2026-10-30": {
+        "publie_avant": 93.624155,
+        "corrige": 93.624154
+      },
+      "2026-11-02": {
+        "publie_avant": 93.74068,
+        "corrige": 93.740679
+      },
+      "2026-11-03": {
+        "publie_avant": 93.175055,
+        "corrige": 93.175054
+      },
+      "2026-11-04": {
+        "publie_avant": 93.607312,
+        "corrige": 93.607312
+      },
+      "2026-11-05": {
+        "publie_avant": 92.353703,
+        "corrige": 92.353702
+      },
+      "2026-11-06": {
+        "publie_avant": 92.162868,
+        "corrige": 92.162867
+      },
+      "2026-11-09": {
+        "publie_avant": 92.171122,
+        "corrige": 92.171121
+      },
+      "2026-11-10": {
+        "publie_avant": 92.176017,
+        "corrige": 92.176015
+      },
+      "2026-11-11": {
+        "publie_avant": 92.176628,
+        "corrige": 92.176626
+      },
+      "2026-11-12": {
+        "publie_avant": 92.187941,
+        "corrige": 92.18794
+      },
+      "2026-11-13": {
+        "publie_avant": 92.193138,
+        "corrige": 92.193136
+      },
+      "2026-11-16": {
+        "publie_avant": 92.194971,
+        "corrige": 92.19497
+      },
+      "2026-11-17": {
+        "publie_avant": 92.196804,
+        "corrige": 92.196803
+      },
+      "2026-11-18": {
+        "publie_avant": 92.199253,
+        "corrige": 92.199252
+      },
+      "2026-11-19": {
+        "publie_avant": 92.212089,
+        "corrige": 92.212087
+      },
+      "2026-11-20": {
+        "publie_avant": 92.210564,
+        "corrige": 92.210562
+      },
+      "2026-11-23": {
+        "publie_avant": 92.217895,
+        "corrige": 92.217894
+      },
+      "2026-11-24": {
+        "publie_avant": 92.219425,
+        "corrige": 92.219423
+      },
+      "2026-11-25": {
+        "publie_avant": 92.220954,
+        "corrige": 92.220953
+      },
+      "2026-11-26": {
+        "publie_avant": 92.234095,
+        "corrige": 92.234093
+      },
+      "2026-11-27": {
+        "publie_avant": 92.241732,
+        "corrige": 92.241731
+      },
+      "2026-11-30": {
+        "publie_avant": 92.241732,
+        "corrige": 92.240817
+      },
+      "2026-12-01": {
+        "publie_avant": 92.238981,
+        "corrige": 92.238066
+      },
+      "2026-12-02": {
+        "publie_avant": 92.247229,
+        "corrige": 92.246314
+      },
+      "2026-12-03": {
+        "publie_avant": 92.254259,
+        "corrige": 92.253344
+      },
+      "2026-12-04": {
+        "publie_avant": 92.261895,
+        "corrige": 92.260979
+      }
+    },
+    "claude_dispersion": {
+      "2026-10-27": {
+        "publie_avant": 101.525399,
+        "corrige": 101.525399
+      },
+      "2026-10-28": {
+        "publie_avant": 100.805987,
+        "corrige": 100.805987
+      },
+      "2026-10-29": {
+        "publie_avant": 100.587122,
+        "corrige": 100.587122
+      },
+      "2026-10-30": {
+        "publie_avant": 100.775716,
+        "corrige": 100.772915
+      },
+      "2026-11-02": {
+        "publie_avant": 101.044854,
+        "corrige": 101.042045
+      },
+      "2026-11-03": {
+        "publie_avant": 100.583252,
+        "corrige": 100.580456
+      },
+      "2026-11-04": {
+        "publie_avant": 101.025389,
+        "corrige": 101.022581
+      },
+      "2026-11-05": {
+        "publie_avant": 100.926753,
+        "corrige": 100.948555
+      },
+      "2026-11-06": {
+        "publie_avant": 101.104209,
+        "corrige": 101.065498
+      },
+      "2026-11-09": {
+        "publie_avant": 101.651198,
+        "corrige": 101.612277
+      },
+      "2026-11-10": {
+        "publie_avant": 101.61617,
+        "corrige": 101.651322
+      },
+      "2026-11-11": {
+        "publie_avant": 101.97125,
+        "corrige": 102.006524
+      },
+      "2026-11-12": {
+        "publie_avant": 102.036853,
+        "corrige": 102.07215
+      },
+      "2026-11-13": {
+        "publie_avant": 101.851044,
+        "corrige": 101.89491
+      },
+      "2026-11-16": {
+        "publie_avant": 101.474864,
+        "corrige": 101.518568
+      },
+      "2026-11-17": {
+        "publie_avant": 100.778186,
+        "corrige": 100.82159
+      },
+      "2026-11-18": {
+        "publie_avant": 100.236046,
+        "corrige": 100.279216
+      },
+      "2026-11-19": {
+        "publie_avant": 99.889257,
+        "corrige": 99.932278
+      },
+      "2026-11-20": {
+        "publie_avant": 98.9472,
+        "corrige": 98.851567
+      },
+      "2026-11-23": {
+        "publie_avant": 99.666067,
+        "corrige": 99.56974
+      },
+      "2026-11-24": {
+        "publie_avant": 99.736053,
+        "corrige": 99.639658
+      },
+      "2026-11-25": {
+        "publie_avant": 99.142912,
+        "corrige": 99.04709
+      },
+      "2026-11-26": {
+        "publie_avant": 100.258302,
+        "corrige": 100.161402
+      },
+      "2026-11-27": {
+        "publie_avant": 101.076913,
+        "corrige": 101.112009
+      },
+      "2026-11-30": {
+        "publie_avant": 101.267484,
+        "corrige": 101.564627
+      },
+      "2026-12-01": {
+        "publie_avant": 101.494557,
+        "corrige": 101.862055
+      },
+      "2026-12-02": {
+        "publie_avant": 101.628663,
+        "corrige": 102.040448
+      },
+      "2026-12-03": {
+        "publie_avant": 101.424528,
+        "corrige": 101.734567
+      },
+      "2026-12-04": {
+        "publie_avant": 101.116381,
+        "corrige": 101.425478
+      }
+    },
+    "claude_contrarien": {
+      "2026-10-27": {
+        "publie_avant": 90.090774,
+        "corrige": 99.946496
+      },
+      "2026-10-28": {
+        "publie_avant": 90.300289,
+        "corrige": 100.178931
+      },
+      "2026-10-29": {
+        "publie_avant": 90.026685,
+        "corrige": 99.576308
+      },
+      "2026-10-30": {
+        "publie_avant": 88.375296,
+        "corrige": 97.265344
+      },
+      "2026-11-02": {
+        "publie_avant": 89.171062,
+        "corrige": 98.141159
+      },
+      "2026-11-03": {
+        "publie_avant": 88.380578,
+        "corrige": 97.271157
+      },
+      "2026-11-04": {
+        "publie_avant": 90.02574,
+        "corrige": 99.081813
+      },
+      "2026-11-05": {
+        "publie_avant": 89.388973,
+        "corrige": 98.516775
+      },
+      "2026-11-06": {
+        "publie_avant": 89.496866,
+        "corrige": 98.908063
+      },
+      "2026-11-09": {
+        "publie_avant": 90.420845,
+        "corrige": 99.929205
+      },
+      "2026-11-10": {
+        "publie_avant": 90.292558,
+        "corrige": 99.787428
+      },
+      "2026-11-11": {
+        "publie_avant": 91.861374,
+        "corrige": 101.521215
+      },
+      "2026-11-12": {
+        "publie_avant": 91.709106,
+        "corrige": 101.352935
+      },
+      "2026-11-13": {
+        "publie_avant": 90.853003,
+        "corrige": 100.406807
+      },
+      "2026-11-16": {
+        "publie_avant": 90.406917,
+        "corrige": 99.913812
+      },
+      "2026-11-17": {
+        "publie_avant": 89.179154,
+        "corrige": 98.556942
+      },
+      "2026-11-18": {
+        "publie_avant": 89.457748,
+        "corrige": 98.864832
+      },
+      "2026-11-19": {
+        "publie_avant": 89.772374,
+        "corrige": 99.212543
+      },
+      "2026-11-20": {
+        "publie_avant": 87.134029,
+        "corrige": 96.296758
+      },
+      "2026-11-23": {
+        "publie_avant": 89.68511,
+        "corrige": 99.116102
+      },
+      "2026-11-24": {
+        "publie_avant": 88.166408,
+        "corrige": 97.437699
+      },
+      "2026-11-25": {
+        "publie_avant": 86.611071,
+        "corrige": 95.718807
+      },
+      "2026-11-26": {
+        "publie_avant": 88.525943,
+        "corrige": 97.835041
+      },
+      "2026-11-27": {
+        "publie_avant": 89.25679,
+        "corrige": 98.642742
+      },
+      "2026-11-30": {
+        "publie_avant": 89.25679,
+        "corrige": 99.951965
+      },
+      "2026-12-01": {
+        "publie_avant": 90.007201,
+        "corrige": 100.792293
+      },
+      "2026-12-02": {
+        "publie_avant": 89.746915,
+        "corrige": 100.500819
+      },
+      "2026-12-03": {
+        "publie_avant": 90.496808,
+        "corrige": 101.312383
+      },
+      "2026-12-04": {
+        "publie_avant": 89.330421,
+        "corrige": 100.006597
+      }
+    },
+    "claude_dollar_energie": {
+      "2026-10-27": {
+        "publie_avant": 98.910865,
+        "corrige": 98.910865
+      },
+      "2026-10-28": {
+        "publie_avant": 98.720052,
+        "corrige": 98.720052
+      },
+      "2026-10-29": {
+        "publie_avant": 98.798309,
+        "corrige": 98.798309
+      },
+      "2026-10-30": {
+        "publie_avant": 97.766268,
+        "corrige": 97.766268
+      },
+      "2026-11-02": {
+        "publie_avant": 98.132657,
+        "corrige": 98.132657
+      },
+      "2026-11-03": {
+        "publie_avant": 97.469543,
+        "corrige": 97.469543
+      },
+      "2026-11-04": {
+        "publie_avant": 98.380299,
+        "corrige": 98.380299
+      },
+      "2026-11-05": {
+        "publie_avant": 97.878932,
+        "corrige": 97.878932
+      },
+      "2026-11-06": {
+        "publie_avant": 97.437972,
+        "corrige": 97.437972
+      },
+      "2026-11-09": {
+        "publie_avant": 98.480826,
+        "corrige": 98.480826
+      },
+      "2026-11-10": {
+        "publie_avant": 98.143607,
+        "corrige": 98.143607
+      },
+      "2026-11-11": {
+        "publie_avant": 98.752352,
+        "corrige": 98.752352
+      },
+      "2026-11-12": {
+        "publie_avant": 98.57258,
+        "corrige": 98.57258
+      },
+      "2026-11-13": {
+        "publie_avant": 98.196984,
+        "corrige": 98.196984
+      },
+      "2026-11-16": {
+        "publie_avant": 97.631227,
+        "corrige": 97.631227
+      },
+      "2026-11-17": {
+        "publie_avant": 96.756564,
+        "corrige": 96.756564
+      },
+      "2026-11-18": {
+        "publie_avant": 95.67174,
+        "corrige": 95.67174
+      },
+      "2026-11-19": {
+        "publie_avant": 95.511365,
+        "corrige": 95.511365
+      },
+      "2026-11-20": {
+        "publie_avant": 93.682093,
+        "corrige": 93.682093
+      },
+      "2026-11-23": {
+        "publie_avant": 95.227987,
+        "corrige": 95.227987
+      },
+      "2026-11-24": {
+        "publie_avant": 93.889891,
+        "corrige": 93.889891
+      },
+      "2026-11-25": {
+        "publie_avant": 93.081388,
+        "corrige": 93.081388
+      },
+      "2026-11-26": {
+        "publie_avant": 94.441231,
+        "corrige": 94.441231
+      },
+      "2026-11-27": {
+        "publie_avant": 95.377189,
+        "corrige": 95.377189
+      },
+      "2026-11-30": {
+        "publie_avant": 95.377189,
+        "corrige": 95.75305
+      },
+      "2026-12-01": {
+        "publie_avant": 96.155971,
+        "corrige": 96.534901
+      },
+      "2026-12-02": {
+        "publie_avant": 96.380729,
+        "corrige": 96.760544
+      },
+      "2026-12-03": {
+        "publie_avant": 96.512248,
+        "corrige": 96.892582
+      },
+      "2026-12-04": {
+        "publie_avant": 96.279904,
+        "corrige": 96.659322
+      }
+    }
+  }
+}

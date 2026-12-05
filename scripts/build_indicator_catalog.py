@@ -52,6 +52,11 @@ def main() -> None:
 
     latest = pd.read_csv(INDICATORS)
     prices = pd.read_csv(PRICES)
+    freshness_path = Path("data/quality/price_freshness.json")
+    freshness = json.loads(freshness_path.read_text(encoding="utf-8"))["supports"] if freshness_path.exists() else []
+    stale = [item["asset_id"] for item in freshness if item["status"] == "stale"]
+    unavailable = sum(item["status"] == "unavailable" for item in freshness)
+    latest = latest.loc[~latest.asset_id.isin(stale)]
     observations = pd.to_numeric(latest["observations"], errors="coerce")
     price_ready = int((observations >= MIN_HISTORY).sum())
     trend_ready = int((observations >= 200).sum())
@@ -209,6 +214,8 @@ def main() -> None:
             ),
             "price_ready": price_ready,
             "volume_ready": volume_ready,
+            "stale_market_supports": len(stale),
+            "missing_market_supports": unavailable,
             "external_ready": sum(item["quality"] == "fresh" for item in external),
         },
         "groups": groups,

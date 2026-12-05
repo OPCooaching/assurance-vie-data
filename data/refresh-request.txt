@@ -3,3 +3,5 @@ Reprise complète de la revue du 24 octobre 2026; correction FX et univers daté
 2026-11-24 — Track confirmed portfolio observation of 2026-11-21 independently of macro freshness.
 
 2026-12-05 — Reprise contrôlée de la collecte et vérification des conversions EUR.
+
+2026-12-05 — Vérifier les clôtures, les historiques réajustés et le suivi Claude après audit.

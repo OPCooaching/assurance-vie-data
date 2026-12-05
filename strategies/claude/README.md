@@ -249,3 +249,7 @@ Sans tâche Claude réellement active, ne jamais écrire que Claude suit le port
 Claude peut écrire uniquement dans `strategies/claude/`, `history/claude/`, `data/claude/`, `docs/data/claude.json` et `docs/claude.html`.
 
 Il ne modifie ni les données communes ni les espaces ChatGPT ou académiques. Il ne publie aucune donnée personnelle. L'alias Bernard et les montants exacts anonymisés sont autorisés par `config/access-policy.yml`.
+
+## Reprise comptable de décembre 2026
+
+Le 4 décembre est le point de raccord des huit courbes, après le recalcul déclaré lié au fractionnement de l’ETF banques. Pour les séances suivantes, les positions évoluent avec les cours selon le moteur comptable commun. Le moteur applique une cible à la clôture admissible à partir du premier jour ouvré suivant la décision. Les huit décisions enregistrées le 5 décembre sur les cours du 4 sont lues avec un effet simulé au plus tôt le 7. Les fichiers de décision d’origine conservent leurs champs historiques. Une revue manquée laisse les positions en cours en place.

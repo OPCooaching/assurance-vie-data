@@ -24,12 +24,17 @@ def project(snapshot, prices):
     usable['date'] = usable['date'].astype(str)
     usable = usable.dropna(subset=['close_eur'])
     market = [h for h in holdings if h.get('reference_price') is not None]
-    series = {}
+    series, anchors = {}, {}
     for h in market:
+        asset = h['asset_id']
         if float(h['reference_price']) <= 0:
             raise ValueError('Reference prices must be positive')
-        rows = usable[(usable.asset_id == h['asset_id']) & (usable.date > h['price_date'])]
-        series[h['asset_id']] = rows.sort_values('date').drop_duplicates('date', keep='last')
+        rows = usable.loc[usable.asset_id.eq(asset)].sort_values('date').drop_duplicates('date', keep='last')
+        match = rows.loc[rows.date.eq(h['price_date']), 'close_eur']
+        # A provider may restate all prices after a split. Use a matched anchor
+        # on the very same price basis as the projected observations.
+        anchors[asset] = float(match.iloc[0]) if not match.empty else float(h['reference_price'])
+        series[asset] = rows.loc[rows.date > h['price_date']]
     dates = sorted({start} | {str(d) for rows in series.values() for d in rows.date if d > start})
     result = []
     for day in dates:
@@ -44,7 +49,7 @@ def project(snapshot, prices):
             price, price_day = float(h['reference_price']), h['price_date']
             if not known.empty:
                 price, price_day = float(known.iloc[-1].close_eur), str(known.iloc[-1].date)
-            value += amount * price / float(h['reference_price'])
+            value += amount * price / anchors[h['asset_id']] if not known.empty else amount
             if day != start and price_day < day:
                 stale.append({'asset_id': h['asset_id'], 'price_date': price_day})
                 if rows.empty:
@@ -136,8 +141,8 @@ def main():
     output = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
               'latest_snapshot': latest, 'segments': segments,
               'method': 'Dated observed positions; subsequent indicative valuation using EUR prices. '
-                        'No retroactive trades. Displayed reference prices are rounded; projections '
-                        'use observed line amounts multiplied by price ratios. Netissima is held '
+                        'No retroactive trades. Price ratios use a matching provider close as the anchor '
+                        'when available, otherwise the observed reference price. Netissima is held '
                         'at observed value pending confirmed interest credit. Fees and future '
                         'withdrawals are not invented; a programmed withdrawal is not a confirmed flow.'}
     OUT.parent.mkdir(parents=True, exist_ok=True)

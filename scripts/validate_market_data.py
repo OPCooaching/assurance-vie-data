@@ -2,16 +2,19 @@ from __future__ import annotations
 
 """Quality gate for shared market data before any strategy is recomputed."""
 
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from update_market_data import MAX_FX_AGE_DAYS, FX_AUDIT_COLUMNS
+from update_market_data import MAX_FX_AGE_DAYS, FX_AUDIT_COLUMNS, PRICE_STALE_DAYS
 
 
 PRICES = Path("data/prices/daily.csv")
 ANOMALIES = Path("data/quality/reversible_raw_ticks.csv")
+UNIVERSE = Path("config/universe.csv")
+FRESHNESS = Path("data/quality/price_freshness.json")
 REQUIRED = {
     "date", "asset_id", "symbol", "close_raw", "close_native", "close_eur",
     "close", "volume", "provider", "quote_currency", "exchange",
@@ -47,6 +50,33 @@ def reversible_ticks(frame: pd.DataFrame, column: str, suspicious_only: bool = F
     return pd.DataFrame(rows)
 
 
+def abrupt_fund_moves(prices, categories):
+    """Flag non-reconciled unit changes for fund and ETF histories."""
+    funds = categories[categories.str.upper().isin({"ETF", "OPCVM/FI"})].index
+    subset = prices.loc[prices["asset_id"].isin(funds)].sort_values(["asset_id", "date"]).copy()
+    returns = subset.groupby("asset_id")["close_native"].pct_change(fill_method=None)
+    flags = returns.abs().ge(0.30)
+    return subset.loc[flags, ["asset_id", "date"]].assign(return_pct=returns.loc[flags] * 100)
+
+
+def write_price_freshness(prices, universe, today):
+    latest = pd.to_datetime(prices["date"]).groupby(prices["asset_id"]).max()
+    result = []
+    for row in universe.itertuples():
+        last = latest.get(row.asset_id)
+        if last is None:
+            result.append({"asset_id": row.asset_id, "status": "unavailable", "last_date": None, "age_days": None})
+            continue
+        age = (today - last).days
+        result.append({"asset_id": row.asset_id, "status": "stale" if age > PRICE_STALE_DAYS else "available",
+                       "last_date": last.date().isoformat(), "age_days": age})
+    FRESHNESS.parent.mkdir(parents=True, exist_ok=True)
+    FRESHNESS.write_text(json.dumps({"as_of_date": today.date().isoformat(), "supports": result}, indent=2) + "\n",
+                         encoding="utf-8")
+    print(f"Price coverage: {sum(item['status'] == 'stale' for item in result)} stale, "
+          f"{sum(item['status'] == 'unavailable' for item in result)} without a market series.")
+
+
 def main():
     if not PRICES.exists():
         raise SystemExit("Market-data quality gate: data/prices/daily.csv is missing.")
@@ -69,8 +99,8 @@ def main():
     dates = pd.to_datetime(prices["date"], errors="coerce")
     latest_date = dates.max().normalize()
     today = pd.Timestamp.now(tz="UTC").normalize().tz_localize(None)
-    if dates.isna().any() or (dates > today).any() or prices.duplicated(["asset_id", "date"]).any():
-        raise SystemExit("Market-data quality gate: invalid, future or duplicate price dates.")
+    if dates.isna().any() or (dates >= today).any() or prices.duplicated(["asset_id", "date"]).any():
+        raise SystemExit("Market-data quality gate: invalid dates, an open/current session or duplicate price dates.")
     if (today - latest_date).days > 7:
         raise SystemExit("Market-data quality gate: prices are more than seven days old.")
 
@@ -103,6 +133,13 @@ def main():
         raise SystemExit(
             f"Market-data quality gate: {len(clean)} suspect reversible tick(s) remain in EUR-normalised prices."
         )
+    universe = pd.read_csv(UNIVERSE)
+    jumps = abrupt_fund_moves(prices, universe.set_index("asset_id")["category"])
+    if not jumps.empty:
+        print(jumps.to_csv(index=False))
+        raise SystemExit("Market-data quality gate: unresolved movement of at least 30% in a fund or ETF.")
+    write_price_freshness(prices, universe, today)
+
     print(
         f"Market-data quality gate passed through {latest_date.date().isoformat()}: {len(prices)} rows, "
         f"{prices.asset_id.nunique()} assets; {len(raw)} raw reversals audited, "
