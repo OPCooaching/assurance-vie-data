@@ -5,7 +5,11 @@
   "last_consolidated_date": "2026-12-01",
   "updated_at": "2026-12-05T14:03:00Z",
   "message": "La revue n'a pas pu être menée à terme : la collecte a échoué au contrôle de fraîcheur du taux euro/dollar, trop ancien. Les décisions des portefeuilles n'ont pas été mises à jour.",
-  "data_update_status": "failed",
-  "data_update_failed_at": "2026-12-05T02:41:58.658253+00:00",
-  "data_update_completed_at": "2026-11-06T11:40:37Z"
+  "data_update_status": "partial",
+  "data_update_completed_at": "2026-12-05T14:20:14.237635+00:00",
+  "data_update_as_of_date": "2026-12-04",
+  "data_update_consolidated_date": "2026-12-03",
+  "data_update_delayed_context": [
+    "DEXUSEU"
+  ]
 }

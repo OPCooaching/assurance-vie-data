@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-04--claude_socle_satellites",
+  "decided_at_utc": "2026-12-05T14:20:12+00:00",
+  "effective_valuation_date": "2026-12-04",
+  "author": "claude",
+  "strategy_id": "claude_socle_satellites",
+  "strategy_version": "v0.4",
+  "decision_type": "weekly_allocation",
+  "rationale": "Entrées : iShares MSCI EM ex-Chine UCITS ETF à 6,67 %, Amundi Euro STOXX Banks UCITS ETF capitalisant à 6,67 %. Allégés : Xtrackers II EUR Overnight Rate Swap UCITS ETF de 41,00 % à 27,67 %. Inchangés : 1 support(s).",
+  "target_allocation_percent": {
+    "IE00BL25JN58": 9.0,
+    "IE00BMG6Z448": 6.67,
+    "LU0290358497": 27.67,
+    "LU1829219390": 6.67,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 49.99
+  },
+  "mouvements": {
+    "entrees": [
+      {
+        "asset_id": "IE00BMG6Z448",
+        "nom": "iShares MSCI EM ex-Chine UCITS ETF",
+        "poids_pct": 6.67
+      },
+      {
+        "asset_id": "LU1829219390",
+        "nom": "Amundi Euro STOXX Banks UCITS ETF capitalisant",
+        "poids_pct": 6.67
+      }
+    ],
+    "sorties": [],
+    "renforces": [],
+    "alleges": [
+      {
+        "asset_id": "LU0290358497",
+        "nom": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "de_pct": 41.0,
+        "a_pct": 27.67
+      }
+    ],
+    "inchanges": [
+      {
+        "asset_id": "IE00BL25JN58",
+        "nom": "Xtrackers MSCI World Minimum Volatility UCITS ETF",
+        "poids_pct": 9.0
+      }
+    ],
+    "part_exposee_pct": 50.01,
+    "part_exposee_precedente_pct": 50.0
+  },
+  "warnings": []
+}
