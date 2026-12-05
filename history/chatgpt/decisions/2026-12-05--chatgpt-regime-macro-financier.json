@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-05T14:21:50Z",
+  "effective_valuation_date": "2026-12-07",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W49--chatgpt-regime-macro-financier",
+  "strategy_id": "chatgpt-regime-macro-financier",
+  "decision_type": "maintain",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-04",
+    "target_quote_dates": {
+      "FR0010315770": "2026-12-04",
+      "LU0290357846": "2026-12-04",
+      "LU2611731824": "2026-12-04"
+    },
+    "context": {
+      "NFCI": "2026-11-27",
+      "USEPUINDXD": "2026-12-03",
+      "VIXCLS": "2026-12-03"
+    }
+  },
+  "target_allocation_percent": {
+    "FR0010315770": 60.0,
+    "LU0290357846": 20.0,
+    "LU2611731824": 20.0
+  },
+  "rationale": "Le NFCI est à −0,407, l’incertitude politique à 162,43 est inférieure à son seuil de 556,74 et le VIX à 18,46 est sous 25. Aucune des trois alertes du modèle en vigueur ne se déclenche. L’allocation normale est maintenue.",
+  "warnings": [
+    "Suivi théorique. Aucun ordre réel.",
+    "Le taux DEXUSEU du 23 novembre est en retard. La règle v0.1 appliquée utilise le NFCI, l’incertitude américaine et le VIX."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  },
+  "rule_outputs": {
+    "state": "normal",
+    "flags": {
+      "nfci": false,
+      "uncertainty": false,
+      "vix": false
+    },
+    "publication_dates": {
+      "financial_conditions_us": "2026-11-27",
+      "policy_uncertainty_us": "2026-12-03",
+      "vix_us_equity_volatility": "2026-12-03"
+    },
+    "uncertainty_threshold": 556.74,
+    "data_quality": "provisional_revised_macro_data"
+  }
+}

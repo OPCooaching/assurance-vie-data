@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-05T14:21:50Z",
+  "effective_valuation_date": "2026-12-07",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W49--chatgpt-weekly-open-analysis",
+  "strategy_id": "chatgpt-weekly-open-analysis",
+  "decision_type": "rebalance",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-04",
+    "target_quote_dates": {
+      "LU0290358497": "2026-12-04",
+      "LU0290356871": "2026-12-04",
+      "IE00BL25JN58": "2026-12-04",
+      "IE00BM67HK77": "2026-12-04",
+      "FR0000120073": "2026-12-04",
+      "FR0010533075": "2026-12-04"
+    },
+    "context": {
+      "VIXCLS": "2026-12-03",
+      "NFCI": "2026-11-27",
+      "USEPUINDXD": "2026-12-03",
+      "ECBDFR": "2026-12-04"
+    }
+  },
+  "target_allocation_percent": {
+    "LU0290358497": 40.0,
+    "LU0290356871": 15.0,
+    "IE00BL25JN58": 15.0,
+    "IE00BM67HK77": 10.0,
+    "FR0000120073": 10.0,
+    "FR0010533075": 10.0
+  },
+  "rationale": "328 supports ont au moins 120 observations et un cours au 3 ou au 4 décembre. 111 sont en hausse sur 20, 60 et 120 séances. Le VIX à 18,46 et le NFCI négatif accompagnent cette reprise. Je conserve 45 % d’actions réparties entre un ETF mondial de faible volatilité, la santé mondiale, Air Liquide et Getlink. Deutsche Börse sort après un recul sur 20 séances. La poche défensive associe 40 % de monétaire et 15 % d’obligations d’État de la zone euro de 1 à 3 ans. La BCE rémunère ses dépôts à 2,50 %. La volatilité du panier diversifié de B reste élevée, ce qui contredit une hausse généralisée du risque. Le Brent, le dollar large et l’indicateur d’activité ont été examinés sans fournir de signal déterminant pour cette allocation. Le DEXUSEU en retard est écarté.",
+  "warnings": [
+    "Suivi théorique. Aucun ordre réel."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  },
+  "reviewed_universe": {
+    "total_supports": 464,
+    "price_comparable_supports": 328,
+    "positive_on_20_60_120_sessions": 111
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-05T14:21:50Z",
+  "effective_valuation_date": "2026-12-07",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W49--chatgpt-volatilite-pilotee",
+  "strategy_id": "chatgpt-volatilite-pilotee",
+  "decision_type": "rebalance",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-04",
+    "target_quote_dates": {
+      "FR0010315770": "2026-12-04",
+      "LU0290357846": "2026-12-04",
+      "LU0478205379": "2026-12-04",
+      "LU2611731824": "2026-12-04",
+      "LU0290358497": "2026-12-04"
+    },
+    "context": {
+      "VIXCLS": "2026-12-03"
+    }
+  },
+  "target_allocation_percent": {
+    "FR0010315770": 11.891646,
+    "LU0290357846": 11.891646,
+    "LU0478205379": 11.891646,
+    "LU2611731824": 11.891646,
+    "LU0290358497": 52.433416
+  },
+  "rationale": "La volatilité annualisée sur vingt séances atteint 21,02 % et la poche risquée représente 47,57 % avec une cible de volatilité de 10 %. Le risque est réparti également entre les quatre supports. Le solde va au monétaire.",
+  "warnings": [
+    "Suivi théorique. Aucun ordre réel."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  },
+  "rule_outputs": {
+    "realised_volatility": 0.21023161196041099,
+    "risk_exposure": 0.47566585761056307
+  }
+}

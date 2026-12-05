@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-05T14:21:50Z",
+  "effective_valuation_date": "2026-12-07",
+  "author": "chatgpt",
+  "strategy_version": "règle de référence",
+  "decision_id": "2026-W49--permanent_portfolio",
+  "strategy_id": "permanent_portfolio",
+  "decision_type": "maintain",
+  "execution_assumption": "academic_rule_control_log",
+  "data_as_of": {
+    "prices": "2026-12-04",
+    "target_quote_dates": {
+      "FR0010315770": "2026-12-04",
+      "LU0290357846": "2026-12-04",
+      "LU0290358497": "2026-12-04",
+      "LU2611731824": "2026-12-04"
+    }
+  },
+  "target_allocation_percent": {
+    "FR0010315770": 25.0,
+    "LU0290357846": 25.0,
+    "LU0290358497": 25.0,
+    "LU2611731824": 25.0
+  },
+  "rationale": "La cible reste à 25 % par poche. Il n’y a pas de rééquilibrage en décembre selon la règle annuelle. La poche aurifère utilise un substitut en actions minières.",
+  "warnings": [
+    "Suivi théorique. Aucun ordre réel."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  }
+}

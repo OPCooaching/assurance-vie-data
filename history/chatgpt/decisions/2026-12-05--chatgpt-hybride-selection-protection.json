@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-05T14:21:50Z",
+  "effective_valuation_date": "2026-12-07",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W49--chatgpt-hybride-selection-protection",
+  "strategy_id": "chatgpt-hybride-selection-protection",
+  "decision_type": "rebalance",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-04",
+    "target_quote_dates": {
+      "IE00BG0J4C88": "2026-12-04",
+      "IE00BM67HM91": "2026-12-04",
+      "IE00BM67HK77": "2026-12-04",
+      "LU0292105359": "2026-12-04",
+      "LU0292103222": "2026-12-04"
+    },
+    "context": {
+      "NFCI": "2026-11-27",
+      "VIXCLS": "2026-12-03"
+    },
+    "monthly_signal_close": "2026-11-30",
+    "monthly_signal_quote_dates": {
+      "IE00BG0J4C88": "2026-11-30",
+      "IE00BM67HM91": "2026-11-30",
+      "IE00BM67HK77": "2026-11-30",
+      "LU0292105359": "2026-11-30",
+      "LU0292103222": "2026-11-30"
+    }
+  },
+  "target_allocation_percent": {
+    "IE00BG0J4C88": 20.0,
+    "IE00BM67HM91": 20.0,
+    "IE00BM67HK77": 20.0,
+    "LU0292105359": 20.0,
+    "LU0292103222": 20.0
+  },
+  "rationale": "La sélection mensuelle de novembre est recalculée au 30 novembre et appliquée à la prochaine valorisation possible. Le VIX à 18,46 est sous 25 et le NFCI à −0,407 est sous zéro. La protection de 50 % en monétaire cesse et chaque ETF de la sélection reçoit 20 %.",
+  "warnings": [
+    "Suivi théorique. Aucun ordre réel.",
+    "Signal recalculé avec les cours datés au plus tard du 30 novembre, disponibles lors de la revue du 5 décembre. Aucune décision ni exécution n’est attribuée rétroactivement au 30 novembre."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  }
+}
