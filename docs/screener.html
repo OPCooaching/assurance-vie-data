@@ -15,6 +15,7 @@
   <section class="card"><h2>Comment les stratégies les utilisent aujourd’hui</h2><div id="strategy-paths" class="path-grid"></div></section>
   <section class="card"><h2>Ce qui ne peut pas encore être utilisé proprement</h2><div id="unavailable" class="unavailable-list"></div></section>
 </main>
+<script src="assets/dashboard.js?v=20261205"></script>
 <script>
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateFR=value=>{const [y,m,d]=String(value||"").slice(0,10).split("-");return y&&m&&d?d+"/"+m+"/"+y:"—"};
@@ -34,7 +35,7 @@ function renderGroups(groups){
   root.innerHTML=(groups||[]).map(group=>'<section class="card indicator-section"><div class="indicator-group-heading"><p class="kicker">'+esc(group.title)+'</p><p class="muted">'+esc(group.intro)+'</p></div><div class="indicator-grid">'+(group.cards||[]).map(card=>'<article class="indicator-card"><span class="availability '+esc(card.availability||"")+'">'+esc(card.availability_label||"Disponibilité inconnue")+'</span><h3>'+esc(card.name)+'</h3><p><strong>Question :</strong> '+esc(card.question)+'</p><p><strong>Mesure :</strong> '+esc(card.indicator)+'</p><p><strong>Utilisation possible :</strong> '+esc(card.strategy_use)+'</p></article>').join("")+'</div></section>').join("");
 }
 function renderExternal(rows){
-  document.querySelector("#external-observations").innerHTML=(rows||[]).map(row=>'<article class="external-card"><span class="availability available">'+esc(labelForFrequency(row.frequency))+'</span><h3>'+esc(row.label)+'</h3><b>'+esc(valueFR(row.value))+'</b><p>'+esc(row.purpose)+'</p><small>Dernière publication : '+esc(dateFR(row.last_observation_date))+'</small>'+(row.source_url?'<a href="'+esc(row.source_url)+'" target="_blank" rel="noopener">Source : '+esc(row.source)+'</a>':'')+'</article>').join("")||'<p class="muted">Aucune série externe publiée.</p>';
+  document.querySelector("#external-observations").innerHTML=(rows||[]).map(row=>'<article class="external-card"><span class="availability '+esc(({fresh:"available",stale:"partial",unavailable:"unavailable"})[row.quality]||"available")+'">'+esc(labelForFrequency(row.frequency))+'</span><h3>'+esc(row.label)+'</h3><b>'+esc(valueFR(row.value))+'</b><p>'+esc(row.purpose)+'</p><small>'+esc(row.availability_label||dateFR(row.last_observation_date))+'</small>'+(row.source_url?'<a href="'+esc(row.source_url)+'" target="_blank" rel="noopener">Source : '+esc(row.source)+'</a>':'')+'</article>').join("")||'<p class="muted">Aucune série externe publiée.</p>';
 }
 function renderPaths(rows){
   document.querySelector("#strategy-paths").innerHTML=(rows||[]).map(row=>'<article class="path-card '+esc(row.status||"")+'"><span class="availability '+esc(row.status||"")+'">'+esc(row.status_label||row.status)+'</span><h3>'+esc(row.name)+'</h3><p><strong>Question :</strong> '+esc(row.question)+'</p><p><strong>Données nécessaires :</strong> '+esc(row.needs)+'</p><p class="muted">'+esc(row.current)+'</p></article>').join("");
@@ -43,8 +44,7 @@ function renderUnavailable(rows){
   document.querySelector("#unavailable").innerHTML=(rows||[]).map(row=>'<article><h3>'+esc(row.name)+'</h3><p>'+esc(row.reason)+'</p><p class="muted">'+esc(row.consequence)+'</p></article>').join("")||'<p class="muted">Aucune limite recensée.</p>';
 }
 
-async function renderReviewBanner(){try{const r=await fetch("data/review-status.json",{cache:"no-store"});if(!r.ok)return;const review=await r.json();const box=document.querySelector("#review-banner");const long=value=>new Date(String(value).slice(0,10)+"T12:00:00Z").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});const labels={in_progress:"en cours",completed:"terminée",failed:"échec"};box.className="review-banner is-"+(review.status||"in_progress");box.innerHTML='<div><p class="eyebrow">Suivi hebdomadaire</p><h2>Revue du samedi '+esc(long(review.review_date))+' : '+esc(labels[review.status]||review.status||"en cours")+'</h2></div><p>Calculé avec les données disponibles jusqu’au '+esc(long(review.data_as_of_date))+'.'+(review.last_consolidated_date?' Dernière date entièrement consolidée : '+esc(long(review.last_consolidated_date))+'.':'')+(review.message?' '+esc(review.message):'')+'</p>';}catch(_) {}}
-renderReviewBanner();
+loadReviewStatus().then(renderReviewBanner);
 fetch("data/indicators.json").then(r=>{if(!r.ok)throw new Error("Données indisponibles");return r.json()}).then(data=>{
   const summary=data.summary||{};
   document.querySelector("#indicator-status").textContent="Prix disponibles jusqu’au "+dateFR(data.price_as_of_date)+" · Données générées le "+dateFR(data.generated_at)+". Chaque série externe garde sa propre date de publication.";

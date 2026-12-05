@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOTS = [Path("config"), Path("data")]
+ROOTS = [Path("config"), Path("data"), Path("docs/data")]
 EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 
 # Important: do not scan every 10-digit numeric sequence as a French phone number.
@@ -15,6 +15,10 @@ EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 PHONE_CONTEXT = re.compile(
     r"(?i)\b(?:phone|telephone|t[eé]l[eé]phone|tel|t[eé]l|mobile)\b"
     r".{0,40}((?:\+33|0)[1-9](?:[ .-]?\d{2}){4})"
+)
+
+PUBLIC_ACCOUNT_AMOUNTS = re.compile(
+    r'"(?:start_eur|total_eur|value_eur|observed_total_eur|initial_portfolio_value_eur)"\s*:\s*(?!null\b)\s*(?=[-+0-9"])'
 )
 
 FORBIDDEN_EXT = {".pdf", ".doc", ".docx", ".htm", ".html", ".xlsx", ".xls"}
@@ -41,10 +45,13 @@ def main():
             if p.suffix.lower() in FORBIDDEN_EXT:
                 fail(f"raw source document is not allowed: {p}")
 
-            if p.suffix.lower() not in {".csv", ".json", ".yml", ".yaml", ".txt", ".md"}:
+            if p.suffix.lower() not in {".csv", ".json", ".yml", ".yaml", ".txt", ".md", ".js"}:
                 continue
 
             text = p.read_text(encoding="utf-8", errors="ignore")
+
+            if root == Path("docs/data") and PUBLIC_ACCOUNT_AMOUNTS.search(text):
+                fail(f"exact account amount found in {p}")
 
             if EMAIL.search(text):
                 fail(f"email-like value found in {p}")

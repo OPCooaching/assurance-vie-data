@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+
+from update_market_data import MAX_FX_AGE_DAYS, FX_AUDIT_COLUMNS
 
 
 PRICES = Path("data/prices/daily.csv")
@@ -57,15 +60,35 @@ def main():
         raise SystemExit("Market-data quality gate: incomplete normalised price rows.")
     if not prices["quote_currency"].astype(str).str.fullmatch(r"[A-Z]{3}").all():
         raise SystemExit("Market-data quality gate: invalid quote currency.")
-    if (prices[["close_native", "close_eur", "close"]] <= 0).any().any():
+    numbers = prices[["close_native", "close_eur", "close"]]
+    if not (np.isfinite(numbers) & numbers.gt(0)).all().all():
         raise SystemExit("Market-data quality gate: non-positive price.")
     if not (prices["close"].round(10) == prices["close_eur"].round(10)).all():
         raise SystemExit("Market-data quality gate: compatibility close is not EUR-normalised.")
 
-    latest_date = pd.to_datetime(prices["date"], errors="coerce").max().normalize()
+    dates = pd.to_datetime(prices["date"], errors="coerce")
+    latest_date = dates.max().normalize()
     today = pd.Timestamp.now(tz="UTC").normalize().tz_localize(None)
-    if pd.isna(latest_date) or (today - latest_date).days > 7:
+    if dates.isna().any() or (dates > today).any() or prices.duplicated(["asset_id", "date"]).any():
+        raise SystemExit("Market-data quality gate: invalid, future or duplicate price dates.")
+    if (today - latest_date).days > 7:
         raise SystemExit("Market-data quality gate: prices are more than seven days old.")
+
+    eur = prices["quote_currency"].eq("EUR")
+    if not np.allclose(prices.loc[eur, "close_native"], prices.loc[eur, "close_eur"], rtol=1e-10):
+        raise SystemExit("Market-data quality gate: EUR quotes were converted.")
+    if set(FX_AUDIT_COLUMNS).issubset(prices):
+        foreign = prices.loc[~eur]
+        audited = foreign.loc[foreign[FX_AUDIT_COLUMNS].notna().any(axis=1)]
+        ages = (dates.loc[audited.index] - pd.to_datetime(audited["fx_rate_date"], errors="coerce")).dt.days
+        rates = pd.to_numeric(audited["fx_units_per_eur"], errors="coerce")
+        if not (ages.between(0, MAX_FX_AGE_DAYS) & np.isfinite(rates) & rates.gt(0)).all():
+            raise SystemExit("Market-data quality gate: invalid FX observation date or rate.")
+        if not np.allclose(audited["close_native"] / rates, audited["close_eur"], rtol=1e-10):
+            raise SystemExit("Market-data quality gate: EUR conversion does not match the recorded FX rate.")
+        for currency, group in audited.groupby("quote_currency"):
+            print(f"FX {currency}: rate through {group['fx_rate_date'].max()}, "
+                  f"{len(group)} checked conversions, maximum observed lag {ages.loc[group.index].max()}d.")
 
     raw = reversible_ticks(prices, "close_raw")
     clean = reversible_ticks(prices, "close_eur", suspicious_only=True)

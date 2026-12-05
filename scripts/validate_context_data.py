@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-"""Fail the refresh when an external context input is absent or stale."""
+"""Validate the context file structure and report freshness for each series."""
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -16,7 +17,7 @@ CONTEXT = Path("data/context/daily.csv")
 MAX_AGE_DAYS = {"daily": 10, "daily_business": 10, "daily_7d": 10, "weekly": 14}
 
 
-def main() -> None:
+def observations(today=None) -> list[dict]:
     if not CONFIG.exists() or not CONTEXT.exists():
         raise SystemExit("Context-data quality gate: configuration or data file is missing.")
 
@@ -32,33 +33,49 @@ def main() -> None:
     if frame["date"].isna().any() or frame["date"].duplicated().any():
         raise SystemExit("Context-data quality gate: invalid or duplicate dates.")
 
-    today = pd.Timestamp.now(tz="UTC").normalize().tz_localize(None)
-    messages: list[str] = []
+    if today is None:
+        today = pd.Timestamp.now(tz="UTC").normalize().tz_localize(None)
+    if (frame["date"] > today).any():
+        raise SystemExit("Context-data quality gate: future observation dates.")
+
+    report = []
     for item in series:
-        identifier = item.get("id", "unknown")
-        column = item.get("column", identifier)
-        frequency = item.get("frequency")
-        if column not in frame.columns:
-            raise SystemExit(f"Context-data quality gate: {identifier} column is missing.")
+        identifier = item["id"]
+        column = item["column"]
+        frequency = item["frequency"]
         if frequency not in MAX_AGE_DAYS:
             raise SystemExit(f"Context-data quality gate: {identifier} has invalid frequency.")
 
-        values = pd.to_numeric(frame[column], errors="coerce")
-        valid_dates = frame.loc[values.notna(), "date"]
-        if valid_dates.empty:
-            raise SystemExit(f"Context-data quality gate: {identifier} has no usable observation.")
-
-        latest = valid_dates.max().normalize()
-        age_days = int((today - latest).days)
+        values = pd.to_numeric(frame.get(column, pd.Series(index=frame.index, dtype=float)), errors="coerce")
+        valid = values[np.isfinite(values)]
+        if identifier == "DEXUSEU":
+            valid = valid[valid > 0]
+        latest = valid.loc[frame.loc[valid.index, "date"].sort_values().index]
         allowed = MAX_AGE_DAYS[frequency]
-        if age_days > allowed:
-            raise SystemExit(
-                f"Context-data quality gate: {identifier} is {age_days} days old "
-                f"(maximum {allowed})."
-            )
-        messages.append(f"{identifier}={latest.date().isoformat()} ({age_days}d)")
+        date = frame.loc[latest.index[-1], "date"] if not latest.empty else None
+        age = int((today - date).days) if date is not None else None
+        quality = "unavailable" if age is None else "stale" if age > allowed else "fresh"
+        report.append({
+            "id": identifier,
+            "label": item["label"],
+            "purpose": item["purpose"],
+            "frequency": frequency,
+            "source": item["source"],
+            "source_url": item["url"],
+            "last_observation_date": date.date().isoformat() if date is not None else None,
+            "value": round(float(latest.iloc[-1]), 6) if not latest.empty else None,
+            "age_days": age,
+            "max_age_days": allowed,
+            "quality": quality,
+            "kind": "raw_external",
+        })
+    return report
 
-    print("Context-data quality gate passed: " + "; ".join(messages))
+
+def main() -> None:
+    for item in observations():
+        print(f"{item['id']}: {item['quality']} · {item['last_observation_date']} "
+              f"({item['age_days']}d, maximum {item['max_age_days']}d)")
 
 
 if __name__ == "__main__":

@@ -54,4 +54,4 @@ Les contrôles de comptabilité dans `tests/` doivent réussir avant publication
 
 Le dépôt est public mais anonymisé. Il est interdit d'y ajouter : nom de famille, prénom réel, e-mail, adresse, téléphone, date de naissance complète, numéro de contrat, identifiant client, clause bénéficiaire ou document contractuel brut.
 
-L'alias `Bernard` est autorisé. Les montants exacts en euros et leur affichage public sont autorisés, à condition qu'ils restent dissociés de toute identité personnelle. Les règles détaillées et à jour sont dans `config/access-policy.yml`.
+L'alias `Bernard` est autorisé. Les pages publiques et leurs fichiers de données utilisent des indices et des poids, sans montant exact du contrat. Les règles détaillées et à jour sont dans `config/access-policy.yml`.

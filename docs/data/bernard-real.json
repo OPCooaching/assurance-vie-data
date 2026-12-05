@@ -2,93 +2,43 @@
   "generated_at": "2026-12-05T02:41:49+00:00",
   "latest_snapshot": {
     "as_of_date": "2026-11-21",
-    "received_date": "2026-11-24",
-    "source": "Account position supplied by Olivier; anonymized transcription",
-    "total_eur": 264457.05,
     "holdings": [
       {
-        "asset_id": "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA",
         "support_name": "FONDS EN EURO NETISSIMA",
-        "value_eur": 190582.23,
-        "reference_price": null,
-        "price_date": null,
-        "units": null
+        "weight_pct": 72.07
       },
       {
-        "asset_id": "FR0000120073",
         "support_name": "L'AIR LIQUIDE",
-        "value_eur": 2522.2,
-        "reference_price": 189.14,
-        "price_date": "2026-11-19",
-        "units": 13.3351
+        "weight_pct": 0.95
       },
       {
-        "asset_id": "FR0000120578",
         "support_name": "SANOFI",
-        "value_eur": 4961.66,
-        "reference_price": 83.79,
-        "price_date": "2026-11-19",
-        "units": 59.2154
+        "weight_pct": 1.88
       },
       {
-        "asset_id": "FR0010147603",
         "support_name": "CARMIGNAC INVESTISSEMENT LATITUDE A EUR ACC",
-        "value_eur": 4934.4,
-        "reference_price": 449.19,
-        "price_date": "2026-11-19",
-        "units": 10.9851
+        "weight_pct": 1.87
       },
       {
-        "asset_id": "FR0011550193",
         "support_name": "BNP PARIBAS EASY STOXX EUROPE 600 UCITS ETF",
-        "value_eur": 9674.32,
-        "reference_price": 20.66,
-        "price_date": "2026-11-20",
-        "units": 468.2634
+        "weight_pct": 3.66
       },
       {
-        "asset_id": "LU0292105359",
         "support_name": "XTRACKERS MSCI EUROPE CONSUMER STAPLES ESG SCREENED UCITS ETF 1C",
-        "value_eur": 5280.77,
-        "reference_price": 153.78,
-        "price_date": "2026-11-20",
-        "units": 34.3398
+        "weight_pct": 2.0
       },
       {
-        "asset_id": "IE00BM67HK77",
         "support_name": "XTRACKERS MSCI WORLD HEALTH CARE UCITS ETF",
-        "value_eur": 13709.0,
-        "reference_price": 59.68,
-        "price_date": "2026-11-20",
-        "units": 229.7084
+        "weight_pct": 5.18
       },
       {
-        "asset_id": "IE00BL25JN58",
         "support_name": "XTRACKERS MSCI WORLD MINIMUM VOLATILITY UCITS ETF",
-        "value_eur": 31666.51,
-        "reference_price": 47.83,
-        "price_date": "2026-11-20",
-        "units": 662.1329
+        "weight_pct": 11.97
       },
       {
-        "asset_id": "LU0290358497",
         "support_name": "XTRACKERS II EUR OVERNIGHT RATE SWAP UCITS ETF",
-        "value_eur": 1125.96,
-        "reference_price": 150.85,
-        "price_date": "2026-11-20",
-        "units": 7.4641
+        "weight_pct": 0.43
       }
-    ],
-    "scheduled_withdrawal": {
-      "amount_eur": 350.0,
-      "frequency": "monthly",
-      "next_date": "2026-12-16",
-      "status": "scheduled_not_confirmed"
-    },
-    "notes": [
-      "Stop execution issues reported; no execution dates or realized trade prices inferred.",
-      "Observation date differs from individual official price dates.",
-      "This observation is not a retroactive instruction or a theoretical allocation."
     ]
   },
   "segments": [
@@ -414,7 +364,6 @@
       "valuations": [
         {
           "date": "2026-11-21",
-          "value_eur": 264457.05,
           "index": 100.0,
           "status": "observed",
           "pending_supports": [],
@@ -422,7 +371,6 @@
         },
         {
           "date": "2026-11-23",
-          "value_eur": 265052.32,
           "index": 100.22509099087289,
           "status": "estimated",
           "pending_supports": [],
@@ -430,7 +378,6 @@
         },
         {
           "date": "2026-11-24",
-          "value_eur": 266059.73,
           "index": 100.60602814103966,
           "status": "estimated",
           "pending_supports": [],
@@ -438,7 +385,6 @@
         },
         {
           "date": "2026-11-25",
-          "value_eur": 265985.78,
           "index": 100.57806218196178,
           "status": "estimated",
           "pending_supports": [],
@@ -446,7 +392,6 @@
         },
         {
           "date": "2026-11-26",
-          "value_eur": 266850.42,
           "index": 100.90501419734936,
           "status": "estimated",
           "pending_supports": [],
@@ -454,7 +399,6 @@
         },
         {
           "date": "2026-11-27",
-          "value_eur": 267057.26,
           "index": 100.98322522204177,
           "status": "estimated",
           "pending_supports": [],
@@ -462,7 +406,6 @@
         },
         {
           "date": "2026-11-30",
-          "value_eur": 267122.07,
           "index": 101.0077344602258,
           "status": "estimated",
           "pending_supports": [],
@@ -470,7 +413,6 @@
         },
         {
           "date": "2026-12-01",
-          "value_eur": 267545.08,
           "index": 101.16768583595471,
           "status": "estimated",
           "pending_supports": [],
@@ -478,7 +420,6 @@
         },
         {
           "date": "2026-12-02",
-          "value_eur": 268326.86,
           "index": 101.46330434186999,
           "status": "estimated",
           "pending_supports": [],
@@ -486,14 +427,12 @@
         },
         {
           "date": "2026-12-03",
-          "value_eur": 268207.26,
           "index": 101.41808049317288,
           "status": "estimated",
           "pending_supports": [],
           "missing_market_series": []
         }
-      ],
-      "observed_total_eur": 264457.05
+      ]
     }
   ],
   "method": "Dated observed positions; subsequent indicative valuation using EUR prices. No retroactive trades. Displayed reference prices are rounded; projections use observed line amounts multiplied by price ratios. Netissima is held at observed value pending confirmed interest credit. Fees and future withdrawals are not invented; a programmed withdrawal is not a confirmed flow."

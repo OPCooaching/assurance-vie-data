@@ -114,6 +114,9 @@ jobs:
       - name: Compute observed real portfolio tracking
         run: python scripts/compute_real_portfolio.py
 
+      - name: Record successful market refresh
+        run: python scripts/record_pipeline_success.py
+
       - name: Final privacy check
         run: python scripts/validate_public_data.py
 

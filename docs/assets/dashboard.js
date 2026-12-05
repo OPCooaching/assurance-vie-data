@@ -14,7 +14,23 @@ const colorFor=(label,i=0)=>STRATEGY_COLORS[label]||FALLBACK[i%FALLBACK.length];
 async function loadJSON(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path);return r.json();}
 async function loadReviewStatus(){try{return await loadJSON("data/review-status.json");}catch(_){return null;}}
 function longDate(value){if(!value)return "—";return new Date(String(value).slice(0,10)+"T12:00:00Z").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
-function renderReviewBanner(review){const box=document.querySelector("#review-banner");if(!box||!review)return;const labels={in_progress:"en cours",completed:"terminée",failed:"échec"};const state=labels[review.status]||review.status||"en cours";box.className="review-banner is-"+(review.status||"in_progress");box.innerHTML='<div><p class="eyebrow">Suivi hebdomadaire</p><h2>Revue du samedi '+htmlEscape(longDate(review.review_date))+' : '+htmlEscape(state)+'</h2></div><p>Calculé avec les données disponibles jusqu’au '+htmlEscape(longDate(review.data_as_of_date))+'.'+(review.last_consolidated_date?' Dernière date entièrement consolidée : '+htmlEscape(longDate(review.last_consolidated_date))+'.':'')+(review.message?' '+htmlEscape(review.message):'')+'</p>';}
+function renderReviewBanner(review){
+  const box=document.querySelector("#review-banner");
+  if(!box||!review)return;
+  const labels={in_progress:"en cours",completed:"terminée",partial:"partielle",failed:"échec"};
+  const reviewState=labels[review.status]||"état inconnu";
+  const refreshState=labels[review.data_update_status]||"état inconnu";
+  const date=review.data_update_as_of_date||review.data_as_of_date;
+  const consolidated=review.data_update_consolidated_date||review.last_consolidated_date;
+  const delayed=review.data_update_delayed_context||[];
+  box.className="review-banner is-"+(review.status||"in_progress");
+  box.innerHTML='<div><p class="eyebrow">Suivi hebdomadaire</p><h2>Revue du '+htmlEscape(longDate(review.review_date))+' · '+htmlEscape(reviewState)+'</h2></div>'+
+    '<div><p><strong>Collecte des données · '+htmlEscape(refreshState)+'</strong>'+
+    (date?' · Derniers cours publiés au '+htmlEscape(longDate(date)):'')+
+    (consolidated?'. Portefeuille de référence consolidé au '+htmlEscape(longDate(consolidated)):'')+
+    (delayed.length?'. Contexte en retard ou indisponible · '+htmlEscape(delayed.join(", ")):'')+'.</p>'+
+    (review.message?'<p>'+htmlEscape(review.message)+'</p>':'')+'</div>';
+}
 
 const pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+" %":"—";
 const euro=x=>Number.isFinite(x)?new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(x):"—";

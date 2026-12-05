@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
-import yaml
+from validate_context_data import observations as external_observations
 
 INDICATORS = Path("data/indicators/latest.csv")
 PRICES = Path("data/prices/daily.csv")
@@ -19,12 +19,6 @@ CONTEXT_CONFIG = Path("config/context_series.yml")
 CONTEXT_DATA = Path("data/context/daily.csv")
 OUTPUT = Path("docs/data/indicators.json")
 MIN_HISTORY = 120
-
-
-def as_number(value):
-    if pd.isna(value):
-        return None
-    return round(float(value), 6)
 
 
 def usable_volume_assets(prices: pd.DataFrame) -> int:
@@ -41,33 +35,14 @@ def usable_volume_assets(prices: pd.DataFrame) -> int:
     return count
 
 
-def external_observations() -> list[dict]:
-    config = yaml.safe_load(CONTEXT_CONFIG.read_text(encoding="utf-8")) or {}
-    context = pd.read_csv(CONTEXT_DATA)
-    context["date"] = pd.to_datetime(context["date"], errors="coerce")
-    output = []
-    for item in config.get("series", []):
-        column = item["column"]
-        values = pd.to_numeric(context.get(column), errors="coerce")
-        valid = context.loc[values.notna(), ["date"]].copy()
-        valid["value"] = values.loc[values.notna()]
-        if valid.empty:
-            raise ValueError(f"No published observation for {item['id']}.")
-        last = valid.iloc[-1]
-        output.append(
-            {
-                "id": item["id"],
-                "label": item["label"],
-                "purpose": item["purpose"],
-                "frequency": item["frequency"],
-                "source": item["source"],
-                "source_url": item["url"],
-                "last_observation_date": str(last["date"].date()),
-                "value": as_number(last["value"]),
-                "kind": "raw_external",
-            }
-        )
-    return output
+def context_availability(item):
+    date = item["last_observation_date"]
+    if item["quality"] == "unavailable":
+        return "Aucune observation exploitable."
+    if item["quality"] == "stale":
+        return (f"En retard · dernière observation du {date} "
+                f"({item['age_days']} jours, seuil de {item['max_age_days']} jours).")
+    return f"Dernière observation du {date}."
 
 
 def main() -> None:
@@ -82,7 +57,10 @@ def main() -> None:
     trend_ready = int((observations >= 200).sum())
     volume_ready = usable_volume_assets(prices)
     price_as_of = str(pd.to_datetime(latest["date"], errors="coerce").max().date())
-    external = external_observations()
+    external = [{**item, "availability_label": context_availability(item)}
+                for item in external_observations()]
+    regime_ready = all(item["quality"] == "fresh" for item in external
+                       if item["id"] in {"NFCI", "VIXCLS", "USEPUINDXD"})
 
     groups = [
         {
@@ -138,8 +116,8 @@ def main() -> None:
                     "question": item["purpose"],
                     "indicator": "Valeur brute publiée par la source externe",
                     "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
-                    "availability": "available",
-                    "availability_label": f"Dernière publication : {item['last_observation_date']} · {item['frequency']}.",
+                    "availability": {"fresh": "available", "stale": "partial", "unavailable": "unavailable"}[item["quality"]],
+                    "availability_label": context_availability(item),
                     "is_new_data": True,
                     "external_id": item["id"],
                 }
@@ -196,9 +174,9 @@ def main() -> None:
         {
             "name": "Régime économique et financier",
             "question": "Adapter l’exposition au contexte : incertitude, crédit, dollar, énergie et activité économique.",
-            "needs": "Les cinq séries externes ci-dessous et une règle explicite de mise à jour.",
-            "status": "ready",
-            "status_label": "Nouvelles données prêtes",
+            "needs": "Des séries de contexte suffisamment récentes selon les données requises par chaque règle.",
+            "status": "ready" if regime_ready else "partial",
+            "status_label": "Données prêtes" if regime_ready else "Certains signaux sont indisponibles",
             "current": "ChatGPT C utilise NFCI, l’incertitude américaine et le VIX. ChatGPT D utilise NFCI et le VIX comme garde-fou. ChatGPT E les consulte lors de sa revue, sans règle mécanique unique.",
         },
         {
@@ -231,7 +209,7 @@ def main() -> None:
             ),
             "price_ready": price_ready,
             "volume_ready": volume_ready,
-            "external_ready": len(external),
+            "external_ready": sum(item["quality"] == "fresh" for item in external),
         },
         "groups": groups,
         "strategy_paths": strategy_paths,

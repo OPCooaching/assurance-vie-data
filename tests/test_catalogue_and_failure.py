@@ -32,14 +32,15 @@ class CatalogueAndFailureTests(unittest.TestCase):
                 self.assertNotIn("new", set(academic.universe_on("2026-10-22", new).asset_id))
                 self.assertIn("new", set(academic.universe_on("2026-10-23", new).asset_id))
 
-    def test_failure_closes_running_review_and_keeps_last_data_date(self):
+    def test_refresh_failure_preserves_running_review_and_last_data_date(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "review.json"
             path.write_text(json.dumps({"status": "in_progress", "review_date": "2026-10-24",
                                         "data_as_of_date": "2026-10-19"}))
             record_failure(path)
             result = json.loads(path.read_text())
-            self.assertEqual(result["status"], "failed")
+            self.assertEqual(result["status"], "in_progress")
+            self.assertEqual(result["data_update_status"], "failed")
             self.assertEqual(result["data_as_of_date"], "2026-10-19")
             self.assertEqual(result["review_date"], "2026-10-24")
 

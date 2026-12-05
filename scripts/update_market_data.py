@@ -5,6 +5,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yfinance as yf
 
@@ -14,12 +15,15 @@ BATCH = 40
 BOOTSTRAP_PERIOD = "5y"
 UPDATE_PERIOD = "7d"
 FX_LOOKBACK_DAYS = 7
+# Covers a weekend plus a market holiday, without carrying FX through an outage.
+MAX_FX_AGE_DAYS = 4
+FX_AUDIT_COLUMNS = ["fx_rate_date", "fx_units_per_eur"]
 MIN_BOOTSTRAP_SPAN_DAYS = 5 * 365 - 14
 METADATA_MAX_AGE_DAYS = 30
 PRICE_COLUMNS = [
     "date", "asset_id", "symbol", "close_raw", "close_native", "close_eur",
     "close", "volume", "provider", "quote_currency", "exchange",
-    "quality_status",
+    "quality_status", *FX_AUDIT_COLUMNS,
 ]
 
 
@@ -220,13 +224,20 @@ def normalise_to_eur(parts, period):
         currency = part["quote_currency"].iloc[0]
         if currency == "EUR":
             part["close_eur"] = part["close_native"]
+            part[FX_AUDIT_COLUMNS] = None
         else:
             dates = pd.DatetimeIndex(pd.to_datetime(part["date"])).tz_localize(None).normalize()
-            rates = fx[currency].reindex(fx[currency].index.union(dates)).sort_index().ffill().reindex(dates)
-            if rates.isna().any() or (rates <= 0).any():
-                raise RuntimeError(f"Invalid EUR conversion history for {currency}.")
-            # EURUSD=X means USD for one EUR, hence a USD quote is divided by it.
-            part["close_eur"] = part["close_native"].to_numpy() / rates.to_numpy()
+            source = fx[currency]
+            matches = source.index.get_indexer(dates, method="pad", tolerance=pd.Timedelta(days=MAX_FX_AGE_DAYS))
+            rates = source.iloc[matches].to_numpy()
+            if (matches < 0).any() or not (np.isfinite(rates) & (rates > 0)).all():
+                rejected = (matches < 0) | (~np.isfinite(rates)) | (rates <= 0)
+                raise RuntimeError(f"Invalid EUR conversion for {currency}: no valid prior rate "
+                                   f"within {MAX_FX_AGE_DAYS} days of {dates[rejected][0].date()}.")
+            # EURUSD=X is USD for one EUR, so USD quotes are divided by it.
+            part["fx_rate_date"] = source.index[matches].strftime("%Y-%m-%d")
+            part["fx_units_per_eur"] = rates
+            part["close_eur"] = part["close_native"].to_numpy() / rates
         # `close` remains as a compatibility alias, but it is now explicitly
         # EUR-normalised.  Consumers below require close_eur by name.
         part["close"] = part["close_eur"]
@@ -354,8 +365,7 @@ def main():
         new_parts.extend(fetch_rows(update_rows, UPDATE_PERIOD))
 
     if not new_parts:
-        print("No market data downloaded.")
-        return
+        raise SystemExit("No market data downloaded.")
 
     new = pd.concat(new_parts, ignore_index=True)[PRICE_COLUMNS]
 

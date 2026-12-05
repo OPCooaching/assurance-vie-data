@@ -85,6 +85,32 @@ def comparisons(snapshot, rows, payloads):
     return dates, curves
 
 
+def public_portfolio(payload):
+    """Expose the indexed valuation and allocation weights without account amounts."""
+    snapshot = payload["latest_snapshot"]
+    return {
+        **payload,
+        "latest_snapshot": {
+            "as_of_date": snapshot["as_of_date"],
+            "holdings": [
+                {"support_name": holding["support_name"],
+                 "weight_pct": round(100 * holding["value_eur"] / snapshot["total_eur"], 2)}
+                for holding in snapshot["holdings"]
+            ],
+        },
+        "segments": [
+            {
+                **{key: value for key, value in segment.items() if key != "observed_total_eur"},
+                "valuations": [
+                    {key: value for key, value in row.items() if key != "value_eur"}
+                    for row in segment["valuations"]
+                ],
+            }
+            for segment in payload["segments"]
+        ],
+    }
+
+
 def main():
     files = sorted(SNAPSHOTS.glob('*.json'))
     if not files:
@@ -115,7 +141,7 @@ def main():
                         'at observed value pending confirmed interest credit. Fees and future '
                         'withdrawals are not invented; a programmed withdrawal is not a confirmed flow.'}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    OUT.write_text(json.dumps(public_portfolio(output), ensure_ascii=False, indent=2) + '\n')
     Path('data/benchmarks').mkdir(parents=True, exist_ok=True)
     Path('data/benchmarks/bernard_real.csv').write_text(pd.DataFrame(segments[-1]['valuations']).drop(
         columns=['pending_supports', 'missing_market_series']).to_csv(index=False))

@@ -43,9 +43,8 @@ allowed_identity:
 
 portfolio_representation:
   exact_euro_amounts_in_repository: true
-  exact_value_on_public_page: true
+  exact_value_on_public_page: false
   condition: >-
-    Les montants peuvent être publiés car ils ne permettent pas d'identifier
-    Bernard. Aucun nom, prénom, date de naissance, adresse, numéro de contrat
-    ou autre identifiant personnel ne doit apparaître.
+    Les pages publiques et leurs fichiers de données utilisent des indices et
+    des poids. Aucun montant exact ni identifiant personnel n’y est publié.
   percentages: true

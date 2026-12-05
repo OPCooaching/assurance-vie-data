@@ -39,6 +39,10 @@ class EuroConversionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Invalid EUR conversion"):
             self.convert(["2026-10-22"], ["2026-10-23"], [1.2])
 
+    def test_stale_fx_is_rejected_even_when_nonempty(self):
+        with self.assertRaisesRegex(RuntimeError, "Invalid EUR conversion"):
+            self.convert(["2026-10-23"], ["2026-10-16"], [1.2])
+
     def test_nonpositive_fx_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, "Invalid EUR conversion"):
             self.convert(["2026-10-23"], ["2026-10-23"], [0.0])
