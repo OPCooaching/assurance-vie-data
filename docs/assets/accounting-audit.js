@@ -123,7 +123,7 @@ renderDecisionHistory = function(decisions,strategies={}) {
     rebalance:"Nouvelle allocation",reconstructed_allocation:"Départ reconstitué"};
   box.innerHTML=(decisions||[]).map(d=>'<tr><td>'+
     (d.decided_at?'Revue enregistrée le '+formatDate(d.decided_at)+'<br>':"")+
-    'Effet simulé : '+formatDate(d.date)+'</td><td>'+htmlEscape(strategies[d.strategy_id]?.label||d.strategy_id)+
+    'Effet simulé : '+formatDate(d.date)+'</td><td>'+swatch(d.strategy_id)+htmlEscape(strategies[d.strategy_id]?.label||d.strategy_id)+
     '</td><td>'+htmlEscape(d.strategy_version||"")+'</td><td>'+htmlEscape(labels[d.decision_type]||d.decision_type)+
     '</td><td>'+htmlEscape(d.rationale||"")+(d.warnings||[]).map(w=>'<p>'+htmlEscape(w)+'</p>').join("")+
     '</td><td>'+Object.entries(d.target_allocation_percent||{}).map(([a,w])=>htmlEscape(a)+' : '+Number(w).toFixed(2)+' %').join('<br>')+'</td></tr>').join("");
@@ -134,9 +134,9 @@ initBacktestResults = async function(path) {
   box.innerHTML='<p>Calcul corrigé : achats à la valorisation suivante, positions conservées entre décisions. Tests exploratoires, hors frais du contrat ; univers actuel et données macro potentiellement révisées.</p>'+
     (data.results||[]).map(r=>{
       const m=r.metrics||{};
-      if(r.status==="unavailable")return '<article><h3>'+htmlEscape(r.strategy_id)+
+      if(r.status==="unavailable")return '<article><h3>'+swatch(r.strategy_id)+htmlEscape(r.strategy_id)+
         '</h3><p>Résultat indisponible : un support ne dispose pas de prix à la date d’exécution simulée.</p><p>'+htmlEscape(r.reason)+'</p></article>';
-      return '<article><h3>'+htmlEscape(r.label||r.strategy_id)+'</h3><p>'+
+      return '<article><h3>'+swatch(r.strategy_id||r.label)+htmlEscape(r.label||r.strategy_id)+'</h3><p>'+
         formatDate(m.start)+' au '+formatDate(m.end)+' — indice final : '+Number(m.final_value).toFixed(2)+
         ' ; rendement annuel : '+pct(m.annualized_return)+' ; pire baisse : '+pct(m.max_drawdown)+
         ' ; volatilité annuelle : '+pct(m.annualized_volatility)+'.</p></article>';
