@@ -50,6 +50,12 @@ PLACES_ZONE_EURO = {"PAR", "GER", "AMS", "MIL", "BRU", "FRA", "MUN", "LIS",
                     "VIE", "STU", "HAM", "BER", "DUS", "MCE", "HEL", "LUX"}
 PROFONDEUR_MINIMALE = 1250
 SEANCES_PAR_AN = 252
+# Un fonds ou un ETF ne varie pas de 30 % en une séance. Un tel saut signale
+# une opération sur titre non répercutée dans l'historique (fractionnement ou
+# regroupement de parts), comme celui de l'ETF banques le 27/10/2026, lu à tort
+# comme une chute de 98,7 %. Le cours du jour est alors tenu pour indisponible.
+SEUIL_RUPTURE = 0.30
+FENETRE_RUPTURE = 253
 
 
 # --------------------------------------------------------------------------
@@ -63,6 +69,32 @@ def charger_prix():
     lignes["date"] = pd.to_datetime(lignes["date"])
     table = lignes.pivot_table(index="date", columns="asset_id", values="close_eur", aggfunc="last")
     return table.sort_index().ffill(), lignes
+
+
+def ruptures_de_cours(table) -> dict:
+    """Séances où un support saute de plus de 30 % : cours tenu pour indisponible."""
+    variations = table.pct_change(fill_method=None).abs()
+    trouvees = {}
+    for actif in variations.columns[(variations >= SEUIL_RUPTURE).any()]:
+        trouvees[actif] = list(variations.index[variations[actif] >= SEUIL_RUPTURE])
+    return trouvees
+
+
+def suspects_a(table, date, ruptures) -> list[str]:
+    """Supports dont une rupture tombe dans la fenêtre lue par les règles."""
+    seances = table.index[table.index <= date]
+    debut = seances[-FENETRE_RUPTURE] if len(seances) >= FENETRE_RUPTURE else seances[0]
+    return sorted(a for a, jours in ruptures.items() if any(debut <= j <= date for j in jours))
+
+
+def evaluer(signal, table, date, univers, contexte, ruptures):
+    """Évalue une règle sans lui montrer les supports dont l'historique est rompu."""
+    suspects = suspects_a(table, date, ruptures)
+    if not suspects:
+        return signal(table, date, univers, contexte)
+    propre = table.copy()
+    propre[suspects] = float("nan")
+    return signal(propre, date, [a for a in univers if a not in suspects], contexte)
 
 
 def charger_contexte() -> pd.DataFrame:
@@ -286,7 +318,32 @@ def claude_dollar_energie(table, date, univers, contexte):
         return {MONETAIRE: PART_MARCHE}
 
     composition = REGIMES[f'{_axes["dollar"]}_{_axes["energie"]}']["composition"]
-    return completer({a: w / 100 for a, w in composition.items() if a in table.columns})
+    cotes = passe(table, date).iloc[-1]
+    return completer({a: w / 100 for a, w in composition.items()
+                      if a in table.columns and pd.notna(cotes[a])})
+
+
+def regime_de(cible: dict):
+    """Régime auquel correspond une allocation enregistrée, s'il y en a un."""
+    hors = {FONDS_EURO, MONETAIRE}
+    tenue = {a: round(float(w), 2) for a, w in (cible or {}).items() if a not in hors and float(w) > 0}
+    for nom, regime in REGIMES.items():
+        if {a: round(float(w), 2) for a, w in regime["composition"].items()} == tenue:
+            return nom
+    return None
+
+
+def restaurer_axes() -> None:
+    """Reprend l'état des deux axes là où la dernière décision l'a laissé.
+
+    Jusqu'au 05/12/2026 cet état n'était gardé qu'en mémoire : chaque passage
+    repartait de zéro, et le seuil de bascule n'était donc jamais appliqué.
+    """
+    decision = derniere_decision("claude_dollar_energie")
+    nom = decision.get("regime") or regime_de(decision.get("target_allocation_percent"))
+    if nom:
+        dollar, energie = nom.split("_energie_")
+        _axes["dollar"], _axes["energie"] = dollar, f"energie_{energie}"
 
 
 # --------------------------------------------------------------------------
@@ -426,7 +483,7 @@ def decisions_enregistrees(identifiant: str) -> dict:
     return retenues
 
 
-def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=None):
+def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=None, ruptures=None):
     """Valeur départ au premier jour, puis rendement de l'allocation en vigueur.
 
     L'allocation en vigueur est la dernière décision réellement enregistrée,
@@ -438,6 +495,7 @@ def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=Non
     déjà publié, il prolonge la même courbe, sans recompter un gain.
     """
     decisions = decisions or {}
+    ruptures = ruptures or {}
     semaines_decidees = {d.isocalendar()[:2] for d in decisions}
     valeur = float(valeur_depart)
     poids, veille = None, None
@@ -447,7 +505,7 @@ def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=Non
         if rang == 0:
             anterieures = [d for d in decisions if d <= date]
             poids = (dict(decisions[max(anterieures)]) if anterieures
-                     else signal(table, date, univers, contexte))
+                     else evaluer(signal, table, date, univers, contexte, ruptures))
             points.append((date, valeur))
             veille = prix
             continue
@@ -456,6 +514,8 @@ def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=Non
                 float(w) * (float(prix[a]) / float(veille[a]) - 1)
                 for a, w in poids.items()
                 if a in prix and pd.notna(prix[a]) and pd.notna(veille[a]) and veille[a] > 0
+                # Un saut de rupture n'est pas un rendement : il est ignoré.
+                and date not in ruptures.get(a, ())
             )
             valeur *= 1 + rendement
         # La revue a lieu sur la dernière valorisation de la semaine, le
@@ -467,25 +527,66 @@ def courbe(table, dates, signal, univers, contexte, valeur_depart, decisions=Non
         if date in decisions:
             poids = dict(decisions[date])
         elif date.weekday() == 4 and date.isocalendar()[:2] not in semaines_decidees:
-            poids = signal(table, date, univers, contexte)
+            poids = evaluer(signal, table, date, univers, contexte, ruptures)
         points.append((date, valeur))
         veille = prix
     return pd.Series(dict(points)), dict(poids or {})
 
 
-def jour_de_revue(date_valorisation) -> bool:
+def jour_de_revue(date_valorisation, maintenant=None) -> bool:
     """La semaine est-elle close, de sorte que la décision puisse être prise ?
 
-    La revue porte sur la dernière valorisation de la semaine. Le cas normal est
-    le vendredi. Si le vendredi est férié ou si la collecte de vendredi soir a
-    échoué, la revue du samedi rattrape sur la dernière clôture disponible,
-    même vieille d'un ou deux jours : passé le vendredi, aucune cotation
-    nouvelle n'arrivera pour cette semaine.
+    La décision se prend sur la clôture du vendredi, une fois ce jour terminé.
+    Elle n'est jamais prise le jour même de la valorisation : un passage lancé
+    en séance lirait un cours partiel et le prendrait pour une clôture.
+
+    Si la clôture du vendredi manque encore, le passage de la nuit de vendredi
+    à samedi attend : jusqu'au 28/11/2026 il décidait sur le jeudi, alors que
+    le vendredi arrivait quelques heures plus tard. À partir du samedi midi
+    UTC, la revue rattrape sur la dernière clôture disponible, vendredi férié
+    ou collecte en échec, et le dit dans les avertissements de la décision.
     """
-    return date_valorisation.weekday() == 4 or datetime.now(timezone.utc).weekday() >= 5
+    maintenant = maintenant or datetime.now(timezone.utc)
+    jour = pd.Timestamp(date_valorisation).date()
+    if jour >= maintenant.date():
+        return False
+    if pd.Timestamp(date_valorisation).weekday() == 4:
+        return True
+    if (maintenant.date() - jour).days > 6:
+        return False
+    return maintenant.weekday() == 6 or (maintenant.weekday() == 5 and maintenant.hour >= 12)
 
 
-def inscrire_decisions(decisions, date_valorisation) -> int:
+def controle_qualite(poids, date_valorisation, lignes, contexte, suspects, identifiant):
+    """Ce que valent les données lues par la décision, dit dans la décision."""
+    alertes = []
+    jour = pd.Timestamp(date_valorisation)
+    if jour.weekday() != 4:
+        alertes.append(f"Décision prise sur la clôture du {jour.date().isoformat()}, "
+                       "faute de clôture du vendredi disponible.")
+    derniers = lignes[lignes["date"] <= jour].groupby("asset_id")["date"].max()
+    en_retard = {a: derniers[a].date().isoformat() for a in poids
+                 if a in derniers.index and derniers[a] < jour}
+    if en_retard:
+        alertes.append("Cours antérieur à la date de décision pour : "
+                       + ", ".join(f"{a} ({d})" for a, d in sorted(en_retard.items())) + ".")
+    if suspects:
+        alertes.append("Supports écartés pour rupture de cours non expliquée : "
+                       + ", ".join(suspects) + ".")
+    qualite = {"date_des_cours": jour.date().isoformat(),
+               "cours_en_retard": en_retard, "supports_ecartes": list(suspects)}
+    if identifiant == "claude_dollar_energie":
+        ages = {}
+        for colonne in ("broad_us_dollar", "brent_europe_usd"):
+            _valeur, publiee = derniere_valeur_publiee(contexte, colonne, jour, 10**6)
+            ages[colonne] = publiee.date().isoformat() if publiee is not None else None
+            if publiee is None or (jour - publiee).days > 10:
+                alertes.append(f"Série {colonne} périmée : l'axe correspondant garde son état.")
+        qualite["contexte_publie_le"] = ages
+    return qualite, alertes
+
+
+def inscrire_decisions(decisions, date_valorisation, lignes=None, contexte=None, suspects=()) -> int:
     """Une décision par stratégie et par semaine, jamais réécrite.
 
     L'absence d'écriture est normale : hors jour de revue, ou si la semaine de
@@ -515,6 +616,9 @@ def inscrire_decisions(decisions, date_valorisation) -> int:
         precedente = derniere_decision(identifiant)
         detail, recit = mouvements(
             precedente.get("target_allocation_percent", {}), cible, noms)
+        qualite, alertes = ({}, []) if lignes is None else controle_qualite(
+            poids, date_valorisation, lignes, contexte, suspects, identifiant)
+        regime = regime_de(cible) if identifiant == "claude_dollar_energie" else None
         chemin.write_text(json.dumps({
             "schema_version": "1.0",
             "record_kind": "weekly_strategy_decision",
@@ -529,7 +633,9 @@ def inscrire_decisions(decisions, date_valorisation) -> int:
             "rationale": recit,
             "target_allocation_percent": cible,
             "mouvements": detail,
-            "warnings": [],
+            **({"regime": regime} if regime else {}),
+            "data_quality": qualite,
+            "warnings": alertes,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         inscrites += 1
     return inscrites
@@ -545,6 +651,12 @@ def main() -> int:
     table, lignes = charger_prix()
     contexte = charger_contexte()
     univers = univers_euro(lignes, table)
+    # Une action peut réellement perdre 30 % en une séance ; un fonds, non. Le
+    # contrôle ne porte donc que sur les fonds et ETF, seuls supports retenus.
+    categories = pd.read_csv(UNIVERS).set_index("asset_id")["category"].fillna("").str.upper()
+    fonds = set(categories[categories.isin({"ETF", "OPCVM/FI"})].index)
+    ruptures = {a: j for a, j in ruptures_de_cours(table).items() if a in fonds}
+    restaurer_axes()
     dates = [d for d in pd.to_datetime(pd.read_csv(REFERENCE)["date"]) if d in table.index]
     if not dates:
         print("Moteur Claude ignoré : aucune date de valorisation commune.")
@@ -564,6 +676,10 @@ def main() -> int:
     if VALORISATION.exists():
         statut = json.loads(VALORISATION.read_text(encoding="utf-8"))
         consolide = statut.get("latest_consolidated_date")
+        # La séance du jour n'est jamais définitive : un passage lancé avant la
+        # clôture ne doit pas figer un cours partiel.
+        hier = (datetime.now(timezone.utc) - pd.Timedelta(days=1)).date().isoformat()
+        consolide = min(consolide, hier) if consolide else consolide
         if consolide:
             anterieures = publie.loc[publie["date"] <= pd.Timestamp(consolide), "date"]
             if not anterieures.empty:
@@ -591,7 +707,7 @@ def main() -> int:
         else:
             depart = 100.0
         serie, derniere = courbe(table, a_calculer, signal, univers, contexte, depart,
-                                 decisions_enregistrees(identifiant))
+                                 decisions_enregistrees(identifiant), ruptures)
         courbes[identifiant] = serie
         liquide = 1.0 - sum(derniere.values())
         for actif, poids in sorted(derniere.items()):
@@ -605,10 +721,11 @@ def main() -> int:
         # Les règles sont des fonctions de la date : la même clôture donne la
         # même allocation, avec ou sans passage par les courbes.
         for identifiant, signal in STRATEGIES.items():
-            poids = signal(table, dates[-1], univers, contexte)
+            poids = evaluer(signal, table, dates[-1], univers, contexte, ruptures)
             decisions.append((identifiant, dates[-1], poids, 1.0 - sum(poids.values())))
         nouvelles_lignes = pd.DataFrame()
-        inscrites = inscrire_decisions(decisions, dates[-1])
+        inscrites = inscrire_decisions(decisions, dates[-1], lignes, contexte,
+                                       suspects_a(table, dates[-1], ruptures))
         print(f"Moteur Claude : {len(STRATEGIES)} stratégies, aucune date nouvelle, "
               f"{inscrites} décision(s) inscrite(s).")
         return 0
@@ -643,7 +760,8 @@ def main() -> int:
     complet.sort_index().to_csv(SORTIE, date_format="%Y-%m-%d")
     pd.DataFrame(allocations).to_csv(ALLOCATIONS, index=False)
 
-    inscrites = inscrire_decisions(decisions, a_calculer[-1])
+    inscrites = inscrire_decisions(decisions, a_calculer[-1], lignes, contexte,
+                                   suspects_a(table, a_calculer[-1], ruptures))
 
     print(f"Moteur Claude : {len(STRATEGIES)} stratégies, "
           f"{len(nouvelles_lignes)} date(s) ajoutée(s), {inscrites} décision(s) inscrite(s).")

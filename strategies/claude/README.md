@@ -1,5 +1,38 @@
 # Espace Claude : recherche, stratégies et suivi
 
+## État au 5 décembre 2026 : audit et corrections
+
+Un audit du système a été mené le 5 décembre à la demande d'Olivier. Il est
+dans `AUDIT-2026-12-05.md` : constats, corrections faites dans l'espace Claude,
+et points qui demandent son accord parce qu'ils touchent des fichiers communs.
+
+Ce qui change dans le moteur à cette date :
+
+- **Rupture de cours.** Un fonds ou un ETF qui varie de plus de 30 % en une
+  séance a un historique rompu (fractionnement de parts non répercuté). Le saut
+  n'est pas compté comme un rendement, et le support est caché aux règles tant
+  que la rupture se trouve dans leur fenêtre de lecture de 253 séances. C'est un
+  garde-fou de qualité de donnée commun aux huit règles, pas une règle nouvelle.
+- **Calendrier.** La décision ne se prend jamais le jour même de la
+  valorisation. Dans la nuit de vendredi à samedi, si la clôture du vendredi
+  manque, le moteur attend ; à partir de samedi 12 h UTC il décide sur la
+  dernière clôture disponible et l'écrit dans les avertissements.
+- **Valeur du jour.** La valeur de la séance en cours n'est jamais figée.
+- **Décisions.** Chaque décision porte un bloc `data_quality` (date des cours,
+  supports dont le cours est en retard, supports écartés) et des `warnings`
+  réellement remplis. La décision de Claude H porte le nom de son régime.
+- **Claude H passe en v0.3** : le seuil de bascule est enfin appliqué.
+
+Les courbes ont été recalculées une fois, du 27/10 au 04/12, après la
+correction du fichier de prix : voir
+`history/claude/corrections/2026-12-05-fractionnement-etf-banques.json`.
+
+Contrôles : `python -m unittest discover -s strategies/claude/tests`. Ils ne
+sont pas encore lancés par le workflow commun.
+
+Le tableau des versions plus bas date du 4 octobre ; la version active de
+chaque règle se lit dans son `strategy.yml`.
+
 ## Suivi quotidien technique
 
 Le calcul quotidien des huit courbes Claude est assuré par `strategies/claude/moteur.py`, appelé par le workflow commun. Il a remplacé `scripts/compute_claude_strategies.py` le 3 octobre 2026, qui ne doit plus être exécuté. Une interruption technique après le 18/09/2026 est conservée comme un trou explicite : aucune valeur ni décision n'est rétroactivement fabriquée. La reprise est append-only et commence à la première date réellement calculée après rétablissement du workflow.

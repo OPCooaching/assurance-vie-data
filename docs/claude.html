@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stratégies Claude</title><link rel="stylesheet" href="assets/style.css?v=20260922-readable"><script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script></head><body><header><h1>Stratégies Claude</h1><nav><a href="index.html">Synthèse</a><a href="academic.html">Académiques</a><a href="chatgpt.html">ChatGPT</a><a href="claude.html">Claude</a><a href="screener.html">Indicateurs</a></nav></header><main><section class="card"><div id="status" class="muted"></div><h2>Huit stratégies, une même enveloppe</h2><p class="muted">Cinq stratégies ont été suivies à partir du 09/09/2026, trois autres depuis le 30/09/2026, avec 50 % de poche de marché et 50 % de fonds euros maintenu stable jusqu’à un crédit réellement enregistré. Le suivi quotidien a été interrompu après le 18/09/2026 parce que l’étape Claude avait disparu du workflow. Le trou visible sur la courbe est volontaire : aucune valeur ni décision n’est reconstruite pendant cette période. Le suivi reprend uniquement à partir de la première exécution réelle du workflow rétabli.</p><p class="warning"><strong>Correction du 14/10/2026.</strong> Une erreur de calcul ajoutait chaque jour une nouvelle fois tout le gain accumulé depuis le 30/09. Claude F affichait ainsi +11,3 % au 12/10 au lieu d’environ +2,3 %, et les autres stratégies Claude étaient faussées dans une moindre mesure. Les valeurs du 01/10 au 12/10 ont été recalculées une seule fois ; les valeurs antérieures et les décisions enregistrées n’ont pas été modifiées. Le détail, avec les anciennes et les nouvelles valeurs, est conservé dans history/claude/corrections/. Les stratégies F, G et H ne sont suivies que depuis le 30/09 : leur performance part de cette date, même lorsque la page indique « depuis le 09/09 ».</p><div id="summary" class="grid"></div></section><section class="card"><h2>Bernard et les huit stratégies Claude</h2><p class="muted">Toutes les lignes utilisent les mêmes cours officiels publiés. Si un support publie avec retard, son dernier cours officiel est conservé provisoirement, puis corrigé automatiquement ; la page le précise. Cliquer sur un nom dans la légende permet d’isoler une stratégie.</p><canvas id="comparison-chart"></canvas><div id="chart-legend" class="chart-legend" aria-label="Légende du graphique"></div></section><section class="card"><h2>Règles et limites</h2><div id="strategy-details"></div></section><section class="card"><h2>Comparaison détaillée</h2><table><thead><tr><th>Stratégie</th><th>Depuis le départ</th><th>5 j</th><th>20 j</th><th>Drawdown</th><th>Vol. 20 j</th><th>Valeur estimée</th></tr></thead><tbody id="metrics-body"></tbody></table></section><section class="card"><h2>Mouvements de la semaine</h2><p class="muted" id="mouvements-note"></p><div id="mouvements"></div></section></main><script src="assets/dashboard.js?v=20260925-provisional"></script><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stratégies Claude</title><link rel="stylesheet" href="assets/style.css?v=20260922-readable"><script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script></head><body><header><h1>Stratégies Claude</h1><nav><a href="index.html">Synthèse</a><a href="academic.html">Académiques</a><a href="chatgpt.html">ChatGPT</a><a href="claude.html">Claude</a><a href="screener.html">Indicateurs</a></nav></header><main><section class="card"><div id="status" class="muted"></div><h2>Huit stratégies, une même enveloppe</h2><p class="muted">Cinq stratégies ont été suivies à partir du 09/09/2026, trois autres depuis le 30/09/2026, avec 50 % de poche de marché et 50 % de fonds euros maintenu stable jusqu’à un crédit réellement enregistré. Le suivi quotidien a été interrompu après le 18/09/2026 parce que l’étape Claude avait disparu du workflow. Le trou visible sur la courbe est volontaire : aucune valeur ni décision n’est reconstruite pendant cette période. Le suivi reprend uniquement à partir de la première exécution réelle du workflow rétabli.</p><p class="warning"><strong>Correction du 14/10/2026.</strong> Une erreur de calcul ajoutait chaque jour une nouvelle fois tout le gain accumulé depuis le 30/09. Claude F affichait ainsi +11,3 % au 12/10 au lieu d’environ +2,3 %, et les autres stratégies Claude étaient faussées dans une moindre mesure. Les valeurs du 01/10 au 12/10 ont été recalculées une seule fois ; les valeurs antérieures et les décisions enregistrées n’ont pas été modifiées. Le détail, avec les anciennes et les nouvelles valeurs, est conservé dans history/claude/corrections/. Les stratégies F, G et H ne sont suivies que depuis le 30/09 : leur performance part de cette date, même lorsque la page indique « depuis le 09/09 ».</p><div id="summary" class="grid"></div></section><section class="card"><h2>Bernard et les huit stratégies Claude</h2><p class="muted">Toutes les lignes utilisent les mêmes cours officiels publiés. Si un support publie avec retard, son dernier cours officiel est conservé provisoirement, puis corrigé automatiquement ; la page le précise. Cliquer sur un nom dans la légende permet d’isoler une stratégie.</p><canvas id="comparison-chart"></canvas><div id="chart-legend" class="chart-legend" aria-label="Légende du graphique"></div></section><section class="card"><h2>Correction du 5 décembre 2026</h2><p>Le 27 octobre, les parts de l’ETF Amundi Euro Stoxx Banks ont été fractionnées : une part ancienne en est devenue quatre-vingts. Le fichier de prix a lu ce changement comme une chute de 98,7 % en une séance, qui n’a jamais eu lieu. Claude G, qui détenait 10 % de ce support, affichait depuis une perte fictive d’environ neuf points.</p><p>Les huit courbes ont été recalculées une fois, à partir de leur valeur du 26 octobre, avec les prix corrigés et les décisions réellement prises. Claude G passe ainsi de 89,33 à 100,01 au 4 décembre ; les sept autres bougent de moins de 0,7 point. Les décisions du 29 octobre au 26 novembre ont été prises en lisant la série fausse et restent telles quelles dans l’historique : l’ETF banques y a été écarté à tort par plusieurs règles.</p><p class="muted">Détail des valeurs avant et après : <code>history/claude/corrections/2026-12-05-fractionnement-etf-banques.json</code>.</p></section><section class="card"><h2>Règles et limites</h2><div id="strategy-details"></div></section><section class="card"><h2>Comparaison détaillée</h2><table><thead><tr><th>Stratégie</th><th>Depuis le départ</th><th>5 j</th><th>20 j</th><th>Drawdown</th><th>Vol. 20 j</th><th>Valeur estimée</th></tr></thead><tbody id="metrics-body"></tbody></table></section><section class="card"><h2>Mouvements de la semaine</h2><p class="muted" id="mouvements-note"></p><div id="mouvements"></div></section></main><script src="assets/dashboard.js?v=20260925-provisional"></script><script>
 // Portée locale : la page partage dashboard.js, qui déclare déjà
 // certains noms. Une collision ferait échouer tout le script.
 (function () {
@@ -32,14 +32,30 @@
     box.innerHTML = semaine.map(d => {
       const fiche = (data.strategies || {})[d.strategy_id.replace(/_/g, "-")] || {};
       const titre = fiche.label || d.strategy_id;
-      const m = d.mouvements;
       const lignes = Object.entries(d.target_allocation_percent || {})
         .sort((a, b) => b[1] - a[1]);
       let corps;
-      if (!m) {
+      if (!d.mouvements) {
         corps = "<p>" + esc(d.rationale || "") + "</p>";
       } else {
-        const expose = Number(m.part_exposee_pct || 0);
+        // Deux formats coexistent : celui du moteur Claude (entrees, sorties…)
+        // et celui du script commun (added, removed…), en vigueur depuis le
+        // 05/12/2026. La part exposée se lit toujours dans l’allocation.
+        const estEuro = n => /fonds en euro/i.test(n);
+        const expose = 100 - lignes.filter(([a]) => estEuro(a)).reduce((s, [, w]) => s + Number(w), 0);
+        const marche = l => (l || []).filter(x => !estEuro(x.asset));
+        const m0 = d.mouvements;
+        const commun = m0.added !== undefined || m0.removed !== undefined;
+        const bouges = commun ? new Set([...marche(m0.added), ...marche(m0.increased), ...marche(m0.reduced)].map(x => x.asset)) : null;
+        const m = !commun ? m0 : {
+          sorties: marche(m0.removed).map(x => ({ nom: x.asset, poids_pct_precedent: x.from_percent })),
+          entrees: marche(m0.added).map(x => ({ nom: x.asset, poids_pct: x.to_percent })),
+          renforces: marche(m0.increased).map(x => ({ nom: x.asset, de_pct: x.from_percent, a_pct: x.to_percent })),
+          alleges: marche(m0.reduced).map(x => ({ nom: x.asset, de_pct: x.from_percent, a_pct: x.to_percent })),
+          inchanges: lignes.filter(([a]) => !estEuro(a) && !bouges.has(a)).map(([a, w]) => ({ nom: a, poids_pct: w })),
+        };
+        const seulementConserves = !(m.sorties || []).length && !(m.entrees || []).length
+          && !(m.renforces || []).length && !(m.alleges || []).length;
         const listes = [
           bloc("Retirés", m.sorties, x => x.nom + ", qui pesait " + part(x.poids_pct_precedent)),
           bloc("Ajoutés", m.entrees, x => x.nom + " à " + part(x.poids_pct)),
@@ -47,7 +63,7 @@
           bloc("Allégés", m.alleges, x => x.nom + ", de " + part(x.de_pct) + " à " + part(x.a_pct)),
           bloc("Conservés au même poids", m.inchanges, x => x.nom + " à " + part(x.poids_pct)),
         ].join("");
-        const rien = !listes
+        const rien = seulementConserves
           ? '<p class="muted">Aucun mouvement : l’allocation de la semaine précédente est conservée.</p>'
           : "";
         corps = rien + (listes ? "<ul>" + listes + "</ul>" : "")
@@ -57,7 +73,8 @@
               ? " La semaine précédente, la part exposée était de "
                 + part(m.part_exposee_precedente_pct) + "."
               : "")
-          + "</p>";
+          + "</p>"
+          + (d.warnings || []).map(w => '<p class="muted">Avertissement : ' + esc(w) + "</p>").join("");
       }
       return `<article class="strategy">
         <h3>${esc(titre)} <small>${esc(d.strategy_version || "")}</small></h3>

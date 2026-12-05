@@ -98,3 +98,14 @@ stratégie qui diversifie paraîtra médiocre.
 
 Ce biais n'est pas corrigeable avec un an de données. Il se corrige en allongeant
 l'historique.
+
+## Complément du 5 décembre 2026
+
+Les constats ci-dessus datent du 20 septembre. Depuis, l'historique couvre cinq
+ans pour 254 supports, les prix sont convertis en euros et les allers-retours
+de cotation sont neutralisés dans le fichier commun.
+
+Un défaut nouveau a été identifié : la collecte quotidienne ajoute les cours
+récents à un historique stocké que Yahoo, lui, réajuste à chaque opération sur
+titre et à chaque dividende. Détail, effets mesurés et correction proposée dans
+`AUDIT-2026-12-05.md`, section 1.1.
