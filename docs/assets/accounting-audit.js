@@ -15,7 +15,7 @@ renderSummary = function(series,startEur,dates=[]) {
   if (!box) return;
   box.innerHTML=series.map(s=>{
     const m=metrics(s.values), first=dates[s.values.findIndex(Number.isFinite)];
-    return '<article class="metric"><span>'+htmlEscape(s.label)+'</span><b>'+pct(m.since)+
+    return '<article class="metric"><span>'+swatch(s.label)+htmlEscape(s.label)+'</span><b>'+pct(m.since)+
       '</b><small>'+(first?'Depuis le '+formatDate(first):'Depuis le début de cette série')+
       ' · base '+(Number.isFinite(m.last)?m.last.toFixed(2):'—')+'</small></article>';
   }).join("");
@@ -33,7 +33,7 @@ renderStrategyDetails = function(strategies,decisions=[]) {
       changed.length?changed.map(m=>htmlEscape(m.asset)+' : '+m.from_percent+' % → '+m.to_percent+' %').join('<br>'):
       "Les proportions cibles sont indiquées ci-dessous ; aucun écart avec une cible précédente n’est disponible.")+
       '</p>':"";
-    return '<article class="strategy"><h3>'+htmlEscape(s.label)+'</h3><p>'+htmlEscape(s.resume||"")+
+    return '<article class="strategy"><h3>'+swatch(id)+htmlEscape(s.label)+'</h3><p>'+htmlEscape(s.resume||"")+
       '</p><p>'+htmlEscape(s.objectif||"")+'</p><p>'+htmlEscape(s.regle||"")+'</p><p>'+htmlEscape(s.frequence||"")+
       '</p><p>'+htmlEscape(s.faiblesse||"")+'</p><h4>Positions simulées à la dernière valorisation</h4><ul>'+positions+
       '</ul><p>Les proportions évoluent avec les cours entre deux arbitrages.</p>'+

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Indicateurs disponibles</title><link rel="stylesheet" href="assets/style.css?v=20260926-indicators-current"></head>
+<title>Indicateurs disponibles</title><link rel="stylesheet" href="assets/style.css?v=20260926-indicators-current"><script src="assets/strategy-colors.js?v=20261205-colors"></script></head>
 <body><header><h1>Indicateurs disponibles</h1><nav><a href="index.html">Synthèse</a><a href="academic.html">Académiques</a><a href="chatgpt.html">ChatGPT</a><a href="claude.html">Claude</a><a href="screener.html" aria-current="page">Indicateurs</a></nav></header>
 <main class="indicator-main"><section id="review-banner" class="review-banner" aria-live="polite"></section>
   <section class="indicator-hero">
@@ -15,7 +15,7 @@
   <section class="card"><h2>Comment les stratégies les utilisent aujourd’hui</h2><div id="strategy-paths" class="path-grid"></div></section>
   <section class="card"><h2>Ce qui ne peut pas encore être utilisé proprement</h2><div id="unavailable" class="unavailable-list"></div></section>
 </main>
-<script src="assets/dashboard.js?v=20261205-audit"></script>
+<script src="assets/dashboard.js?v=20261205-colors"></script>
 <script>
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateFR=value=>{const [y,m,d]=String(value||"").slice(0,10).split("-");return y&&m&&d?d+"/"+m+"/"+y:"—"};

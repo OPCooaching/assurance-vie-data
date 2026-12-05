@@ -8,12 +8,10 @@
       label: 'Académiques',
       matches: name => ['60/40 mondial adapté', 'Harry Browne adapté',
         'Faber Trend 10 mois', 'Momentum académique 12 mois'].includes(name),
-      color: '#58c9f3'
     },
-    chatgpt: {label: 'ChatGPT', matches: name => name.startsWith('ChatGPT '), color: '#f6c563'},
-    claude: {label: 'Claude', matches: name => name.startsWith('Claude '), color: '#baa2fb'}
+    chatgpt: {label: 'ChatGPT', matches: name => name.startsWith('ChatGPT ')},
+    claude: {label: 'Claude', matches: name => name.startsWith('Claude ')}
   };
-  const palette = ['#58c9f3', '#f6c563', '#baa2fb', '#5ddaab', '#fa859b', '#e9a978', '#a8d975', '#81a8ff'];
   const index = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 2});
   const shortDate = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const fullDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'long', timeZone: 'UTC'});
@@ -24,11 +22,11 @@
   function comparisons(segment) {
     const real = segment.series.find(curve => curve.label.startsWith('Bernard réel'));
     if (!real) throw new Error('Courbe du portefeuille réel indisponible');
-    const reference = {...real, label: 'Bernard réel', color: '#fff', reference: true};
+    const reference = {...real, label: 'Bernard réel', reference: true};
     if (scope !== 'overview') {
       const curves = byFamily(segment.series, families[scope]);
       if (scope !== 'academic') curves.sort(labelOrder);
-      return [reference, ...curves.map((curve, position) => ({...curve, color: palette[position]}))];
+      return [reference, ...curves];
     }
     const averages = Object.values(families).flatMap(family => {
       const members = byFamily(segment.series, family);
@@ -37,7 +35,7 @@
         const points = members.map(curve => curve.values[day]);
         return points.every(Number.isFinite) ? points.reduce((a, b) => a + b, 0) / points.length : null;
       });
-      return [{label: family.label + ' · moyenne', color: family.color, values}];
+      return [{label: family.label + ' · moyenne', values}];
     });
     return [reference, ...averages];
   }
@@ -58,8 +56,8 @@
         datasets: comparisons(segment).map(curve => ({
           label: curve.label,
           data: curve.values,
-          borderColor: curve.color,
-          backgroundColor: curve.color,
+          borderColor: colorFor(curve.label),
+          backgroundColor: colorFor(curve.label),
           borderWidth: curve.reference ? 4 : 2,
           order: curve.reference ? 0 : 1,
           pointRadius: 0,

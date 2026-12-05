@@ -85,12 +85,19 @@ async function verifyPortfolioChart(page, scope, size) {
   });
   const html = fs.readFileSync('docs/' + page, 'utf8');
   assert.equal((html.match(/data-portfolio-chart=/g) || []).length, 1, page);
+  vm.runInContext(fs.readFileSync('docs/assets/strategy-colors.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('docs/assets/bernard-real.js', 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
   const datasets = rendered.data.datasets;
   assert.equal(datasets.length, size, page);
   assert.equal(datasets[0].label, 'Bernard réel');
-  assert.equal(datasets[0].borderColor, '#fff');
+  assert.equal(datasets[0].borderColor, '#ffffff');
+  if (scope === 'academic') {
+    const momentum = datasets.find(curve => curve.label === 'Momentum académique 12 mois');
+    const lookup = vm.runInContext('colorFor("academic_momentum")', context);
+    assert.equal(momentum.borderColor, '#5ddaab');
+    assert.equal(momentum.borderColor, lookup);
+  }
   assert.equal(datasets[0].borderWidth, 4);
   assert(datasets.every(curve => curve.label !== 'Bernard origine'));
   if (scope === 'chatgpt' || scope === 'claude') {
