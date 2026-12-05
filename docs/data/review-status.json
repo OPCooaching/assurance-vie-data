@@ -1,10 +1,10 @@
 {
   "review_date": "2026-12-05",
-  "status": "in_progress",
+  "status": "completed",
   "data_as_of_date": "2026-12-04",
   "last_consolidated_date": "2026-12-03",
-  "updated_at": "2026-12-05T14:21:56.053798+00:00",
-  "message": "Les neuf décisions et contrôles théoriques du 5 décembre sont archivés. La vérification de leur publication est en cours.",
+  "updated_at": "2026-12-05T14:23:34.326Z",
+  "message": "Revue du 5 décembre terminée. Les cinq décisions ChatGPT et les quatre contrôles académiques sont archivés et publiés. Le taux de contexte DEXUSEU reste en retard. Les conversions des cours en euros ont été contrôlées séparément.",
   "data_update_status": "partial",
   "data_update_completed_at": "2026-12-05T14:20:14.237635+00:00",
   "data_update_as_of_date": "2026-12-04",
