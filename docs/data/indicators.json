@@ -1,11 +1,13 @@
 {
-  "generated_at": "2026-12-05T14:20:09+00:00",
+  "generated_at": "2026-12-05T15:19:34+00:00",
   "price_as_of_date": "2026-12-04",
   "summary": {
     "title": "Indicateurs et stratégies possibles",
     "message": "Cette page ne classe aucun support et ne recommande aucun achat. Elle répond à trois questions : quelles données existent, quelles stratégies elles rendent possibles, et quelles données manquent.",
-    "price_ready": 338,
+    "price_ready": 337,
     "volume_ready": 177,
+    "stale_market_supports": 3,
+    "missing_market_supports": 73,
     "external_ready": 7
   },
   "groups": [
@@ -20,7 +22,7 @@
           "indicator": "Prix comparé à sa moyenne des 20, 50 et 200 dernières séances",
           "strategy_use": "Filtre de tendance : rester investi ou réduire l’exposition.",
           "availability": "available",
-          "availability_label": "Disponible pour 338 supports avec au moins 200 séances.",
+          "availability_label": "Disponible pour 337 supports avec au moins 200 séances.",
           "is_new_data": false
         },
         {
@@ -29,7 +31,7 @@
           "indicator": "Variation réellement observée sur 1, 3 et 6 mois",
           "strategy_use": "Momentum et rotation : comparer des supports selon une règle fixée à l’avance.",
           "availability": "available",
-          "availability_label": "Disponible pour 338 supports avec au moins 120 séances.",
+          "availability_label": "Disponible pour 337 supports avec au moins 120 séances.",
           "is_new_data": false
         },
         {
@@ -38,7 +40,7 @@
           "indicator": "Volatilité sur 20/60 séances et baisse maximale sur 60/252 séances",
           "strategy_use": "Risque cible : diminuer ou répartir l’exposition quand le parcours devient trop instable.",
           "availability": "available",
-          "availability_label": "Disponible pour 338 supports avec historique suffisant.",
+          "availability_label": "Disponible pour 337 supports avec historique suffisant.",
           "is_new_data": false
         }
       ]

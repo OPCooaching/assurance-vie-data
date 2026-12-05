@@ -1,0 +1,2789 @@
+{
+  "as_of_date": "2026-12-05",
+  "supports": [
+    {
+      "asset_id": "ALTAPROFITS:FONDS-EN-EURO-EUROSSIMA",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "ALTAPROFITS:FONDS-CROISSANCE-GENERATIONS-CROISS-NCE-DURABLE",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1598757687",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0010273215",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0000235190",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120404",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "BE0974293251",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010340141",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0011794037",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010313833",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000A1EWWW0",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010220475",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0012969182",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0012333284",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR001400J770",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0010832176",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "ES0113211835",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "ES0113900J37",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000131104",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120503",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000BAY0017",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0006174348",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000BASF111",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0005190003",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013280286",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000045072",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000125007",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120172",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR001400AJ45",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000125338",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0005140008",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0014004L86",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0005810055",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0005557508",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120644",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0005552004",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0014003TT8",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000DTR0CK8",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IT0003132476",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010208488",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0006294274",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0012435121",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000130452",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IT0003128367",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121667",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010908533",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0014000MR3",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011950732",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010221234",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121147",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011726835",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010533075",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000052292",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0006048432",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IT0000072618",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0011821202",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "ES0148396007",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121964",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121485",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010307819",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120073",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120321",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121014",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013451333",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0008430026",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0007100000",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FI0009000681",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000133308",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000130577",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120693",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010451203",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013269123",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000131906",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0007030009",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000073272",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000130809",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0012757854",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0007236101",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121972",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0007164600",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010411983",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL0000226223",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120966",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120578",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121220",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013227113",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0088087324",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "NL00150001Q9",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "BE0003470755",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000121329",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000120271",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000051807",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IT0003242622",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013326246",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000054470",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000125486",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000124141",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0013176526",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE0007664039",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR00140182K6",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1876459212",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000988057",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000447807",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0278937759",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0568621618",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010687749",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000975880",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0352312184",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010156604",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0840617350",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0266012235",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010375600",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007062567",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0616241476",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000172124",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0266009793",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000172041",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR001400L7X7",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0090841262",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0154236920",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010174144",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010651224",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0823410724",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0147396450",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010128587",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU0224105477",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0010668145",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "FR0010616177",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU0823425839",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0007390174",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1379103812",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1100076550",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010148981",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0007076930",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010147603",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011400712",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010149302",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0592698954",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0010135103",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010836163",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010097683",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1530899142",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1623762843",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "IE00BQ3D6V05",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010149120",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0099161993",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000295230",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010321810",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "IE0030351732",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000284689",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR00140081Y1",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR001400U4T1",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR001400KAV4",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010177899",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0616856935",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010229187",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010557967",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1694789535",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0284394235",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010158048",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013334380",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0392098371",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013333838",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0870553459",
+      "status": "stale",
+      "last_date": "2026-10-23",
+      "age_days": 43
+    },
+    {
+      "asset_id": "LU2707622630",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1244893696",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0010859769",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0007023692",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0431139764",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1819480192",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0992632538",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1160356009",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010592022",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010611293",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1161527038",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010321828",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0304955437",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007061882",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0138007074",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR001400Y4C3",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0048584766",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0114722902",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0099574567",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0922334643",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0413543058",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0109394709",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0000987968",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0114722498",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0069449576",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0000987950",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0261948227",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0702159772",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0048578792",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0054237671",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU2210151341",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0260869739",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0048573561",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0261953904",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0231205187",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0114721508",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0054754816",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0267388220",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0061175625",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0050427557",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0261952419",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0119124781",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0173614495",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0048574536",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0055114457",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000097156",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011153014",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010086512",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0571100824",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007064324",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013433067",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000438905",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010601971",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013351285",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0164881194",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0164865239",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0010896944",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0119750205",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0131510165",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR001400TS43",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU2798962978",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010702084",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0289089384",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0292454872",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0107398884",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0159052710",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1033933703",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0740858229",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0070212591",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0052474979",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0058908533",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0053696224",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0095938881",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1255011097",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0000980427",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010697532",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011271550",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007374145",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010380675",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000003998",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010700823",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1435385593",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013254331",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000292302",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007028543",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007382965",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000027609",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010230490",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010752543",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010689141",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0012355139",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010751008",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010858498",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010679902",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0014010443",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1670707527",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1670618690",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1670710075",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0010400762",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0914731947",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1329694266",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1582988058",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0914729966",
+      "status": "stale",
+      "last_date": "2026-10-27",
+      "age_days": 39
+    },
+    {
+      "asset_id": "LU2257980289",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU1670631289",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1670724373",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1303940784",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0914733059",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010657122",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1670719613",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0335216932",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0073232471",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2638914734",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU2459590019",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0348926287",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0141799501",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000299356",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU0772926084",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0064675639",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0227384020",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011170182",
+      "status": "available",
+      "last_date": "2026-12-01",
+      "age_days": 4
+    },
+    {
+      "asset_id": "FR0011586544",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1486845537",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010564351",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "FR0011350685",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "DE000A2JJ1W5",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0935222066",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000974149",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0000003196",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0000989915",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU3103551860",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR001400C7W0",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0014008NN3",
+      "status": "available",
+      "last_date": "2026-12-02",
+      "age_days": 3
+    },
+    {
+      "asset_id": "LU1279334210",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0255977455",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0280435388",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0340554913",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0190161025",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0128496485",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0270904781",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0280437673",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0386882277",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0503631714",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0000422859",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0070964530",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0941349275",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0217139020",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0104884860",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0340559557",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0188501257",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0366534344",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0329355670",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "AT0000A09ZL0",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011069137",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010784348",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011261197",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010697482",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010909531",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2181906426",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1159238036",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0248172537",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1161083644",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0248178732",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011169341",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1301026388",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0302446645",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0011198332",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010286013",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011288513",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013202132",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0011363746",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0113257694",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011694256",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0180781048",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR001400MCQ6",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010546929",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0029874905",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1951200481",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0390135415",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1951229035",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU2147879543",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0013342755",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010546903",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0007072160",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU1951225553",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0278272843",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1951204046",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010058529",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU2095319849",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR0010415448",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010004085",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "LU0049842262",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU0384405600",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU2358392376",
+      "status": "available",
+      "last_date": "2026-12-03",
+      "age_days": 2
+    },
+    {
+      "asset_id": "FR00140197O6",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0014016AV6",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "ALTAPROFITS:ALTIXIA-CADENCE-XII",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "SCPI00004052",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "SCPI00000449",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "SCI000000004",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "SCI000000015",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "SCI000000013",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0011066802",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0013219722",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0013260262",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR001400L0X2",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0013504479",
+      "status": "stale",
+      "last_date": "2026-09-30",
+      "age_days": 66
+    },
+    {
+      "asset_id": "FR0013473667",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR001400NQN1",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "FR0013222353",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1829219390",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0533033667",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1900066462",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1829221024",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0496786574",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0007054358",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010315770",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010261198",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1681044480",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0007052782",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1861138961",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1861137484",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1681043912",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000R85HL30",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2611731824",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU3038520774",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1407888137",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU1291098827",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0011550193",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1953136527",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1291097779",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "FR0010150458",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "LU2244387457",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2533811910",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2616774076",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000I8KRLL9",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00B6R51Z18",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BMG6Z448",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00B4L5Y983",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BYVQ9F29",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000A0Q4R85",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00B3ZW0K18",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BKBF6H24",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BHZPJ015",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000A0F5UK5",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BYZK4552",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BG0J4C88",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BHZPJ239",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00B6R52143",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BDQYWQ65",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BMDFDY08",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BJ5JPH63",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "DE000A0Q4R28",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000RDRMSD1",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BG0J4B71",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000U9ODG19",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "IE000U58J0M1",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000VA628D5",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BF4G6Z54",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE0003UN5CT1",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000ANHU3J3",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00069JGT58",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1291102447",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2244386137",
+      "status": "unavailable",
+      "last_date": null,
+      "age_days": null
+    },
+    {
+      "asset_id": "IE00BZ163G84",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BM67HM91",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BL25JM42",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BJZ2DC62",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0292096186",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BL25JP72",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0839027447",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BZ02LR44",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BL25JL35",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0274211480",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0292097747",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BFMNHK08",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BJZ2DD79",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BL25JN58",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BM67HK77",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BM97MR69",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0292103222",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BG370F43",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0290358497",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0290356871",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU1109942653",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0478205379",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0292105359",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0290357259",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0514695690",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0290357929",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE00BZ036J45",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU0290357846",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE0006YM7D84",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE000UX5WPU4",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE0000MMQ5M5",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "IE0002EI5AG0",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2533812728",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2244386053",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    },
+    {
+      "asset_id": "LU2533810862",
+      "status": "available",
+      "last_date": "2026-12-04",
+      "age_days": 1
+    }
+  ]
+}
