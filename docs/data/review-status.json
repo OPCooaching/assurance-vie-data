@@ -6,9 +6,9 @@
   "updated_at": "2026-12-05T14:23:34.326Z",
   "message": "Revue du 5 décembre terminée. Les cinq décisions ChatGPT et les quatre contrôles académiques sont archivés et publiés. Le taux de contexte DEXUSEU reste en retard. Les conversions des cours en euros ont été contrôlées séparément.",
   "data_update_status": "partial",
-  "data_update_completed_at": "2026-12-05T20:10:37.267923+00:00",
-  "data_update_as_of_date": "2026-12-04",
-  "data_update_consolidated_date": "2026-12-03",
+  "data_update_completed_at": "2026-12-08T13:09:41.526397+00:00",
+  "data_update_as_of_date": "2026-12-07",
+  "data_update_consolidated_date": "2026-12-04",
   "data_update_delayed_context": [
     "DEXUSEU"
   ]
