@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T14:46:35+00:00",
-  "price_as_of_date": "2026-12-08",
+  "generated_at": "2026-12-10T16:49:11+00:00",
+  "price_as_of_date": "2026-12-09",
   "summary": {
     "title": "Indicateurs et stratégies possibles",
     "message": "Cette page ne classe aucun support et ne recommande aucun achat. Elle répond à trois questions : quelles données existent, quelles stratégies elles rendent possibles, et quelles données manquent.",
@@ -56,7 +56,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-12-07.",
+          "availability_label": "Dernière observation du 2026-12-09.",
           "is_new_data": true,
           "external_id": "USEPUINDXD"
         },
@@ -66,7 +66,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-11-27.",
+          "availability_label": "Dernière observation du 2026-12-04.",
           "is_new_data": true,
           "external_id": "NFCI"
         },
@@ -86,7 +86,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-12-01.",
+          "availability_label": "Dernière observation du 2026-12-08.",
           "is_new_data": true,
           "external_id": "DCOILBRENTEU"
         },
@@ -96,7 +96,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-11-28.",
+          "availability_label": "Dernière observation du 2026-12-05.",
           "is_new_data": true,
           "external_id": "WEI"
         },
@@ -106,7 +106,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-12-08.",
+          "availability_label": "Dernière observation du 2026-12-09.",
           "is_new_data": true,
           "external_id": "VIXCLS"
         },
@@ -126,7 +126,7 @@
           "indicator": "Valeur brute publiée par la source externe",
           "strategy_use": "Peut servir de condition de régime dans une règle écrite et testée ; ce n’est pas une instruction d’achat.",
           "availability": "available",
-          "availability_label": "Dernière observation du 2026-12-09.",
+          "availability_label": "Dernière observation du 2026-12-10.",
           "is_new_data": true,
           "external_id": "ECBDFR"
         }
@@ -207,13 +207,13 @@
       "frequency": "daily",
       "source": "Economic Policy Uncertainty (Baker, Bloom, Davis), via FRED",
       "source_url": "https://fred.stlouisfed.org/series/USEPUINDXD",
-      "last_observation_date": "2026-12-07",
-      "value": 500.67,
-      "age_days": 2,
+      "last_observation_date": "2026-12-09",
+      "value": 410.98,
+      "age_days": 1,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-12-07."
+      "availability_label": "Dernière observation du 2026-12-09."
     },
     {
       "id": "NFCI",
@@ -222,13 +222,13 @@
       "frequency": "weekly",
       "source": "Chicago Fed, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/NFCI",
-      "last_observation_date": "2026-11-27",
-      "value": -0.407,
-      "age_days": 12,
+      "last_observation_date": "2026-12-04",
+      "value": -0.422,
+      "age_days": 6,
       "max_age_days": 14,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-11-27."
+      "availability_label": "Dernière observation du 2026-12-04."
     },
     {
       "id": "DTWEXBGS",
@@ -239,7 +239,7 @@
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "last_observation_date": "2026-12-04",
       "value": 124.5892,
-      "age_days": 5,
+      "age_days": 6,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
@@ -252,13 +252,13 @@
       "frequency": "daily",
       "source": "U.S. Energy Information Administration, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
-      "last_observation_date": "2026-12-01",
-      "value": 98.28,
-      "age_days": 8,
+      "last_observation_date": "2026-12-08",
+      "value": 101.36,
+      "age_days": 2,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-12-01."
+      "availability_label": "Dernière observation du 2026-12-08."
     },
     {
       "id": "WEI",
@@ -267,13 +267,13 @@
       "frequency": "weekly",
       "source": "Lewis-Mertens-Stock Weekly Economic Index, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/WEI",
-      "last_observation_date": "2026-11-28",
-      "value": 3.75,
-      "age_days": 11,
+      "last_observation_date": "2026-12-05",
+      "value": 3.13,
+      "age_days": 5,
       "max_age_days": 14,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-11-28."
+      "availability_label": "Dernière observation du 2026-12-05."
     },
     {
       "id": "VIXCLS",
@@ -282,13 +282,13 @@
       "frequency": "daily",
       "source": "Cboe, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
-      "last_observation_date": "2026-12-08",
-      "value": 21.83,
+      "last_observation_date": "2026-12-09",
+      "value": 20.73,
       "age_days": 1,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-12-08."
+      "availability_label": "Dernière observation du 2026-12-09."
     },
     {
       "id": "DEXUSEU",
@@ -299,7 +299,7 @@
       "source_url": "https://fred.stlouisfed.org/series/DEXUSEU",
       "last_observation_date": "2026-12-04",
       "value": 1.0841,
-      "age_days": 5,
+      "age_days": 6,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
@@ -312,13 +312,13 @@
       "frequency": "daily",
       "source": "Banque centrale européenne, via FRED",
       "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
-      "last_observation_date": "2026-12-09",
+      "last_observation_date": "2026-12-10",
       "value": 2.5,
       "age_days": 0,
       "max_age_days": 10,
       "quality": "fresh",
       "kind": "raw_external",
-      "availability_label": "Dernière observation du 2026-12-09."
+      "availability_label": "Dernière observation du 2026-12-10."
     }
   ],
   "unavailable": [
