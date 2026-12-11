@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-10T16:49:12+00:00",
-  "latest_provisional_date": "2026-12-09",
-  "latest_consolidated_date": "2026-12-08",
+  "generated_at": "2026-12-11T18:06:56+00:00",
+  "latest_provisional_date": "2026-12-10",
+  "latest_consolidated_date": "2026-12-09",
   "latest_status": "provisional",
   "pending_supports": [
     {
       "asset_id": "FR0010380675",
       "support_name": "LAZARD ACTIONS EMERGENTES R",
-      "latest_official_close_date": "2026-12-08"
+      "latest_official_close_date": "2026-12-09"
     }
   ],
   "missing_from_entire_series": [],
