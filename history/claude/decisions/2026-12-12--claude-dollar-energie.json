@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-12--claude_dollar_energie",
+  "decided_at_utc": "2026-12-12T16:53:21+00:00",
+  "signal_valuation_date": "2026-12-11",
+  "effective_valuation_date": "2026-12-14",
+  "author": "claude",
+  "strategy_id": "claude_dollar_energie",
+  "strategy_version": "v0.3",
+  "decision_type": "weekly_allocation",
+  "rationale": "Aucun mouvement : l'allocation de la semaine précédente est conservée.",
+  "target_allocation_percent": {
+    "FR0007054358": 20.0,
+    "IE00BKBF6H24": 15.0,
+    "LU0839027447": 15.0,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.0
+  },
+  "mouvements": {
+    "entrees": [],
+    "sorties": [],
+    "renforces": [],
+    "alleges": [],
+    "inchanges": [
+      {
+        "asset_id": "FR0007054358",
+        "nom": "Amundi Euro STOXX 50 II UCITS ETF capitalisant",
+        "poids_pct": 20.0
+      },
+      {
+        "asset_id": "IE00BKBF6H24",
+        "nom": "iShares Core MSCI World UCITS ETF",
+        "poids_pct": 15.0
+      },
+      {
+        "asset_id": "LU0839027447",
+        "nom": "Xtrackers Nikkei 225 UCITS ETF 1D",
+        "poids_pct": 15.0
+      }
+    ],
+    "part_exposee_pct": 50.0,
+    "part_exposee_precedente_pct": 50.0
+  },
+  "regime": "dollar_fort_energie_basse",
+  "data_quality": {
+    "date_des_cours": "2026-12-11",
+    "cours_en_retard": {},
+    "supports_ecartes": [
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ],
+    "contexte_publie_le": {
+      "broad_us_dollar": "2026-12-04",
+      "brent_europe_usd": "2026-12-08"
+    }
+  },
+  "warnings": [
+    "Supports écartés pour cours ancien : FR0013504479, LU0870553459, LU0914729966."
+  ]
+}

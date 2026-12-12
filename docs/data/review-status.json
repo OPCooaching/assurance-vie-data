@@ -6,8 +6,8 @@
   "updated_at": "2026-12-05T14:23:34.326Z",
   "message": "La revue du 12 décembre est incomplète : les contrôles des données ont réussi, mais les décisions des stratégies et leur publication n'ont pas été achevées.",
   "data_update_status": "completed",
-  "data_update_completed_at": "2026-12-11T18:07:02.261940+00:00",
-  "data_update_as_of_date": "2026-12-10",
-  "data_update_consolidated_date": "2026-12-09",
+  "data_update_completed_at": "2026-12-12T16:53:23.684716+00:00",
+  "data_update_as_of_date": "2026-12-11",
+  "data_update_consolidated_date": "2026-12-10",
   "data_update_delayed_context": []
 }

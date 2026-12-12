@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-12--claude_dispersion",
+  "decided_at_utc": "2026-12-12T16:53:21+00:00",
+  "signal_valuation_date": "2026-12-11",
+  "effective_valuation_date": "2026-12-14",
+  "author": "claude",
+  "strategy_id": "claude_dispersion",
+  "strategy_version": "v0.2",
+  "decision_type": "weekly_allocation",
+  "rationale": "Entrées : Bnpp Easy JPM ESG Emu Govt Bd Ig 3- 5Y à 8,33 %. Sorties : Xtrackers MSCI Europe Health Care ESG Screened UCITS ETF 1C, qui pesait 8,33 %. Inchangés : 5 support(s).",
+  "target_allocation_percent": {
+    "DE000A0Q4R85": 8.33,
+    "LU0290356871": 8.33,
+    "LU0290357929": 8.33,
+    "LU0292105359": 8.33,
+    "LU0514695690": 8.33,
+    "LU2244387457": 8.33,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.02
+  },
+  "mouvements": {
+    "entrees": [
+      {
+        "asset_id": "LU2244387457",
+        "nom": "Bnpp Easy JPM ESG Emu Govt Bd Ig 3- 5Y",
+        "poids_pct": 8.33
+      }
+    ],
+    "sorties": [
+      {
+        "asset_id": "LU0292103222",
+        "nom": "Xtrackers MSCI Europe Health Care ESG Screened UCITS ETF 1C",
+        "poids_pct_precedent": 8.33
+      }
+    ],
+    "renforces": [],
+    "alleges": [],
+    "inchanges": [
+      {
+        "asset_id": "DE000A0Q4R85",
+        "nom": "iShares MSCI Brazil UCITS ETF (Allemagne)",
+        "poids_pct": 8.33
+      },
+      {
+        "asset_id": "LU0290356871",
+        "nom": "Xtrackers II Eurozone Government Bond 1-3 UCITS ETF",
+        "poids_pct": 8.33
+      },
+      {
+        "asset_id": "LU0290357929",
+        "nom": "Xtrackers II Global Inflation- Linked Bond UCITS ETF 1C EUR Hedged",
+        "poids_pct": 8.33
+      },
+      {
+        "asset_id": "LU0292105359",
+        "nom": "Xtrackers MSCI Europe Consumer Staples ESG Screened UCITS ETF 1C",
+        "poids_pct": 8.33
+      },
+      {
+        "asset_id": "LU0514695690",
+        "nom": "Xtrackers MSCI China UCITS ETF 1C",
+        "poids_pct": 8.33
+      }
+    ],
+    "part_exposee_pct": 49.98,
+    "part_exposee_precedente_pct": 49.98
+  },
+  "data_quality": {
+    "date_des_cours": "2026-12-11",
+    "cours_en_retard": {},
+    "supports_ecartes": [
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ]
+  },
+  "warnings": [
+    "Supports écartés pour cours ancien : FR0013504479, LU0870553459, LU0914729966."
+  ]
+}
