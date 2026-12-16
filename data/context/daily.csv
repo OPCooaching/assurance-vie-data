@@ -1,5 +1,4 @@
 date,policy_uncertainty_us,financial_conditions_us,broad_us_dollar,brent_europe_usd,weekly_economic_activity_us,vix_us_equity_volatility,usd_per_eur,ecb_deposit_rate
-2021-12-15,103.8,,116.4219,73.71,,19.29,1.1261,-0.5
 2021-12-16,152.15,,115.7146,74.64,,20.57,1.1309,-0.5
 2021-12-17,130.93,-0.541,115.791,72.97,,21.57,1.1277,-0.5
 2021-12-18,111.46,,,,5.51,,,-0.5
@@ -1826,3 +1825,4 @@ date,policy_uncertainty_us,financial_conditions_us,broad_us_dollar,brent_europe_
 2026-12-13,646.85,,,,,,,2.5
 2026-12-14,458.81,,,,,24.61,,2.5
 2026-12-15,,,,,,,,2.5
+2026-12-16,,,,,,,,2.5
