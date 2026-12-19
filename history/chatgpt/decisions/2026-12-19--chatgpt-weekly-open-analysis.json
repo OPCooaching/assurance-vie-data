@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-19T13:58:00Z",
+  "effective_valuation_date": "2026-12-21",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W51--chatgpt-weekly-open-analysis",
+  "strategy_id": "chatgpt-weekly-open-analysis",
+  "decision_type": "rebalance",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-18",
+    "context": {
+      "NFCI": "2026-12-11",
+      "USEPUINDXD": "2026-12-16",
+      "VIXCLS": "2026-12-16"
+    }
+  },
+  "target_allocation_percent": {
+    "LU0290358497": 40,
+    "LU0290356871": 15,
+    "IE00BL25JN58": 15,
+    "IE00BM67HK77": 10,
+    "FR0014000MR3": 10,
+    "FR0010533075": 10
+  },
+  "rationale": "Parmi 329 supports analysables, 79 présentent une performance positive sur 20, 60 et 120 séances. Le VIX à 23,77 et la volatilité encore élevée justifient le maintien de 55 % en monétaire et obligations courtes. Air Liquide sort après un recul de 4,07 % sur 20 séances ; Eurofins entre pour son élan positif, au prix d'une concentration accrue sur la santé. Les expositions actions restent de 45 %. Les cours de plusieurs lignes sont ceux du 17 décembre ; ils seront actualisés à réception.",
+  "warnings": [
+    "Portefeuille théorique : aucun ordre réel n’est envoyé.",
+    "Les frais et délais d'exécution réels ne sont pas pris en compte.",
+    "La santé et Eurofins peuvent se chevaucher ; les performances passées ne garantissent pas les résultats."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  },
+  "reviewed_universe": {
+    "total_supports": 464,
+    "price_comparable_supports": 329,
+    "positive_on_20_60_120_sessions": 79
+  }
+}
