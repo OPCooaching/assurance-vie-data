@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-19--claude_risque_cible",
+  "decided_at_utc": "2026-12-19T16:50:28+00:00",
+  "signal_valuation_date": "2026-12-18",
+  "effective_valuation_date": "2026-12-21",
+  "author": "claude",
+  "strategy_id": "claude_risque_cible",
+  "strategy_version": "v0.3",
+  "decision_type": "weekly_allocation",
+  "rationale": "Renforcés : Xtrackers II EUR Overnight Rate Swap UCITS ETF de 41,08 % à 41,74 %. Allégés : Xtrackers MSCI World Minimum Volatility UCITS ETF de 9,02 % à 8,26 %. Part exposée aux marchés : 50,10 % puis 50,00 %.",
+  "target_allocation_percent": {
+    "IE00BL25JN58": 8.26,
+    "LU0290358497": 41.74,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.0
+  },
+  "mouvements": {
+    "entrees": [],
+    "sorties": [],
+    "renforces": [
+      {
+        "asset_id": "LU0290358497",
+        "nom": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "de_pct": 41.08,
+        "a_pct": 41.74
+      }
+    ],
+    "alleges": [
+      {
+        "asset_id": "IE00BL25JN58",
+        "nom": "Xtrackers MSCI World Minimum Volatility UCITS ETF",
+        "de_pct": 9.02,
+        "a_pct": 8.26
+      }
+    ],
+    "inchanges": [],
+    "part_exposee_pct": 50.0,
+    "part_exposee_precedente_pct": 50.1
+  },
+  "data_quality": {
+    "date_des_cours": "2026-12-18",
+    "cours_en_retard": {
+      "IE00BL25JN58": "2026-12-17",
+      "LU0290358497": "2026-12-17"
+    },
+    "supports_ecartes": [
+      "FR0010286013",
+      "FR0013202132",
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ]
+  },
+  "warnings": [
+    "Cours antérieur à la date de décision pour : IE00BL25JN58 (2026-12-17), LU0290358497 (2026-12-17).",
+    "Supports écartés pour cours ancien : FR0010286013, FR0013202132, FR0013504479, LU0870553459, LU0914729966."
+  ]
+}

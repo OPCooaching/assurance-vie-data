@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-19--claude_contrarien",
+  "decided_at_utc": "2026-12-19T16:50:28+00:00",
+  "signal_valuation_date": "2026-12-18",
+  "effective_valuation_date": "2026-12-21",
+  "author": "claude",
+  "strategy_id": "claude_contrarien",
+  "strategy_version": "v0.2",
+  "decision_type": "weekly_allocation",
+  "rationale": "Entrées : Xtrackers II EUR Overnight Rate Swap UCITS ETF à 40,00 %. Sorties : iShares STOXX Europe 600 Basic Resources UCITS ETF (Allemagne), qui pesait 10,00 %, iShares MSCI Global Semiconductors UCITS ETF, qui pesait 10,00 %, Amundi MSCI World Information Technology UCITS ETF EUR capitalisant, qui pesait 10,00 %, Amundi MSCI Eastern Europe Ex Russia UCITS ETF, qui pesait 10,00 %. Inchangés : 1 support(s).",
+  "target_allocation_percent": {
+    "LU0290358497": 40.0,
+    "LU1829219390": 10.0,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.0
+  },
+  "mouvements": {
+    "entrees": [
+      {
+        "asset_id": "LU0290358497",
+        "nom": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "poids_pct": 40.0
+      }
+    ],
+    "sorties": [
+      {
+        "asset_id": "DE000A0F5UK5",
+        "nom": "iShares STOXX Europe 600 Basic Resources UCITS ETF (Allemagne)",
+        "poids_pct_precedent": 10.0
+      },
+      {
+        "asset_id": "IE000I8KRLL9",
+        "nom": "iShares MSCI Global Semiconductors UCITS ETF",
+        "poids_pct_precedent": 10.0
+      },
+      {
+        "asset_id": "LU0533033667",
+        "nom": "Amundi MSCI World Information Technology UCITS ETF EUR capitalisant",
+        "poids_pct_precedent": 10.0
+      },
+      {
+        "asset_id": "LU1900066462",
+        "nom": "Amundi MSCI Eastern Europe Ex Russia UCITS ETF",
+        "poids_pct_precedent": 10.0
+      }
+    ],
+    "renforces": [],
+    "alleges": [],
+    "inchanges": [
+      {
+        "asset_id": "LU1829219390",
+        "nom": "Amundi Euro STOXX Banks UCITS ETF capitalisant",
+        "poids_pct": 10.0
+      }
+    ],
+    "part_exposee_pct": 50.0,
+    "part_exposee_precedente_pct": 50.0
+  },
+  "data_quality": {
+    "date_des_cours": "2026-12-18",
+    "cours_en_retard": {
+      "LU1829219390": "2026-12-17",
+      "LU0290358497": "2026-12-17"
+    },
+    "supports_ecartes": [
+      "FR0010286013",
+      "FR0013202132",
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ]
+  },
+  "warnings": [
+    "Cours antérieur à la date de décision pour : LU0290358497 (2026-12-17), LU1829219390 (2026-12-17).",
+    "Supports écartés pour cours ancien : FR0010286013, FR0013202132, FR0013504479, LU0870553459, LU0914729966."
+  ]
+}
