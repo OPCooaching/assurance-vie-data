@@ -1,10 +1,10 @@
 {
   "review_date": "2026-12-19",
-  "status": "in_progress",
+  "status": "failed",
   "data_as_of_date": "2026-12-18",
   "last_consolidated_date": "2026-12-17",
   "updated_at": "2026-12-05T14:23:34.326Z",
-  "message": "La revue hebdomadaire est en cours ; les données et les portefeuilles sont en vérification.",
+  "message": "Les décisions théoriques ont été archivées et les calculs contrôlés, mais la revue ne peut pas être déclarée terminée : la vérification du chargement des pages est impossible car le navigateur est indisponible.",
   "data_update_status": "completed",
   "data_update_completed_at": "2026-12-19T07:52:32.898405+00:00",
   "data_update_as_of_date": "2026-12-18",
