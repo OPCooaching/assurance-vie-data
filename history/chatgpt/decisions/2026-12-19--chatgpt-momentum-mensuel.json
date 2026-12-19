@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-19T13:58:00Z",
+  "effective_valuation_date": "2026-12-21",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W51--chatgpt-momentum-mensuel",
+  "strategy_id": "chatgpt-momentum-mensuel",
+  "decision_type": "maintain",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-18",
+    "context": {
+      "NFCI": "2026-12-11",
+      "USEPUINDXD": "2026-12-16",
+      "VIXCLS": "2026-12-16"
+    }
+  },
+  "target_allocation_percent": {
+    "IE00BG0J4C88": 20,
+    "IE00BM67HM91": 20,
+    "IE00BM67HK77": 20,
+    "LU0292105359": 20,
+    "LU0292103222": 20
+  },
+  "rationale": "Revue hebdomadaire : la règle écrite ne prévoit pas de rééquilibrage cette semaine ; la sélection et la cible précédentes sont maintenues.",
+  "warnings": [
+    "Portefeuille théorique : aucun ordre réel n’est envoyé.",
+    "Les frais et délais d'exécution réels ne sont pas pris en compte."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  }
+}
