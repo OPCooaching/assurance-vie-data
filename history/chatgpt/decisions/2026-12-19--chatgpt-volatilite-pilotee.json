@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "scheduled_strategy_review",
+  "status": "archived_before_effective_week",
+  "decided_at_utc": "2026-12-19T13:58:00Z",
+  "effective_valuation_date": "2026-12-21",
+  "author": "chatgpt",
+  "strategy_version": "v0.1",
+  "decision_id": "2026-W51--chatgpt-volatilite-pilotee",
+  "strategy_id": "chatgpt-volatilite-pilotee",
+  "decision_type": "rebalance",
+  "execution_assumption": "next_available_valuation",
+  "data_as_of": {
+    "prices": "2026-12-18",
+    "context": {
+      "NFCI": "2026-12-11",
+      "USEPUINDXD": "2026-12-16",
+      "VIXCLS": "2026-12-16"
+    }
+  },
+  "target_allocation_percent": {
+    "FR0010315770": 14.168592,
+    "LU0290357846": 14.168592,
+    "LU0478205379": 14.168592,
+    "LU2611731824": 14.168592,
+    "LU0290358497": 43.325632
+  },
+  "rationale": "La volatilité annualisée sur 20 séances du panier de référence atteint 17,64 %. La cible de 10 % conduit à 56,67 % d'exposition risquée et 43,33 % en monétaire.",
+  "warnings": [
+    "Portefeuille théorique : aucun ordre réel n’est envoyé.",
+    "Les frais et délais d'exécution réels ne sont pas pris en compte."
+  ],
+  "validation": {
+    "allocation_total_percent": 100,
+    "no_lookahead_checked": true,
+    "historical_records_unchanged": true
+  },
+  "rule_outputs": {
+    "realised_volatility": 0.176446610381623,
+    "risk_exposure": 0.5667436726821649
+  },
+  "realised_volatility_annual": 0.1764466104,
+  "risk_exposure": 0.5667436727
+}
