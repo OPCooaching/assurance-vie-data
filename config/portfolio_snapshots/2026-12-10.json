@@ -81,5 +81,7 @@
       "reference_price": 151.06,
       "price_date": "2026-12-10"
     }
-  ]
+  ],
+  "account_change_pct_from_first": 1.17,
+  "account_change_reference_date": "2026-11-21"
 }

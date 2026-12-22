@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from compute_real_portfolio import project, comparisons, public_portfolio
+from compute_real_portfolio import project, comparisons, public_portfolio, add_account_changes
 
 
 class RealPortfolioTests(unittest.TestCase):
@@ -38,6 +38,13 @@ class RealPortfolioTests(unittest.TestCase):
         holdings[0]['weight_pct'] += 0.001
         with self.assertRaises(ValueError):
             project(snapshot, self.prices)
+
+    def test_weight_snapshot_uses_dated_account_change_without_reset(self):
+        rows = [{'index': 100.}, {'index': 99.89}]
+        snapshot = {'as_of_date': '2026-12-10', 'account_change_pct_from_first': 1.17,
+                    'account_change_reference_date': self.snapshot['as_of_date']}
+        add_account_changes(rows, snapshot, self.snapshot)
+        self.assertEqual([row['account_change_pct'] for row in rows], [1.17, 1.06])
 
     def test_future_price_never_used_to_fill_missing_past(self):
         rows = project(self.snapshot,self.prices)

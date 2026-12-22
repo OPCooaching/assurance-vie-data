@@ -67,6 +67,20 @@ def project(snapshot, prices):
     return result
 
 
+def add_account_changes(rows, snapshot, origin):
+    """Express account value changes against the first statement, including flows."""
+    if snapshot['as_of_date'] == origin['as_of_date']:
+        opening_ratio = 1.
+    elif 'total_eur' in snapshot and 'total_eur' in origin:
+        opening_ratio = float(snapshot['total_eur']) / float(origin['total_eur'])
+    elif snapshot.get('account_change_reference_date') == origin['as_of_date']:
+        opening_ratio = 1. + float(snapshot['account_change_pct_from_first']) / 100
+    else:
+        return
+    for row in rows:
+        row['account_change_pct'] = round(opening_ratio * row['index'] - 100., 2)
+
+
 def comparisons(snapshot, rows, payloads):
     """Rebase every comparator at the last published value known at observation."""
     dates = [r['date'] for r in rows]
@@ -140,6 +154,7 @@ def main():
                 (Path('docs/data') / f'{actor}.json' for actor in ('academic', 'chatgpt', 'claude')) if p.exists()]
     for i, snapshot in enumerate(snapshots):
         rows = project(snapshot, prices)
+        add_account_changes(rows, snapshot, snapshots[0])
         if i + 1 < len(snapshots):
             rows = [r for r in rows if r['date'] < snapshots[i+1]['as_of_date']]
         dates, curves = comparisons(snapshot, rows, payloads)

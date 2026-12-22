@@ -57,8 +57,10 @@ async function verifyPortfolioChart(page, scope, size) {
   const canvas = element();
   canvas.id = 'portfolio-comparison';
   section.dataset = {portfolioChart: scope};
+  const start = element(), end = element(), preset = element(), period = element();
   section.querySelector = selector => ({
-    canvas, '.portfolio-legend': legend, '.portfolio-chart-period': element(),
+    canvas, '.portfolio-legend': legend, '.portfolio-chart-period': period,
+    '.portfolio-start': start, '.portfolio-end': end, '.portfolio-preset': preset,
     '.portfolio-chart-status': element(), '.portfolio-plot': element()
   })[selector] || null;
 
@@ -77,7 +79,7 @@ async function verifyPortfolioChart(page, scope, size) {
     document: {querySelector: () => section, createElement: element},
     fetch: async path => ({ok:true, json:async () => JSON.parse(fs.readFileSync('docs/' + path,'utf8'))}),
     Chart: class {
-      constructor(_, configuration) {this.data = configuration.data; rendered = this;}
+      constructor(_, configuration) {this.data = configuration.data; this.options = configuration.options; rendered = this;}
       isDatasetVisible(position) {return this.data.datasets[position].hidden !== true;}
       setDatasetVisibility(position, visible) {this.data.datasets[position].hidden = !visible;}
       update() {}
@@ -102,10 +104,25 @@ async function verifyPortfolioChart(page, scope, size) {
     for (const category of ['ETF', 'OPCVM', 'Actions']) {
       const scenario = datasets.find(curve => curve.label === 'Variante Momentum · ' + category);
       assert(scenario, 'missing ' + category);
-      assert.equal(scenario.data.length, rendered.data.labels.length);
+      assert(scenario.data.every(point => Number.isFinite(point.x)));
     }
   }
   assert.equal(datasets[0].borderWidth, 4);
+  assert.equal(datasets[0].data[0].y, 0);
+  assert(datasets[0].data.some(point => point.y === 1.17));
+  assert.equal(start.value, '2026-09-08');
+  assert(end.value >= '2026-12-22' || scope === 'chatgpt' || scope === 'claude');
+  const entire = rendered.options.scales.x.min;
+  preset.value = '30';
+  preset.change();
+  assert(rendered.options.scales.x.min > entire);
+  preset.value = 'all';
+  preset.change();
+  assert.equal(rendered.options.scales.x.min, entire);
+  assert(period.textContent.includes('septembre'));
+  const historical = datasets[1].data.find(point => Number.isFinite(point.y));
+  assert(historical.x < Date.parse('2026-12-10') / 86400000);
+
   assert(datasets.every(curve => curve.label !== 'Bernard origine'));
   if (scope === 'chatgpt' || scope === 'claude') {
     assert(datasets.slice(1).every(curve => curve.label.toLowerCase().startsWith(scope + ' ')));

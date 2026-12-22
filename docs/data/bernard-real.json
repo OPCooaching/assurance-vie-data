@@ -72,7 +72,7 @@
         {
           "label": "Bernard réel — suivi estimé",
           "values": [
-            100.0,
+            100,
             100.22450556036867,
             100.60519579325735,
             100.57728479430082,
@@ -92,7 +92,7 @@
           "label": "Bernard origine",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.74239947033114,
             100.46610007308534,
             99.35880641125354,
@@ -112,7 +112,7 @@
           "label": "60/40 mondial adapté",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             102.02268921592672,
             101.02940388560003,
             99.89698166876174,
@@ -132,7 +132,7 @@
           "label": "Harry Browne adapté",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             102.14940668002639,
             101.24697773645003,
             100.10428649670372,
@@ -152,7 +152,7 @@
           "label": "Faber Trend 10 mois",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             103.21159948756085,
             101.51988573481907,
             99.6563356702458,
@@ -172,7 +172,7 @@
           "label": "Momentum académique 12 mois",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             102.9224098600908,
             100.73289667168498,
             98.31758648706158,
@@ -192,7 +192,7 @@
           "label": "ChatGPT D — Sélection mensuelle et protection hebdomadaire",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.8846528377008,
             101.87149759286189,
             100.8531970295781,
@@ -212,7 +212,7 @@
           "label": "ChatGPT A — Momentum mensuel multi-horizons",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.87106172198122,
             101.83987569883031,
             99.79023711553047,
@@ -232,7 +232,7 @@
           "label": "ChatGPT C — Régime macro-financier",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             103.06742170835724,
             101.6369576493992,
             99.93501327821896,
@@ -252,7 +252,7 @@
           "label": "ChatGPT B — Exposition pilotée par le risque",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.39567536280875,
             100.84249971900822,
             100.10725125007043,
@@ -272,7 +272,7 @@
           "label": "ChatGPT E — Analyse hebdomadaire complète",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.26589494246144,
             100.87149571891815,
             100.62651453640183,
@@ -292,7 +292,7 @@
           "label": "Claude A — Socle mondial et satellites",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.09408094514531,
             100.10384261035402,
             100.09587871694474,
@@ -312,7 +312,7 @@
           "label": "Claude B — Risque cible constant",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.11289713417443,
             100.12461333448121,
             100.11505467945922,
@@ -332,7 +332,7 @@
           "label": "Claude C — Tendance confirmée par l’ampleur",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.00795055201715,
             100.00960931395203,
             100.01126804837506,
@@ -352,7 +352,7 @@
           "label": "Claude D — Momentum multi-horizon",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.87762659659434,
             100.92126057342497,
             99.99561803415934,
@@ -372,7 +372,7 @@
           "label": "Claude E — Momentum sous garde-fou",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.00795055201715,
             100.009609313952,
             100.01126804837506,
@@ -392,7 +392,7 @@
           "label": "Claude F — Structure du marché",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             100.72651632531912,
             100.79724709849535,
             100.19779423893036,
@@ -412,7 +412,7 @@
           "label": "Claude G — Retour à la moyenne",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             102.92776675331011,
             101.18481747640837,
             99.39982354519452,
@@ -432,7 +432,7 @@
           "label": "Claude H — Dollar et énergie",
           "anchor_price_date": "2026-11-20",
           "values": [
-            100.0,
+            100,
             101.65014857362438,
             100.22181121840474,
             99.35878291963726,
@@ -452,101 +452,115 @@
       "valuations": [
         {
           "date": "2026-11-21",
-          "index": 100.0,
+          "index": 100,
           "status": "observed",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0
         },
         {
           "date": "2026-11-23",
           "index": 100.22450556036867,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.22
         },
         {
           "date": "2026-11-24",
           "index": 100.60519579325735,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.61
         },
         {
           "date": "2026-11-25",
           "index": 100.57728479430082,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.58
         },
         {
           "date": "2026-11-26",
           "index": 100.90422734093147,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.9
         },
         {
           "date": "2026-11-27",
           "index": 100.98251443535845,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.98
         },
         {
           "date": "2026-11-30",
           "index": 101.00709765818873,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.01
         },
         {
           "date": "2026-12-01",
           "index": 101.1670022434585,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.17
         },
         {
           "date": "2026-12-02",
           "index": 101.46256951414873,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.46
         },
         {
           "date": "2026-12-03",
           "index": 101.41744869633514,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.42
         },
         {
           "date": "2026-12-04",
           "index": 101.59890777593633,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.6
         },
         {
           "date": "2026-12-07",
           "index": 101.43030478517726,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.43
         },
         {
           "date": "2026-12-08",
           "index": 101.36808767776685,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.37
         },
         {
           "date": "2026-12-09",
           "index": 101.30565228685796,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.31
         }
       ]
     },
@@ -566,7 +580,7 @@
         {
           "label": "Bernard réel — suivi estimé",
           "values": [
-            100.0,
+            100,
             100.11110064963333,
             100.1096910715526,
             99.87094976735389,
@@ -580,7 +594,7 @@
           "label": "Bernard origine",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.9736376691351,
             99.62875832197417,
             99.06923969154388,
@@ -594,7 +608,7 @@
           "label": "60/40 mondial adapté",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.85534973439373,
             99.67847895443548,
             98.78018343792057,
@@ -608,7 +622,7 @@
           "label": "Harry Browne adapté",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.3432013618275,
             99.55844679570019,
             99.03674839143648,
@@ -622,7 +636,7 @@
           "label": "Faber Trend 10 mois",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.71403141638685,
             99.3547979639254,
             97.84221829218691,
@@ -636,7 +650,7 @@
           "label": "Momentum académique 12 mois",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.04916137467941,
             99.3871985305414,
             98.11954265567861,
@@ -650,7 +664,7 @@
           "label": "ChatGPT D — Sélection mensuelle et protection hebdomadaire",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.8490255590008,
             98.8696348901278,
             98.3732099314148,
@@ -664,7 +678,7 @@
           "label": "ChatGPT A — Momentum mensuel multi-horizons",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.8490255590008,
             98.8696348901278,
             98.37320993141479,
@@ -678,7 +692,7 @@
           "label": "ChatGPT C — Régime macro-financier",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.16572133673884,
             99.36865088420238,
             98.3422867568662,
@@ -692,7 +706,7 @@
           "label": "ChatGPT B — Exposition pilotée par le risque",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.20122280187285,
             99.79083460297964,
             99.56004504246383,
@@ -706,7 +720,7 @@
           "label": "ChatGPT E — Analyse hebdomadaire complète",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.02825678131788,
             99.9570796814213,
             99.7143924771124,
@@ -720,7 +734,7 @@
           "label": "Claude A — Socle mondial et satellites",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.92438187121297,
             99.84255393514744,
             99.72366793981192,
@@ -734,7 +748,7 @@
           "label": "Claude B — Risque cible constant",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.92175348442477,
             99.83708681941614,
             99.71794161588178,
@@ -748,7 +762,7 @@
           "label": "Claude C — Tendance confirmée par l’ampleur",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.01291114299829,
             100.0115877003279,
             100.01853634482138,
@@ -762,7 +776,7 @@
           "label": "Claude D — Momentum multi-horizon",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.0675131249416,
             99.82639316632246,
             99.27721483936335,
@@ -776,7 +790,7 @@
           "label": "Claude E — Momentum sous garde-fou",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.01291114299832,
             100.01158770032795,
             100.01853634482141,
@@ -790,7 +804,7 @@
           "label": "Claude F — Structure du marché",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             100.37236434540446,
             100.0797902197052,
             100.0404922777485,
@@ -804,7 +818,7 @@
           "label": "Claude G — Retour à la moyenne",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.61537524727581,
             99.37612819178895,
             98.45531251806608,
@@ -818,7 +832,7 @@
           "label": "Claude H — Dollar et énergie",
           "anchor_price_date": "2026-12-10",
           "values": [
-            100.0,
+            100,
             99.7071680486681,
             99.68600198272264,
             99.0603546835115,
@@ -832,45 +846,51 @@
       "valuations": [
         {
           "date": "2026-12-10",
-          "index": 100.0,
+          "index": 100,
           "status": "observed",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.17
         },
         {
           "date": "2026-12-11",
           "index": 100.11110064963333,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.28
         },
         {
           "date": "2026-12-14",
           "index": 100.1096910715526,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.28
         },
         {
           "date": "2026-12-15",
           "index": 99.87094976735389,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.04
         },
         {
           "date": "2026-12-16",
           "index": 99.64425913157402,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.81
         },
         {
           "date": "2026-12-17",
           "index": 99.78685712851023,
           "status": "estimated",
           "pending_supports": [],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 0.95
         },
         {
           "date": "2026-12-18",
@@ -898,7 +918,8 @@
               "price_date": "2026-12-17"
             }
           ],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.02
         },
         {
           "date": "2026-12-21",
@@ -926,7 +947,8 @@
               "price_date": "2026-12-17"
             }
           ],
-          "missing_market_series": []
+          "missing_market_series": [],
+          "account_change_pct": 1.06
         }
       ]
     }

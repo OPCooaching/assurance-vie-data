@@ -15,32 +15,92 @@
   const index = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 2});
   const shortDate = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const fullDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'long', timeZone: 'UTC'});
-  const date = value => new Date(value + 'T12:00:00Z');
+  const day = value => Date.parse(value + 'T00:00:00Z') / 86400000;
+  const date = value => new Date(value * 86400000);
+  const iso = value => date(value).toISOString().slice(0, 10);
+  const pct = new Intl.NumberFormat('fr-FR', {style: 'percent', maximumFractionDigits: 2, signDisplay: 'exceptZero'});
+  const percent = value => pct.format(value / 100);
   const labelOrder = (a, b) => a.label.localeCompare(b.label, 'fr');
   const byFamily = (series, family) => series.filter(curve => family.matches(curve.label));
 
-  function comparisons(segment) {
-    const real = segment.series.find(curve => curve.label.startsWith('Bernard réel'));
-    if (!real) throw new Error('Courbe du portefeuille réel indisponible');
-    const reference = {...real, label: 'Bernard réel', reference: true};
-    if (scope !== 'overview') {
-      const curves = byFamily(segment.series, families[scope]);
-      if (scope !== 'academic') curves.sort(labelOrder);
-      return [reference, ...curves];
-    }
-    const averages = Object.values(families).flatMap(family => {
-      const members = byFamily(segment.series, family);
-      if (!members.length) return [];
-      const values = segment.dates.map((_, day) => {
-        const points = members.map(curve => curve.values[day]);
-        return points.every(Number.isFinite) ? points.reduce((a, b) => a + b, 0) / points.length : null;
-      });
-      return [{label: family.label + ' · moyenne', values}];
-    });
-    return [reference, ...averages];
+  function toCurve(curve, dates, variant = false) {
+    return {
+      label: curve.label, variant,
+      points: dates.map((when, i) => ({
+        x: day(when),
+        y: Number.isFinite(curve.values[i]) ? curve.values[i] - 100 : null,
+      })),
+    };
   }
 
-  function draw(segment, curves) {
+  function comparisons(data, actors) {
+    const real = {
+      label: 'Bernard réel', reference: true,
+      points: data.segments.flatMap(segment => segment.valuations.map(row => ({
+        x: day(row.date), y: row.account_change_pct ?? null,
+      }))),
+    };
+    const benchmarks = Object.entries(actors).flatMap(([actor, payload]) => {
+      const members = byFamily(payload.series || [], families[actor]);
+      if (scope !== 'overview') {
+        if (actor !== 'academic') members.sort(labelOrder);
+        return members.map(curve => toCurve(curve, payload.dates));
+      }
+      if (!members.length) return [];
+      const values = payload.dates.map((_, i) => {
+        const points = members.map(curve => curve.values[i]);
+        return points.every(Number.isFinite) ? points.reduce((a, b) => a + b, 0) / points.length : null;
+      });
+      return [toCurve({label: families[actor].label + ' · moyenne', values}, payload.dates)];
+    });
+    const variant = actors.academic?.bernard_momentum;
+    const variants = (variant?.series || []).map(curve => toCurve(curve, variant.dates, true));
+    return [real, ...benchmarks, ...variants];
+  }
+
+  function setUpPeriod(chart, bounds) {
+    const start = section.querySelector('.portfolio-start');
+    const end = section.querySelector('.portfolio-end');
+    const preset = section.querySelector('.portfolio-preset');
+    const fullRange = section.querySelector('.portfolio-chart-period');
+    const [first, last] = bounds;
+    start.min = end.min = iso(first);
+    start.max = end.max = iso(last);
+    start.value = iso(first);
+    end.value = iso(last);
+
+    function show() {
+      const from = day(start.value);
+      const to = day(end.value);
+      if (!Number.isFinite(from) || !Number.isFinite(to)) return;
+      if (from > to) {
+        fullRange.textContent = 'La date de début doit précéder la date de fin.';
+        return;
+      }
+      const min = Math.max(first, from);
+      const max = Math.min(last, to);
+      if (min > max) return;
+      chart.options.scales.x.min = min === max ? min - 0.5 : min;
+      chart.options.scales.x.max = min === max ? max + 0.5 : max;
+      chart.options.scales.x.ticks.stepSize = Math.max(1, Math.ceil((max - min) / 6));
+      fullRange.textContent = 'Du ' + fullDate.format(date(min)) + ' au ' + fullDate.format(date(max)) + '.';
+      chart.update();
+    }
+
+    preset.addEventListener('change', () => {
+      if (preset.value === 'custom') return;
+      end.value = iso(last);
+      start.value = iso(preset.value === 'all' ? first : Math.max(first, last - Number(preset.value)));
+      show();
+    });
+    [start, end].forEach(input => input.addEventListener('change', () => {
+      preset.value = 'custom';
+      show();
+    }));
+    show();
+  }
+
+  function draw(curves) {
     const canvas = section.querySelector('canvas');
     const legend = section.querySelector('.portfolio-legend');
     if (typeof Chart !== 'function') {
@@ -52,15 +112,14 @@
     const chart = new Chart(canvas, {
       type: 'line',
       data: {
-        labels: segment.dates,
         datasets: curves.map(curve => ({
           label: curve.label,
-          data: curve.values,
+          data: curve.points,
           borderColor: colorFor(curve.label),
           backgroundColor: colorFor(curve.label),
           borderWidth: curve.reference ? 4 : 2,
           order: curve.reference ? 0 : 1,
-          pointRadius: curve.variant ? 3 : 0,
+          pointRadius: curve.variant ? 3 : curve.reference ? 2 : 0,
           pointHoverRadius: 5,
           spanGaps: false
         }))
@@ -69,31 +128,32 @@
         responsive: true,
         maintainAspectRatio: false,
         animation: false,
-        interaction: {mode: 'index', intersect: false},
+        interaction: {mode: 'nearest', axis: 'x', intersect: false},
         layout: {padding: {top: 8, right: 12, bottom: 4}},
         plugins: {
           legend: {display: false},
           tooltip: {
             titleFont: font, bodyFont: font, bodySpacing: 6, padding: 12,
             callbacks: {
-              title: entries => fullDate.format(date(entries[0].label)),
-              label: item => item.dataset.label + '  ' + index.format(item.parsed.y)
+              title: entries => fullDate.format(date(entries[0].parsed.x)),
+              label: item => item.dataset.label + '  ' + percent(item.parsed.y)
             }
           }
         },
         scales: {
           x: {
+            type: 'linear',
             grid: {display: false},
             ticks: {
               color: '#d2dee6', font, padding: 10, autoSkip: true, maxTicksLimit: 6,
               minRotation: 0, maxRotation: 0,
-              callback: (_, position) => shortDate.format(date(segment.dates[position]))
+              callback: value => Number.isInteger(value) ? shortDate.format(date(value)) : ''
             }
           },
           y: {
             grid: {color: 'rgba(175, 205, 218, .14)'},
             ticks: {font, padding: 8, color: '#d2dee6', maxTicksLimit: 7},
-            title: {display: true, text: 'Indice', color: '#d2dee6', font}
+            title: {display: true, text: 'Évolution (%)', color: '#d2dee6', font}
           }
         }
       }
@@ -117,6 +177,8 @@
       });
       legend.append(button);
     });
+    const timeline = curves.flatMap(curve => curve.points.map(point => point.x));
+    setUpPeriod(chart, [Math.min(...timeline), Math.max(...timeline)]);
   }
 
   function writeSnapshot(data, last) {
@@ -144,33 +206,16 @@
     return response.json();
   }
 
-  function drawWithVariants(segment, variant) {
-    const dates = [...new Set([...segment.dates, ...(variant.dates || [])])].sort();
-    const align = (curve, sourceDates) => {
-      const byDate = new Map(sourceDates.map((day, i) => [day, curve.values[i]]));
-      return {...curve, values: dates.map(day => byDate.get(day) ?? null)};
-    };
-    const benchmarks = comparisons(segment).map(curve => align(curve, segment.dates));
-    const variants = (variant.series || []).map(curve => align({...curve, variant: true}, variant.dates));
-    draw({...segment, dates}, [...benchmarks, ...variants]);
-  }
-
-  const showVariants = scope === 'academic' || scope === 'overview';
+  const actorKeys = scope === 'overview' ? Object.keys(families) : [scope];
   Promise.all([
     load('data/bernard-real.json'),
-    showVariants ? load('data/academic.json').then(data => data.bernard_momentum || {}).catch(() => ({})) : {},
+    Promise.all(actorKeys.map(async actor => [actor, await load('data/' + actor + '.json')])),
   ])
-    .then(([data, variant]) => {
+    .then(([data, entries]) => {
       const segment = data.segments.at(-1);
       const last = segment.valuations.at(-1);
-      const range = section.querySelector('.portfolio-chart-period');
-      range.textContent = 'Base 100 au relevé du ' + fullDate.format(date(segment.as_of_date))
-        + '. Dernier point le ' + fullDate.format(date(last.date)) + '.';
       writeSnapshot(data, last);
-      if (variant.signal_date) {
-        range.textContent += ' Variante Momentum suivie à partir du ' + fullDate.format(date(variant.signal_date)) + '.';
-      }
-      drawWithVariants(segment, variant);
+      draw(comparisons(data, Object.fromEntries(entries)));
     })
     .catch(error => {
       console.error('Comparatif du portefeuille', error);
