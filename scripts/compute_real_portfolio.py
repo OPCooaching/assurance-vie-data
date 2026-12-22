@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
+from math import isclose
 from pathlib import Path
 
 import pandas as pd
@@ -14,9 +15,12 @@ OUT = Path('docs/data/bernard-real.json')
 def project(snapshot, prices):
     """Use only closes after each observed line's price date, never backfill."""
     start = str(snapshot['as_of_date'])
-    total = float(snapshot['total_eur'])
+    in_euros = 'total_eur' in snapshot
+    total = float(snapshot['total_eur']) if in_euros else 100.
+    amount_key = 'value_eur' if in_euros else 'weight_pct'
     holdings = snapshot['holdings']
-    if abs(sum(float(h['value_eur']) for h in holdings) - total) > 0.005:
+    if not isclose(sum(float(h[amount_key]) for h in holdings), total,
+                   rel_tol=0., abs_tol=0.005 if in_euros else 1e-8):
         raise ValueError('Snapshot holdings do not reconcile to account total')
     if total <= 0 or len({h['asset_id'] for h in holdings}) != len(holdings):
         raise ValueError('Invalid total or duplicate holding')
@@ -40,7 +44,7 @@ def project(snapshot, prices):
     for day in dates:
         value, stale, missing = 0., [], []
         for h in holdings:
-            amount = float(h['value_eur'])
+            amount = float(h[amount_key])
             if h.get('reference_price') is None:
                 value += amount  # Actual credited euro-fund return remains unknown.
                 continue
@@ -54,10 +58,12 @@ def project(snapshot, prices):
                 stale.append({'asset_id': h['asset_id'], 'price_date': price_day})
                 if rows.empty:
                     missing.append(h['asset_id'])
-        result.append({'date': day, 'value_eur': round(value, 2),
-                       'index': 100. if day == start else 100 * value / total,
-                       'status': 'observed' if day == start else 'estimated',
-                       'pending_supports': stale, 'missing_market_series': missing})
+        row = {'date': day, 'index': 100. if day == start else 100 * value / total,
+               'status': 'observed' if day == start else 'estimated',
+               'pending_supports': stale, 'missing_market_series': missing}
+        if in_euros:
+            row['value_eur'] = round(value, 2)
+        result.append(row)
     return result
 
 
@@ -99,7 +105,9 @@ def public_portfolio(payload):
             "as_of_date": snapshot["as_of_date"],
             "holdings": [
                 {"support_name": holding["support_name"],
-                 "weight_pct": round(100 * holding["value_eur"] / snapshot["total_eur"], 2)}
+                 "weight_pct": round(
+                     100 * holding["value_eur"] / snapshot["total_eur"]
+                     if "total_eur" in snapshot else holding["weight_pct"], 2)}
                 for holding in snapshot["holdings"]
             ],
         },
@@ -136,7 +144,7 @@ def main():
             rows = [r for r in rows if r['date'] < snapshots[i+1]['as_of_date']]
         dates, curves = comparisons(snapshot, rows, payloads)
         segments.append({'as_of_date': snapshot['as_of_date'], 'dates': dates, 'series': curves,
-                         'valuations': rows, 'observed_total_eur': snapshot['total_eur']})
+                         'valuations': rows})
     latest = snapshots[-1]
     output = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
               'latest_snapshot': latest, 'segments': segments,
@@ -148,8 +156,10 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(public_portfolio(output), ensure_ascii=False, indent=2) + '\n')
     Path('data/benchmarks').mkdir(parents=True, exist_ok=True)
-    Path('data/benchmarks/bernard_real.csv').write_text(pd.DataFrame(segments[-1]['valuations']).drop(
-        columns=['pending_supports', 'missing_market_series']).to_csv(index=False))
+    latest_rows = pd.DataFrame(segments[-1]['valuations'])
+    # Weight-only observations have an index and no account valuation in euros.
+    columns = ['date', 'value_eur', 'index', 'status']
+    Path('data/benchmarks/bernard_real.csv').write_text(latest_rows.reindex(columns=columns).to_csv(index=False))
     print(f'Real portfolio: {latest["as_of_date"]}, {len(segments[-1]["dates"])} points')
 
 

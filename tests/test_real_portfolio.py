@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from compute_real_portfolio import project, comparisons
+from compute_real_portfolio import project, comparisons, public_portfolio
 
 
 class RealPortfolioTests(unittest.TestCase):
@@ -23,6 +23,21 @@ class RealPortfolioTests(unittest.TestCase):
         self.assertEqual([r['value_eur'] for r in rows],[1000.,1020.,1010.])
         self.assertEqual([r['index'] for r in rows],[100.,102.,101.])
         self.assertEqual(rows[0]['status'],'observed')
+
+    def test_weight_snapshot_matches_legacy_index_and_has_no_euro_value(self):
+        holdings = [{key: value for key, value in h.items() if key != 'value_eur'}
+                    | {'weight_pct': h['value_eur'] / 10.} for h in self.snapshot['holdings']]
+        snapshot = {'as_of_date': self.snapshot['as_of_date'], 'holdings': holdings}
+        rows = project(snapshot, self.prices)
+        self.assertEqual([r['index'] for r in rows], [r['index'] for r in project(self.snapshot, self.prices)])
+        self.assertTrue(all('value_eur' not in row for row in rows))
+        for holding in holdings:
+            holding['support_name'] = holding['asset_id']
+        exposed = public_portfolio({'latest_snapshot': snapshot, 'segments': [{'valuations': rows}]})
+        self.assertEqual([h['weight_pct'] for h in exposed['latest_snapshot']['holdings']], [70., 20., 10.])
+        holdings[0]['weight_pct'] += 0.001
+        with self.assertRaises(ValueError):
+            project(snapshot, self.prices)
 
     def test_future_price_never_used_to_fill_missing_past(self):
         rows = project(self.snapshot,self.prices)
