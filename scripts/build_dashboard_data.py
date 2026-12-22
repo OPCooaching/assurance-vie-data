@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from bernard_momentum import build_bernard_momentum
 from portfolio_accounting import next_business_day
 
 BASELINE = Path("data/benchmarks/bernard_origin.csv")
@@ -381,6 +382,7 @@ def main():
     (OUT / "academic.json").write_text(
         json.dumps(payload(series, dates, start_eur, {
             "strategies": academic_info,
+            "bernard_momentum": build_bernard_momentum(dates),
             "freshness": actor_freshness("academic", academic_info, dates),
             "decision_history": load_decision_history("academic", names),
             "valuation": valuation,

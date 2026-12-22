@@ -9,3 +9,5 @@ Reprise complète de la revue du 24 octobre 2026; correction FX et univers daté
 2026-12-05 — Relancer la collecte seule après désactivation du déclenchement automatique de la recherche.
 
 2026-12-22 — Recalcul du portefeuille réel après intégration du relevé valorisé au 10 décembre.
+
+2026-12-22 — Publier les trois suivis de la Variante Momentum présentée par Bernard.

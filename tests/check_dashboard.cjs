@@ -34,7 +34,7 @@ async function check(page, entry, required, charts = true) {
   await check("chatgpt.html",'initDashboard("data/chatgpt.json")',
     ["#summary","#strategy-details","#history-body","#status"]);
   await check("academic.html",'initDashboard("data/academic.json")',
-    ["#summary","#strategy-details","#history-body","#status"]);
+    ["#summary","#strategy-details","#history-body","#status","#bernard-momentum"]);
   await check("index.html",'initOverview(["data/academic.json","data/chatgpt.json","data/claude.json"])',
     ["#summary","#metrics-body","#group-breakdown","#status","#review-banner"]);
   await check("claude.html", 'initDashboard("data/claude.json")',
@@ -43,8 +43,8 @@ async function check(page, entry, required, charts = true) {
   await check("screener.html", 'loadJSON("data/indicators.json").then(data=>{renderGroups(data.groups);renderExternal(data.external_observations);})',
     ["#indicator-groups","#external-observations"]);
   await Promise.all([
-    verifyPortfolioChart('index.html', 'overview', 4),
-    verifyPortfolioChart('academic.html', 'academic', 5),
+    verifyPortfolioChart('index.html', 'overview', 7),
+    verifyPortfolioChart('academic.html', 'academic', 8),
     verifyPortfolioChart('chatgpt.html', 'chatgpt', 6),
     verifyPortfolioChart('claude.html', 'claude', 9)
   ]);
@@ -75,7 +75,7 @@ async function verifyPortfolioChart(page, scope, size) {
   const context = vm.createContext({
     console,
     document: {querySelector: () => section, createElement: element},
-    fetch: async () => ({ok:true, json:async () => JSON.parse(fs.readFileSync('docs/data/bernard-real.json','utf8'))}),
+    fetch: async path => ({ok:true, json:async () => JSON.parse(fs.readFileSync('docs/' + path,'utf8'))}),
     Chart: class {
       constructor(_, configuration) {this.data = configuration.data; rendered = this;}
       isDatasetVisible(position) {return this.data.datasets[position].hidden !== true;}
@@ -97,6 +97,13 @@ async function verifyPortfolioChart(page, scope, size) {
     const lookup = vm.runInContext('colorFor("academic_momentum")', context);
     assert.equal(momentum.borderColor, '#5ddaab');
     assert.equal(momentum.borderColor, lookup);
+  }
+  if (scope === 'academic' || scope === 'overview') {
+    for (const category of ['ETF', 'OPCVM', 'Actions']) {
+      const scenario = datasets.find(curve => curve.label === 'Variante Momentum · ' + category);
+      assert(scenario, 'missing ' + category);
+      assert.equal(scenario.data.length, rendered.data.labels.length);
+    }
   }
   assert.equal(datasets[0].borderWidth, 4);
   assert(datasets.every(curve => curve.label !== 'Bernard origine'));

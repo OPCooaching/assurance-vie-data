@@ -40,7 +40,7 @@
     return [reference, ...averages];
   }
 
-  function draw(segment) {
+  function draw(segment, curves) {
     const canvas = section.querySelector('canvas');
     const legend = section.querySelector('.portfolio-legend');
     if (typeof Chart !== 'function') {
@@ -53,14 +53,14 @@
       type: 'line',
       data: {
         labels: segment.dates,
-        datasets: comparisons(segment).map(curve => ({
+        datasets: curves.map(curve => ({
           label: curve.label,
           data: curve.values,
           borderColor: colorFor(curve.label),
           backgroundColor: colorFor(curve.label),
           borderWidth: curve.reference ? 4 : 2,
           order: curve.reference ? 0 : 1,
-          pointRadius: 0,
+          pointRadius: curve.variant ? 3 : 0,
           pointHoverRadius: 5,
           spanGaps: false
         }))
@@ -138,19 +138,39 @@
     details.hidden = false;
   }
 
-  fetch('data/bernard-real.json', {cache: 'no-store'})
-    .then(response => {
-      if (!response.ok) throw new Error('Suivi réel indisponible');
-      return response.json();
-    })
-    .then(data => {
+  async function load(path) {
+    const response = await fetch(path, {cache: 'no-store'});
+    if (!response.ok) throw new Error(path + ' indisponible');
+    return response.json();
+  }
+
+  function drawWithVariants(segment, variant) {
+    const dates = [...new Set([...segment.dates, ...(variant.dates || [])])].sort();
+    const align = (curve, sourceDates) => {
+      const byDate = new Map(sourceDates.map((day, i) => [day, curve.values[i]]));
+      return {...curve, values: dates.map(day => byDate.get(day) ?? null)};
+    };
+    const benchmarks = comparisons(segment).map(curve => align(curve, segment.dates));
+    const variants = (variant.series || []).map(curve => align({...curve, variant: true}, variant.dates));
+    draw({...segment, dates}, [...benchmarks, ...variants]);
+  }
+
+  const showVariants = scope === 'academic' || scope === 'overview';
+  Promise.all([
+    load('data/bernard-real.json'),
+    showVariants ? load('data/academic.json').then(data => data.bernard_momentum || {}).catch(() => ({})) : {},
+  ])
+    .then(([data, variant]) => {
       const segment = data.segments.at(-1);
       const last = segment.valuations.at(-1);
       const range = section.querySelector('.portfolio-chart-period');
       range.textContent = 'Base 100 au relevé du ' + fullDate.format(date(segment.as_of_date))
         + '. Dernier point le ' + fullDate.format(date(last.date)) + '.';
       writeSnapshot(data, last);
-      draw(segment);
+      if (variant.signal_date) {
+        range.textContent += ' Variante Momentum suivie à partir du ' + fullDate.format(date(variant.signal_date)) + '.';
+      }
+      drawWithVariants(segment, variant);
     })
     .catch(error => {
       console.error('Comparatif du portefeuille', error);
