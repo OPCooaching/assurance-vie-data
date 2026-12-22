@@ -35,3 +35,15 @@ class BernardMomentumTests(unittest.TestCase):
         self.assertEqual(funds["missing"], [self.selection["categories"][1]["holdings"][0]["name"]])
         self.assertEqual(funds["values"], [None, None, None])
         self.assertEqual(len(funds["holdings"]), 6)
+
+    def test_supplemental_nav_seeds_the_base_without_inventing_later_returns(self):
+        self.symbols.loc[self.symbols["asset_id"].eq(self.ids[6]), "notes"] = "ETF"
+        nav = pd.DataFrame(
+            [(self.ids[6], "2026-12-21", 110., "USD", 1.10)],
+            columns=["asset_id", "date", "nav", "quote_currency", "usd_per_eur"],
+        )
+        result = project(self.selection, self.prices, self.symbols, self.days, nav)
+        funds = result["series"][1]
+        self.assertEqual(funds["missing"], [])
+        self.assertEqual(funds["awaiting_nav"], [self.selection["categories"][1]["holdings"][0]["name"]])
+        self.assertEqual(funds["values"], [100.0, None, None])

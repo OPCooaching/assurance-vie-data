@@ -1,0 +1,6 @@
+asset_id,date,nav,quote_currency,usd_per_eur,nav_source,fx_source
+LU0231205187,2026-12-18,76.33,EUR,,https://ycharts.com/mutual_funds/M%3ALU0231205187/net_asset_value,
+LU0261952419,2026-12-16,45.35,EUR,,https://ycharts.com/mutual_funds/M%3ALU0261952419/net_asset_value,
+LU0164881194,2026-12-17,319.76,USD,1.0711,https://ycharts.com/mutual_funds/M%3ALU0164881194/net_asset_value,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html
+LU0270904781,2026-12-18,496.95,EUR,,https://markets.investorschronicle.co.uk/data/funds/tearsheet/historical?s=LU0270904781%3AEUR,
+LU0255977455,2026-12-17,1474.96,EUR,,https://ycharts.com/mutual_funds/M%3ALU0255977455/net_asset_value,

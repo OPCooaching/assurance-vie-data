@@ -49,6 +49,8 @@ function renderBernardMomentum(variant){
     const rows=curve.holdings.map((row,i)=>'<tr><td>'+(i+1)+'</td><td>'+htmlEscape(row.name)+'</td><td>'+signed(row.return_3m_pct)+'</td><td>'+signed(row.return_6m_pct)+'</td><td>'+signed(row.score_pct)+'</td><td>1/6</td></tr>').join("");
     const status=curve.missing.length
       ? 'Courbe en attente de cours ou de valeurs liquidatives vérifiées pour '+curve.missing.map(htmlEscape).join(", ")+'.'
+      : curve.awaiting_nav?.length
+        ? 'Base 100 établie. Prochaine valorisation en attente de nouvelles valeurs liquidatives pour '+curve.awaiting_nav.map(htmlEscape).join(", ")+'.'
       : curve.stale.length
         ? 'Derniers cours disponibles utilisés pour '+curve.stale.map(row=>htmlEscape(row.name)+' ('+formatDate(row.date)+')').join(", ")+'.'
         : 'Courbe disponible en base 100.';
