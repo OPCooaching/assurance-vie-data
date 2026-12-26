@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-26--claude_risque_cible",
+  "decided_at_utc": "2026-12-26T17:33:05+00:00",
+  "signal_valuation_date": "2026-12-24",
+  "effective_valuation_date": "2026-12-28",
+  "author": "claude",
+  "strategy_id": "claude_risque_cible",
+  "strategy_version": "v0.3",
+  "decision_type": "weekly_allocation",
+  "rationale": "Entrées : Amundi Euro STOXX Banks UCITS ETF capitalisant à 5,98 %. Allégés : Xtrackers MSCI World Minimum Volatility UCITS ETF de 8,26 % à 8,07 %, Xtrackers II EUR Overnight Rate Swap UCITS ETF de 41,74 % à 35,94 %.",
+  "target_allocation_percent": {
+    "IE00BL25JN58": 8.07,
+    "LU0290358497": 35.94,
+    "LU1829219390": 5.98,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.01
+  },
+  "mouvements": {
+    "entrees": [
+      {
+        "asset_id": "LU1829219390",
+        "nom": "Amundi Euro STOXX Banks UCITS ETF capitalisant",
+        "poids_pct": 5.98
+      }
+    ],
+    "sorties": [],
+    "renforces": [],
+    "alleges": [
+      {
+        "asset_id": "IE00BL25JN58",
+        "nom": "Xtrackers MSCI World Minimum Volatility UCITS ETF",
+        "de_pct": 8.26,
+        "a_pct": 8.07
+      },
+      {
+        "asset_id": "LU0290358497",
+        "nom": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "de_pct": 41.74,
+        "a_pct": 35.94
+      }
+    ],
+    "inchanges": [],
+    "part_exposee_pct": 49.99,
+    "part_exposee_precedente_pct": 50.0
+  },
+  "data_quality": {
+    "date_des_cours": "2026-12-24",
+    "cours_en_retard": {
+      "IE00BL25JN58": "2026-12-23",
+      "LU0290358497": "2026-12-23"
+    },
+    "supports_ecartes": [
+      "FR0010286013",
+      "FR0013202132",
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ]
+  },
+  "warnings": [
+    "Décision prise sur la clôture du 2026-12-24, faute de clôture du vendredi disponible.",
+    "Cours antérieur à la date de décision pour : IE00BL25JN58 (2026-12-23), LU0290358497 (2026-12-23).",
+    "Supports écartés pour cours ancien : FR0010286013, FR0013202132, FR0013504479, LU0870553459, LU0914729966."
+  ]
+}

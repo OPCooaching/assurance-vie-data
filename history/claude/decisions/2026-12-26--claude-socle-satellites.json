@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "weekly_strategy_decision",
+  "status": "decided_on_published_prices",
+  "decision_id": "2026-12-26--claude_socle_satellites",
+  "decided_at_utc": "2026-12-26T17:33:05+00:00",
+  "signal_valuation_date": "2026-12-24",
+  "effective_valuation_date": "2026-12-28",
+  "author": "claude",
+  "strategy_id": "claude_socle_satellites",
+  "strategy_version": "v0.4",
+  "decision_type": "weekly_allocation",
+  "rationale": "Entrées : Amundi Euro STOXX Banks UCITS ETF capitalisant à 6,67 %. Allégés : Xtrackers II EUR Overnight Rate Swap UCITS ETF de 41,00 % à 34,33 %. Inchangés : 1 support(s).",
+  "target_allocation_percent": {
+    "IE00BL25JN58": 9.0,
+    "LU0290358497": 34.33,
+    "LU1829219390": 6.67,
+    "ALTAPROFITS:FONDS-EN-EURO-NETISSIMA": 50.0
+  },
+  "mouvements": {
+    "entrees": [
+      {
+        "asset_id": "LU1829219390",
+        "nom": "Amundi Euro STOXX Banks UCITS ETF capitalisant",
+        "poids_pct": 6.67
+      }
+    ],
+    "sorties": [],
+    "renforces": [],
+    "alleges": [
+      {
+        "asset_id": "LU0290358497",
+        "nom": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "de_pct": 41.0,
+        "a_pct": 34.33
+      }
+    ],
+    "inchanges": [
+      {
+        "asset_id": "IE00BL25JN58",
+        "nom": "Xtrackers MSCI World Minimum Volatility UCITS ETF",
+        "poids_pct": 9.0
+      }
+    ],
+    "part_exposee_pct": 50.0,
+    "part_exposee_precedente_pct": 50.0
+  },
+  "data_quality": {
+    "date_des_cours": "2026-12-24",
+    "cours_en_retard": {
+      "IE00BL25JN58": "2026-12-23",
+      "LU0290358497": "2026-12-23"
+    },
+    "supports_ecartes": [
+      "FR0010286013",
+      "FR0013202132",
+      "FR0013504479",
+      "LU0870553459",
+      "LU0914729966"
+    ]
+  },
+  "warnings": [
+    "Décision prise sur la clôture du 2026-12-24, faute de clôture du vendredi disponible.",
+    "Cours antérieur à la date de décision pour : IE00BL25JN58 (2026-12-23), LU0290358497 (2026-12-23).",
+    "Supports écartés pour cours ancien : FR0010286013, FR0013202132, FR0013504479, LU0870553459, LU0914729966."
+  ]
+}
