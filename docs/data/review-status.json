@@ -1,10 +1,10 @@
 {
   "review_date": "2026-12-26",
-  "status": "in_progress",
+  "status": "failed",
   "data_as_of_date": "2026-12-25",
   "last_consolidated_date": "2026-12-23",
   "updated_at": "2026-12-05T14:23:34.326Z",
-  "message": "La revue hebdomadaire est en cours ; les données et les portefeuilles sont en vérification.",
+  "message": "Revue incomplète : autour de Noël, la règle de volatilité de ChatGPT B produit des résultats différents selon le traitement des séances sans cotation. Les décisions ne sont pas publiées avant clarification et contrôle de ce calcul.",
   "data_update_status": "completed",
   "data_update_completed_at": "2026-12-26T08:38:22.323210+00:00",
   "data_update_as_of_date": "2026-12-25",
