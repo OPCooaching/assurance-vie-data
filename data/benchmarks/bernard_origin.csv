@@ -79,4 +79,5 @@ date,baseline,value_eur,coverage_pct,fund_euro_return_status,valuation_status
 2026-12-24,96.7310826808537,313304.75,100.0,held_at_initial_value_pending_credit,provisional
 2026-12-28,96.65945272140675,313072.75,100.0,held_at_initial_value_pending_credit,provisional
 2026-12-29,96.77435328033044,313444.9,100.0,held_at_initial_value_pending_credit,consolidated
-2026-12-30,96.7948952822266,313511.44,100.0,held_at_initial_value_pending_credit,provisional
+2026-12-30,96.79183267302703,313501.52,100.0,held_at_initial_value_pending_credit,consolidated
+2026-12-31,96.64526028687862,313026.78,100.0,held_at_initial_value_pending_credit,provisional
